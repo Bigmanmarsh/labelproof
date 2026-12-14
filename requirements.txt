@@ -3,3 +3,6 @@ neo4j>=5.14
 fastapi==0.168.0
 uvicorn==0.56.0
 numpy
+rank_bm25
+PyStemmer
+fastembed==0.9.1

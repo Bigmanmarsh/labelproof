@@ -109,7 +109,8 @@ def derive(data: Path):
 
 
 def sha(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    """sha256 of the file with line endings normalised to LF (Windows checkouts write CRLF)."""
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def main():

@@ -14,7 +14,7 @@ COPY public ./public
 COPY splits ./splits
 COPY app.py data_changed_labels.json ./
 COPY snapshot ./snapshot
-COPY data ./data
+RUN /venv/bin/python scripts/fetch_data.py   # FDARxBench at the pinned commit, hash-checked
 COPY --chmod=0755 start.sh /usr/local/bin/start.sh
 ENV RUST_MIN_STACK=33554432 PYTHONUNBUFFERED=1 LP_ROOT=/app
 # Build the graph inside HydraDB now (BUILD_GRAPH=1), then stop HydraDB cleanly; the store stays in the image.
