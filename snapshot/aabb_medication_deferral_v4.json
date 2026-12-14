@@ -1,0 +1,31 @@
+{
+ "source": "AABB Blood DHQ/aDHQ v4.0 Medication Deferral List, Updated September 2026 (Immunosuppressants)",
+ "url": "https://www.aabb.org/docs/default-source/default-document-library/resources/dhq-v4-0/pdfs/dhq-adhq-v4-0-mdl.pdf",
+ "retrieved": "2026-12-14",
+ "notice": "Do not stop taking medications prescribed by your doctor in order to donate blood. Final eligibility is decided by the blood centre.",
+ "rules": [
+  {"generic": ["piroxicam"], "brands": ["Feldene"], "group": "Antiplatelet agents", "wait": "2 days"},
+  {"generic": ["prasugrel"], "brands": ["Effient"], "group": "Antiplatelet agents", "wait": "3 days"},
+  {"generic": ["ticagrelor"], "brands": ["Brilinta"], "group": "Antiplatelet agents", "wait": "7 days"},
+  {"generic": ["clopidogrel", "ticlopidine"], "brands": ["Plavix", "Ticlid"], "group": "Antiplatelet agents", "wait": "14 days"},
+  {"generic": ["vorapaxar"], "brands": ["Zontivity"], "group": "Antiplatelet agents", "wait": "1 month"},
+  {"generic": ["fondaparinux", "apixaban", "dalteparin", "enoxaparin", "dabigatran", "edoxaban", "rivaroxaban"], "brands": ["Arixtra", "Eliquis", "Fragmin", "Lovenox", "Pradaxa", "Savaysa", "Xarelto"], "group": "Anticoagulants (blood thinners)", "wait": "2 days"},
+  {"generic": ["warfarin", "heparin"], "brands": ["Coumadin", "Warfilone", "Jantoven"], "group": "Anticoagulants (blood thinners)", "wait": "7 days"},
+  {"generic": ["isotretinoin"], "brands": ["Accutane", "Amnesteem", "Absorica", "Claravis", "Myorisan", "Sotret", "Zenatane"], "group": "Acne treatment", "wait": "1 month"},
+  {"generic": ["thalidomide", "lenalidomide"], "brands": ["Thalomid", "Revlimid"], "group": "Multiple myeloma", "wait": "1 month"},
+  {"generic": ["upadacitinib"], "brands": ["Rinvoq"], "group": "Rheumatoid arthritis", "wait": "1 month"},
+  {"generic": ["finasteride"], "brands": ["Propecia", "Proscar"], "group": "Hair loss / prostate symptoms", "wait": "1 month", "check_source": true},
+  {"generic": ["dutasteride"], "brands": ["Avodart", "Jalyn"], "group": "Prostate symptoms", "wait": "6 months"},
+  {"generic": ["ublituximab", "obinutuzumab", "ofatumumab", "alemtuzumab", "ocrelizumab", "rituximab", "inebilizumab"], "brands": ["Briumvi", "Gazyva", "Kesimpta", "Lemtrada", "Ocrevus", "Ocrevus Zunovo", "Rituxan", "Riabni", "Ruxience", "Truxima", "Uplizna"], "group": "Immunosuppressants: B-cell depleting monoclonal antibody therapy", "wait": "see the AABB list", "check_source": true},
+  {"generic": ["mycophenolate mofetil"], "brands": ["Cellcept"], "group": "Immunosuppressants", "wait": "6 weeks"},
+  {"generic": ["hepatitis b immune globulin"], "brands": ["HBIG"], "group": "Hepatitis exposure", "wait": "3 months"},
+  {"generic": ["emtricitabine and tenofovir disoproxil fumarate", "emtricitabine and tenofovir alafenamide"], "brands": ["Truvada", "Descovy"], "group": "HIV prevention taken by mouth (PrEP/PEP)", "wait": "3 months"},
+  {"generic": ["cabotegravir", "lenacapavir"], "brands": ["Apretude", "Yeztugo"], "group": "Injectable HIV prevention", "wait": "2 years"},
+  {"generic": ["vismodegib", "sonidegib"], "brands": ["Erivedge", "Odomzo"], "group": "Basal cell skin cancer", "wait": "2 years"},
+  {"generic": ["teriflunomide"], "brands": ["Aubagio"], "group": "Relapsing multiple sclerosis", "wait": "2 years"},
+  {"generic": ["leflunomide"], "brands": ["Arava"], "group": "Rheumatoid arthritis", "wait": "2 years"},
+  {"generic": ["acitretin"], "brands": ["Soriatane"], "group": "Psoriasis", "wait": "3 years"},
+  {"generic": ["etretinate"], "brands": ["Tegison"], "group": "Psoriasis", "wait": "ever (permanent)"},
+  {"generic": [], "brands": [], "group": "Any medication to treat HIV (antiretroviral therapy)", "wait": "ever (permanent)"}
+ ]
+}

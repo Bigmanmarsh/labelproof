@@ -1,0 +1,42 @@
+name: ci
+on: [push, workflow_dispatch]
+permissions: { contents: read, packages: write }
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-bench.txt pytest
+      - run: python scripts/fetch_data.py                       # pinned FDARxBench, hash-checked
+      - run: python -m labelproof.split --data data/fdarx/FDARxBench-main/data --check   # split unchanged
+      - run: pytest -q
+      - run: make eval                                          # re-score every recorded run, no key
+  hydradb-image:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/fetch_data.py
+      - name: Build image (graph built inside real HydraDB 0.5.0 during the build)
+        run: docker build -t labelproof .
+      - name: Boot and smoke-test the live API on HydraDB
+        run: |
+          docker run -d -p 10000:10000 --name lp labelproof
+          for i in $(seq 1 90); do curl -sf localhost:10000/api/health && break; sleep 2; done
+          curl -sf localhost:10000/api/health | tee health.json | grep -q '"ready":true'
+          grep -q HydraDBStore health.json
+          curl -sf -X POST localhost:10000/api/ask -H 'content-type: application/json' \
+            -d '{"question":"Is orlistat contraindicated in pregnancy?"}' | tee ask.json | grep -q '2026-09-30'
+          curl -sf -X POST localhost:10000/api/ask -H 'content-type: application/json' \
+            -d '{"question":"What is the INR cutoff for starting orlistat in patients with G6PD deficiency?"}' | grep -q label_silent
+          curl -sf "localhost:10000/api/donate?drug=Plavix" | grep -q "14 days"
+      - name: Publish image
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          IMG=ghcr.io/${{ github.repository_owner }}/labelproof:latest
+          docker tag labelproof ${IMG,,} && docker push ${IMG,,}

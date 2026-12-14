@@ -1,0 +1,102 @@
+"""LabelProof web app: FastAPI over the SelfGraph/HydraDB label graph."""
+import json, os, time
+from collections import defaultdict, deque
+from pathlib import Path
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+from labelproof import graph as G, labels
+from labelproof.hybrid import Hybrid
+from labelproof.engine import Engine, changes_for, compare_section, check_meds, donate_check
+
+ROOT = Path(__file__).resolve().parent
+graphs = G.open_graphs()
+try:
+    from labelproof.llm import chat
+    chat_fn = chat if (os.environ.get("OPENROUTER_API_KEY") or (ROOT.parent / ".env").exists()) else None
+except Exception:
+    chat_fn = None
+engine = Engine(graphs, [json.loads(l)["label_raw"] for l in open(labels.FDARX, encoding="utf-8")], llm=chat_fn,
+                ontology=G.open_ontology(), versions=(V := labels.load()), hybrid=Hybrid())
+app = FastAPI(title="LabelProof", docs_url="/api/docs")
+
+HITS = defaultdict(deque)
+LIMIT, WINDOW = int(os.environ.get("RATE_LIMIT", "30")), 60
+
+
+@app.middleware("http")
+async def rate_limit(request: Request, call_next):
+    if request.url.path.startswith("/api/") and request.method == "POST":
+        ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[0]
+        q, now = HITS[ip], time.time()
+        while q and now - q[0] > WINDOW: q.popleft()
+        if len(q) >= LIMIT:
+            return JSONResponse({"error": "Too many requests, try again in a minute."}, status_code=429)
+        q.append(now)
+    return await call_next(request)
+
+
+class Ask(BaseModel):
+    question: str = Field(min_length=3, max_length=400)
+    as_of: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+
+
+class Meds(BaseModel):
+    drugs: list[str] = Field(min_length=2, max_length=10)
+
+
+@app.get("/api/health")
+def health():
+    rs = [g.readiness() for g in graphs]
+    counts = {}
+    for r in rs:
+        for k, v in (r.counts or {}).items():
+            counts[k] = counts.get(k, 0) + v if isinstance(v, (int, float)) else v
+    g0 = graphs[0]
+    return {"ready": all(r.ready for r in rs), "counts": counts, "graphs": len(graphs),
+            "store": type(g0._graph.store).__name__ if hasattr(g0, "_graph") else "?", "llm": bool(chat_fn)}
+
+
+@app.get("/api/drugs")
+def drugs(q: str = ""):
+    if not q.strip(): return []
+    hits = sorted((h for g in graphs for h in g.search(q[:80], types=["Drug"], kinds=["entity"], k=8).hits), key=lambda h: -h.score)
+    seen, out = set(), []
+    for h in hits:
+        if h.id not in seen and engine.use(h.id) and h.id in engine._home:
+            seen.add(h.id); out.append({"id": h.id, "name": h.entity.name if h.entity else h.id})
+    return out[:8]
+
+
+@app.post("/api/ask")
+def ask(body: Ask):
+    r = engine.ask(body.question, as_of=body.as_of, answer=True)
+    r.pop("llm", None)
+    return r
+
+
+@app.get("/api/changes")
+def changes(drug: str):
+    if not drug.startswith("drug:"): raise HTTPException(400, "drug id like drug:orlistat")
+    return changes_for(engine, drug)
+
+
+@app.get("/api/compare")
+def compare(drug: str, section: str):
+    return compare_section(engine, drug, section)
+
+
+@app.post("/api/check-meds")
+def meds(body: Meds):
+    return check_meds(engine, [d[:80] for d in body.drugs])
+
+
+@app.get("/api/donate")
+def donate(drug: str):
+    if not 2 < len(drug) < 80: raise HTTPException(400, "medicine name, 3-80 characters")
+    return donate_check(engine, drug)
+
+
+if (ROOT / "public").exists():
+    app.mount("/", StaticFiles(directory=ROOT / "public", html=True), name="site")

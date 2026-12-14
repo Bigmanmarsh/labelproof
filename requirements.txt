@@ -1,0 +1,5 @@
+selfgraph[kuzu]==0.3.0
+neo4j>=5.14
+fastapi==0.168.0
+uvicorn==0.56.0
+numpy

@@ -1,0 +1,4 @@
+-r requirements.txt
+rank_bm25
+PyStemmer
+fastembed==0.9.1

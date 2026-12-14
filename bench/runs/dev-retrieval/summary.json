@@ -1,0 +1,114 @@
+{
+ "graph": {
+  "factual": {
+   "n": 1213,
+   "all_gold": 71.0,
+   "any_gold": 91.0,
+   "passage_recall": 78.4,
+   "refused_by_code": 0.4,
+   "latency_p50_s": 0.079,
+   "latency_p90_s": 0.112,
+   "cost_per_1000_q_usd": 0.0
+  },
+  "all": {
+   "n": 2655,
+   "all_gold": 73.4,
+   "any_gold": 91.8,
+   "passage_recall": 81.1,
+   "refused_by_code": 19.5,
+   "latency_p50_s": 0.098,
+   "latency_p90_s": 0.162,
+   "cost_per_1000_q_usd": 0.0
+  },
+  "numeric": {
+   "n": 167,
+   "all_gold": 95.2,
+   "any_gold": 95.2,
+   "passage_recall": 95.2,
+   "refused_by_code": 2.4,
+   "latency_p50_s": 0.099,
+   "latency_p90_s": 0.14,
+   "cost_per_1000_q_usd": 0.0
+  },
+  "refusal": {
+   "n": 626,
+   "refused_by_code": 78.3,
+   "latency_p50_s": 0.152,
+   "latency_p90_s": 0.194,
+   "cost_per_1000_q_usd": 0.0
+  },
+  "multihop": {
+   "n": 476,
+   "all_gold": 64.9,
+   "any_gold": 92.2,
+   "passage_recall": 78.6,
+   "refused_by_code": 3.6,
+   "latency_p50_s": 0.109,
+   "latency_p90_s": 0.151,
+   "cost_per_1000_q_usd": 0.0
+  },
+  "list": {
+   "n": 173,
+   "all_gold": 93.1,
+   "any_gold": 93.1,
+   "passage_recall": 93.1,
+   "refused_by_code": 0.6,
+   "latency_p50_s": 0.088,
+   "latency_p90_s": 0.113,
+   "cost_per_1000_q_usd": 0.0
+  }
+ },
+ "rag": {
+  "factual": {
+   "n": 1213,
+   "all_gold": 67.4,
+   "any_gold": 85.0,
+   "passage_recall": 73.0,
+   "refused_by_code": 0.0,
+   "latency_p50_s": 0.011,
+   "latency_p90_s": 0.016
+  },
+  "all": {
+   "n": 2655,
+   "all_gold": 72.4,
+   "any_gold": 90.3,
+   "passage_recall": 79.5,
+   "refused_by_code": 0.0,
+   "latency_p50_s": 0.013,
+   "latency_p90_s": 0.019
+  },
+  "numeric": {
+   "n": 167,
+   "all_gold": 99.4,
+   "any_gold": 99.4,
+   "passage_recall": 99.4,
+   "refused_by_code": 0.0,
+   "latency_p50_s": 0.014,
+   "latency_p90_s": 0.018
+  },
+  "refusal": {
+   "n": 626,
+   "refused_by_code": 0.0,
+   "latency_p50_s": 0.015,
+   "latency_p90_s": 0.019
+  },
+  "multihop": {
+   "n": 476,
+   "all_gold": 67.6,
+   "any_gold": 98.7,
+   "passage_recall": 83.2,
+   "refused_by_code": 0.0,
+   "latency_p50_s": 0.016,
+   "latency_p90_s": 0.02
+  },
+  "list": {
+   "n": 173,
+   "all_gold": 95.4,
+   "any_gold": 95.4,
+   "passage_recall": 95.4,
+   "refused_by_code": 0.0,
+   "latency_p50_s": 0.012,
+   "latency_p90_s": 0.017
+  }
+ }
+}

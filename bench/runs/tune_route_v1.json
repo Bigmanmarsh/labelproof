@@ -1,0 +1,288 @@
+{
+ "grid": {
+  "A (0, 0)": {
+   "all": 71.2,
+   "factual": 66.2,
+   "list": 93.3,
+   "multihop": 65.2,
+   "numeric": 98.9
+  },
+  "A (0, 0.5)": {
+   "all": 71.9,
+   "factual": 67.3,
+   "list": 93.3,
+   "multihop": 64.8,
+   "numeric": 98.9
+  },
+  "A (0, 1.0)": {
+   "all": 72.1,
+   "factual": 68.3,
+   "list": 92.0,
+   "multihop": 63.3,
+   "numeric": 98.9
+  },
+  "A (0, 1.5)": {
+   "all": 72.4,
+   "factual": 69.2,
+   "list": 92.0,
+   "multihop": 62.9,
+   "numeric": 97.9
+  },
+  "A (0, 2.0)": {
+   "all": 72.3,
+   "factual": 70.0,
+   "list": 92.0,
+   "multihop": 60.0,
+   "numeric": 97.9
+  },
+  "A (0.5, 0)": {
+   "all": 71.8,
+   "factual": 66.5,
+   "list": 94.7,
+   "multihop": 66.2,
+   "numeric": 98.9
+  },
+  "A (0.5, 0.5)": {
+   "all": 72.7,
+   "factual": 68.2,
+   "list": 93.3,
+   "multihop": 66.2,
+   "numeric": 98.9
+  },
+  "A (0.5, 1.0)": {
+   "all": 73.1,
+   "factual": 68.8,
+   "list": 92.0,
+   "multihop": 66.7,
+   "numeric": 98.9
+  },
+  "A (0.5, 1.5)": {
+   "all": 73.3,
+   "factual": 69.5,
+   "list": 92.0,
+   "multihop": 65.7,
+   "numeric": 98.9
+  },
+  "A (0.5, 2.0)": {
+   "all": 73.3,
+   "factual": 69.8,
+   "list": 92.0,
+   "multihop": 64.8,
+   "numeric": 98.9
+  },
+  "A (1.0, 0)": {
+   "all": 71.8,
+   "factual": 66.7,
+   "list": 96.0,
+   "multihop": 65.2,
+   "numeric": 98.9
+  },
+  "A (1.0, 0.5)": {
+   "all": 72.9,
+   "factual": 68.3,
+   "list": 94.7,
+   "multihop": 66.2,
+   "numeric": 98.9
+  },
+  "A (1.0, 1.0)": {
+   "all": 73.2,
+   "factual": 68.7,
+   "list": 93.3,
+   "multihop": 67.1,
+   "numeric": 98.9
+  },
+  "A (1.0, 1.5)": {
+   "all": 73.6,
+   "factual": 69.5,
+   "list": 90.7,
+   "multihop": 67.6,
+   "numeric": 98.9
+  },
+  "A (1.0, 2.0)": {
+   "all": 73.8,
+   "factual": 70.0,
+   "list": 90.7,
+   "multihop": 67.1,
+   "numeric": 98.9
+  },
+  "A (1.5, 0)": {
+   "all": 72.2,
+   "factual": 66.3,
+   "list": 96.0,
+   "multihop": 68.1,
+   "numeric": 98.9
+  },
+  "A (1.5, 0.5)": {
+   "all": 73.1,
+   "factual": 67.8,
+   "list": 96.0,
+   "multihop": 68.1,
+   "numeric": 98.9
+  },
+  "A (1.5, 1.0)": {
+   "all": 73.3,
+   "factual": 68.5,
+   "list": 92.0,
+   "multihop": 68.6,
+   "numeric": 98.9
+  },
+  "A (1.5, 1.5)": {
+   "all": 73.8,
+   "factual": 69.2,
+   "list": 92.0,
+   "multihop": 69.0,
+   "numeric": 98.9
+  },
+  "A (1.5, 2.0)": {
+   "all": 74.4,
+   "factual": 70.0,
+   "list": 92.0,
+   "multihop": 69.5,
+   "numeric": 98.9
+  },
+  "B (0, 0)": {
+   "all": 72.3,
+   "factual": 67.7,
+   "list": 95.9,
+   "multihop": 66.8,
+   "numeric": 100.0
+  },
+  "B (0, 0.5)": {
+   "all": 73.8,
+   "factual": 69.8,
+   "list": 96.9,
+   "multihop": 67.5,
+   "numeric": 100.0
+  },
+  "B (0, 1.0)": {
+   "all": 74.5,
+   "factual": 70.9,
+   "list": 96.9,
+   "multihop": 67.5,
+   "numeric": 100.0
+  },
+  "B (0, 1.5)": {
+   "all": 74.7,
+   "factual": 72.1,
+   "list": 96.9,
+   "multihop": 66.0,
+   "numeric": 98.6
+  },
+  "B (0, 2.0)": {
+   "all": 74.8,
+   "factual": 72.6,
+   "list": 96.9,
+   "multihop": 65.3,
+   "numeric": 98.6
+  },
+  "B (0.5, 0)": {
+   "all": 73.1,
+   "factual": 68.3,
+   "list": 95.9,
+   "multihop": 68.3,
+   "numeric": 100.0
+  },
+  "B (0.5, 0.5)": {
+   "all": 74.0,
+   "factual": 69.6,
+   "list": 96.9,
+   "multihop": 68.7,
+   "numeric": 100.0
+  },
+  "B (0.5, 1.0)": {
+   "all": 74.5,
+   "factual": 70.5,
+   "list": 96.9,
+   "multihop": 68.7,
+   "numeric": 100.0
+  },
+  "B (0.5, 1.5)": {
+   "all": 75.1,
+   "factual": 71.6,
+   "list": 96.9,
+   "multihop": 68.3,
+   "numeric": 100.0
+  },
+  "B (0.5, 2.0)": {
+   "all": 75.5,
+   "factual": 72.4,
+   "list": 96.9,
+   "multihop": 68.7,
+   "numeric": 98.6
+  },
+  "B (1.0, 0)": {
+   "all": 73.1,
+   "factual": 68.2,
+   "list": 94.9,
+   "multihop": 69.1,
+   "numeric": 100.0
+  },
+  "B (1.0, 0.5)": {
+   "all": 74.2,
+   "factual": 69.5,
+   "list": 94.9,
+   "multihop": 70.6,
+   "numeric": 100.0
+  },
+  "B (1.0, 1.0)": {
+   "all": 74.7,
+   "factual": 70.1,
+   "list": 94.9,
+   "multihop": 70.9,
+   "numeric": 100.0
+  },
+  "B (1.0, 1.5)": {
+   "all": 75.1,
+   "factual": 70.8,
+   "list": 94.9,
+   "multihop": 70.9,
+   "numeric": 100.0
+  },
+  "B (1.0, 2.0)": {
+   "all": 75.2,
+   "factual": 71.6,
+   "list": 95.9,
+   "multihop": 69.4,
+   "numeric": 98.6
+  },
+  "B (1.5, 0)": {
+   "all": 72.8,
+   "factual": 68.2,
+   "list": 93.9,
+   "multihop": 68.7,
+   "numeric": 98.6
+  },
+  "B (1.5, 0.5)": {
+   "all": 73.5,
+   "factual": 69.2,
+   "list": 93.9,
+   "multihop": 69.1,
+   "numeric": 98.6
+  },
+  "B (1.5, 1.0)": {
+   "all": 74.1,
+   "factual": 69.8,
+   "list": 93.9,
+   "multihop": 70.2,
+   "numeric": 98.6
+  },
+  "B (1.5, 1.5)": {
+   "all": 74.5,
+   "factual": 70.6,
+   "list": 93.9,
+   "multihop": 69.8,
+   "numeric": 98.6
+  },
+  "B (1.5, 2.0)": {
+   "all": 74.9,
+   "factual": 71.6,
+   "list": 93.9,
+   "multihop": 69.4,
+   "numeric": 97.2
+  }
+ },
+ "chosen_on_A": [
+  1.5,
+  2.0
+ ]
+}

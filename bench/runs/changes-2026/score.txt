@@ -1,0 +1,7 @@
+Sealed label-change test: 201 questions (f77ae41289c9), top 6
+ok = the right version's changed section was retrieved AND no passage came from a version not in force
+system         all  current  as_of  change  stale passages
+rag_stale     26.4      0.0   79.1     0.0           33.3%
+rag_mixed     18.4     19.4    0.0    35.8           34.1%
+rag_filter    52.7     79.1   79.1     0.0            0.0%
+graph         81.6     79.1   82.1    83.6            0.0%

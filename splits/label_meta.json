@@ -1,0 +1,5602 @@
+{
+"": {
+"class": "no class",
+"drug": "tmp_b4d6ab4c-6bc9-42d4-acf2-9fb0e871fd8c",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": null,
+"route": "unknown"
+},
+"0004a0bb-87c0-46f8-b36a-95c98107395d": {
+"class": "no class",
+"drug": "Varenicline",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250508",
+"route": "ORAL"
+},
+"002b4031-5869-4c0f-9be3-5d289746cefc": {
+"class": "no class",
+"drug": "Signature Care Allergy Relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251216",
+"route": "unknown"
+},
+"005948c5-97fe-4f07-81bb-33a691261c51": {
+"class": "no class",
+"drug": "HealthMart Loratadine ODT",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20120810",
+"route": "unknown"
+},
+"00623958-a8fe-47d1-a0d2-0aa4e2f7966e": {
+"class": "no class",
+"drug": "Gastrocrom",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20240626",
+"route": "ORAL"
+},
+"00c42c5c-d19e-4130-aa08-a8bbd47d3e5b": {
+"class": "Osmotic Laxative [EPC]",
+"drug": "Enulose",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20220601",
+"route": "ORAL"
+},
+"01683314-5996-dbe4-e063-6394a90aa07a": {
+"class": "no class",
+"drug": "atorvastatin calcium",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20241213",
+"route": "unknown"
+},
+"017bc6a3-5b3d-2381-e063-6394a90abece": {
+"class": "Thiazide Diuretic [EPC]",
+"drug": "olmesartan medoxomil-hydrochlorothiazide",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260119",
+"route": "ORAL"
+},
+"01db011d-924c-40e4-bd5d-44eb267b8de1": {
+"class": "Cholinergic Nicotinic Agonist [EPC]",
+"drug": "Nicorette Fruit Chill nicotine polacrilex",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20241230",
+"route": "ORAL"
+},
+"023a46f0-8d1c-4f62-953d-3e6458a54f6e": {
+"class": "no class",
+"drug": "Nuvicare-Allergy Relief Loratadine Tablets, 10 mg",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250701",
+"route": "ORAL"
+},
+"0295d202-1cfe-7659-e063-6294a90a476e": {
+"class": "no class",
+"drug": "Rubraca",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261016",
+"route": "ORAL"
+},
+"029fda33-9df4-465d-8f43-40c61b26bb76": {
+"class": "no class",
+"drug": "Thiothixene",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100114",
+"route": "unknown"
+},
+"036f8eaa-7eb9-46f4-b42e-3c8c7e49e450": {
+"class": "no class",
+"drug": "ValuMeds 24-Hour Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251023",
+"route": "ORAL"
+},
+"0371368b-dca6-af2f-e063-6394a90a0ac0": {
+"class": "no class",
+"drug": "Claritin Chewable Grape and Bubblegum",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251204",
+"route": "ORAL"
+},
+"03880372-2c68-45c6-a53a-f420c49541d6": {
+"class": "no class",
+"drug": "EDURANT",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250828",
+"route": "ORAL"
+},
+"0391f182-1958-9fef-a944-53b229ce99e7": {
+"class": "Sympathomimetic-like Agent [EPC]",
+"drug": "Provigil",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260916",
+"route": "ORAL"
+},
+"03c449a1-9b40-a7da-e063-6394a90a984e": {
+"class": "no class",
+"drug": "Levetiracetam ER",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250122",
+"route": "ORAL"
+},
+"0428e1fd-3e1b-44fe-83fe-cf6be0915552": {
+"class": "no class",
+"drug": "JUNEL FE 28 DAY",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250501",
+"route": "unknown"
+},
+"04334889-f75e-4a19-a8b4-47b8db18b9aa": {
+"class": "Expectorant [EPC]",
+"drug": "Equaline Mucus DM",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20261113",
+"route": "ORAL"
+},
+"043b0ab4-8fba-37d1-e063-6394a90a4cd4": {
+"class": "no class",
+"drug": "Anti-Diarrheal, Caseys 4good",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20241229",
+"route": "ORAL"
+},
+"04569279-6b8e-49cf-86d3-f4921ffd9967": {
+"class": "no class",
+"drug": "Lyleq",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20220420",
+"route": "unknown"
+},
+"04a413fe-95f4-47a7-42ac-283a9e78297d": {
+"class": "no class",
+"drug": "Trecator",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20250725",
+"route": "unknown"
+},
+"05c34ddf-a0f7-4267-83f5-d02be3defc37": {
+"class": "no class",
+"drug": "RIDAURA",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20111215",
+"route": "unknown"
+},
+"06d1c443-ec23-4aa1-a7f3-f2b7ffcc2588": {
+"class": "no class",
+"drug": "careone childrens allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20261106",
+"route": "ORAL"
+},
+"06f66e98-e6ee-4538-9506-6c1282cc14c1": {
+"class": "Human Immunodeficiency Virus Nucleoside Analog Reverse Transcriptase Inhibitor [EPC]",
+"drug": "DESCOVY",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20261120",
+"route": "ORAL"
+},
+"06f99f59-e702-49f1-bb1d-e7cf58c54c30": {
+"class": "no class",
+"drug": "Loperamide HCl and Simethicone",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20220830",
+"route": "ORAL"
+},
+"071e71b8-bb53-4075-9bda-2ec48affa018": {
+"class": "no class",
+"drug": "Azithromycin",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20251024",
+"route": "unknown"
+},
+"07504afc-f0b6-40f6-8719-cd1c3e67fc35": {
+"class": "no class",
+"drug": "CaroSpir",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20240412",
+"route": "unknown"
+},
+"077a92f6-9f1b-479a-87c7-c92b5db6aa9c": {
+"class": "Gonadotropin Releasing Hormone Receptor Antagonist [EPC]",
+"drug": "Orgovyx",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261008",
+"route": "ORAL"
+},
+"07b709fd-a2a1-4ff1-ad19-827d38e84562": {
+"class": "no class",
+"drug": "Sevelamer Carbonate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250627",
+"route": "ORAL"
+},
+"080a1789-f2d0-4d31-aa63-08cd703c7779": {
+"class": "no class",
+"drug": "Medrol",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20200624",
+"route": "unknown"
+},
+"08c9d3dd-717b-0148-e054-00144ff8d46c": {
+"class": "no class",
+"drug": "Acclean Chlorhexidine Gluconate 0.12% Oral Rinse",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20260429",
+"route": "unknown"
+},
+"08e07fae-3191-b6a3-c894-d3a8cc53923f": {
+"class": "no class",
+"drug": "Adefovir dipivoxil",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20250722",
+"route": "unknown"
+},
+"0a66f606-5e6f-473d-8a1e-9ef316adb2e2": {
+"class": "no class",
+"drug": "Fosinopril sodium",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20211025",
+"route": "ORAL"
+},
+"0b87cef0-610c-469d-92ba-4007f4bc3878": {
+"class": "Progestin [EPC]",
+"drug": "Incassia",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20210914",
+"route": "ORAL"
+},
+"0cab7aa8-ded3-46f1-b801-2663cc9b0173": {
+"class": "no class",
+"drug": "Cetirizine Hydrochloride",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251003",
+"route": "ORAL"
+},
+"0d59780a-ef22-4b67-8b42-9795dbec8db0": {
+"class": "no class",
+"drug": "Naproxen Sodium and Diphenhydramine HCl",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20261007",
+"route": "ORAL"
+},
+"0d5f6e14-5e42-494b-be1f-a46731007a0d": {
+"class": "Expectorant [EPC]",
+"drug": "equate mucus d",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260319",
+"route": "ORAL"
+},
+"0d981fbd-3605-417b-91d7-799b21c1a9e3": {
+"class": "no class",
+"drug": "Doxepin Hydrochloride",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20260625",
+"route": "unknown"
+},
+"0e198d28-4986-4b93-833f-17c7ed4ce13e": {
+"class": "no class",
+"drug": "Camrese",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20241031",
+"route": "unknown"
+},
+"0fd1d45d-cdcf-4e67-8cd7-2263a86bd3c7": {
+"class": "no class",
+"drug": "meijer",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20140321",
+"route": "unknown"
+},
+"10644068-fa47-4e3b-9e93-f57ebac3dd17": {
+"class": "no class",
+"drug": "CYTOTEC",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100401",
+"route": "unknown"
+},
+"10727aa8-a03e-4b61-9a80-a024cb4a2d28": {
+"class": "no class",
+"drug": "CYCLOSERINE",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20230119",
+"route": "unknown"
+},
+"10a6eba7-e400-ce97-e063-6294a90af3bd": {
+"class": "Nonsteroidal Anti-inflammatory Drug [EPC]",
+"drug": "Ibuprofen",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260623",
+"route": "ORAL"
+},
+"10ecae6f-386f-e199-e063-6294a90a680b": {
+"class": "Progestin [EPC]",
+"drug": "AMAZON BASIC CARE LEVONORGESTREL",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250404",
+"route": "ORAL"
+},
+"113da68e-f658-082a-e063-6294a90ad929": {
+"class": "no class",
+"drug": "AMAZON BASIC CARE ALLERGY RELIEF",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260828",
+"route": "ORAL"
+},
+"11ee25bc-f501-4f9d-b63d-63b2eee0147e": {
+"class": "no class",
+"drug": "Sapropterin Dihydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250610",
+"route": "ORAL"
+},
+"12460719-ff39-49b3-95f8-85e547ad0076": {
+"class": "Expectorant [EPC]",
+"drug": "foster and thrive mucus relief d",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260804",
+"route": "ORAL"
+},
+"1278cd76-b8e9-42d9-ad19-6858e72cf9f2": {
+"class": "no class",
+"drug": "TIADYLT ER",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250502",
+"route": "ORAL"
+},
+"1289db0e-5179-d157-e063-6294a90ab758": {
+"class": "no class",
+"drug": "Memantine HCL",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240229",
+"route": "ORAL"
+},
+"129c48eb-29f2-462b-ad8a-b3bf1b193115": {
+"class": "Dihydropyridine Calcium Channel Blocker [EPC]",
+"drug": "Felopdipine",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240807",
+"route": "ORAL"
+},
+"12a11cd7-5087-4eb8-aa52-4fad402450f7": {
+"class": "no class",
+"drug": "DASH Chlorhexidine Gluconate 0.12% Oral Rinse",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20230804",
+"route": "ORAL"
+},
+"13143eb6-2fe8-487b-e063-6294a90a967e": {
+"class": "Nonsteroidal Anti-inflammatory Drug [EPC]",
+"drug": "Infants Ibuprofen",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240327",
+"route": "ORAL"
+},
+"13851c9a-a226-481b-9db5-bc7053997df7": {
+"class": "Osmotic Laxative [EPC]",
+"drug": "Polyethylene Gycol 3350",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250317",
+"route": "ORAL"
+},
+"14051537-9d6c-4f73-a6e9-5eed554bbf65": {
+"class": "Progestin [EPC]",
+"drug": "Fem Choice morning after",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250404",
+"route": "ORAL"
+},
+"14614dc4-2ed1-4601-9873-e38d74344ce8": {
+"class": "no class",
+"drug": "Childrens Wal-itin",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20140324",
+"route": "unknown"
+},
+"14acf572-e1f0-40f5-82cf-357cb2f3a051": {
+"class": "no class",
+"drug": "dg health childrens allergy",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250507",
+"route": "ORAL"
+},
+"15ac4116-ed68-40c0-936c-7be1ef141249": {
+"class": "no class",
+"drug": "All Day Allergy Relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20260608",
+"route": "unknown"
+},
+"15c3f848-fef6-433b-e063-6394a90abd2b": {
+"class": "no class",
+"drug": "Alavert",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240501",
+"route": "ORAL"
+},
+"15d801a0-f0a5-40c1-bc88-d5ba9a02c696": {
+"class": "Anti-epileptic Agent [EPC]",
+"drug": "Lamotrigine",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260727",
+"route": "ORAL"
+},
+"16980933-441f-4ce3-a6d1-cc6ae6c17eff": {
+"class": "no class",
+"drug": "HealthMart",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20140321",
+"route": "unknown"
+},
+"16c12a56-4550-414b-ac9d-b785b41fea6b": {
+"class": "Janus Kinase Inhibitor [EPC]",
+"drug": "CIBINQO",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20261015",
+"route": "ORAL"
+},
+"16f2b9c4-a260-4a31-bd52-e5945913246c": {
+"class": "Anthelmintic [EPC]",
+"drug": "PRAZIQUANTEL",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260812",
+"route": "ORAL"
+},
+"170061e9-e529-4ff0-e054-00144ff8d46c": {
+"class": "no class",
+"drug": "Children Claritin",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250515",
+"route": "ORAL"
+},
+"1750cd94-b443-49df-9c53-eb5b68f66092": {
+"class": "no class",
+"drug": "Prucalopride succinate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250710",
+"route": "ORAL"
+},
+"17569b2c-38f9-43bd-87ac-eb82b64866e6": {
+"class": "no class",
+"drug": "CareOne Diarrhea Control",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251217",
+"route": "ORAL"
+},
+"177daa65-2e7d-4ff4-887e-b927d6ed8825": {
+"class": "Progestin [EPC]",
+"drug": "Econ Morning After",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250404",
+"route": "ORAL"
+},
+"17ffc094-8ca7-45d2-80d8-fd043bc9a221": {
+"class": "Hepatitis C Virus Nucleotide Analog NS5B Polymerase Inhibitor [EPC]",
+"drug": "Vosevi",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250714",
+"route": "ORAL"
+},
+"18d7820d-471f-4ee2-9ec6-25d8d27c77de": {
+"class": "Thiazide Diuretic [EPC]",
+"drug": "Exforge HCT",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20261028",
+"route": "ORAL"
+},
+"192e6ed7-9e8c-4772-9e3b-5912a1c63a31": {
+"class": "no class",
+"drug": "Miglitol",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20191023",
+"route": "unknown"
+},
+"19479eeb-f507-48a8-bca3-c9cc0a0f6021": {
+"class": "no class",
+"drug": "ERGOTAMINE",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20130410",
+"route": "unknown"
+},
+"197d31d3-eec8-49c7-9640-918ff138fea2": {
+"class": "Progestin [EPC]",
+"drug": "Emzahh",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20230410",
+"route": "ORAL"
+},
+"19fb573f-29a1-4166-becb-0698cfbb682c": {
+"class": "no class",
+"drug": "Indoor Outdoor Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20221130",
+"route": "ORAL"
+},
+"1aaf9375-ae3d-4fed-9cd1-24102e00be1a": {
+"class": "Benzodiazepine [EPC]",
+"drug": "Diazepam Intensol",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261001",
+"route": "ORAL"
+},
+"1aeedfda-1686-7500-e054-00144ff88e88": {
+"class": "no class",
+"drug": "Morning After",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20191223",
+"route": "unknown"
+},
+"1af66b7a-4ab8-40d8-abdd-22d3310228a8": {
+"class": "Histamine-1 Receptor Antagonist [EPC]",
+"drug": "CLARINEX-D 12 HOUR",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251112",
+"route": "ORAL"
+},
+"1aff28b0-93eb-5e44-9164-d76ffd08cd59": {
+"class": "no class",
+"drug": "VALTYA 1/50",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250205",
+"route": "unknown"
+},
+"1b49df80-be4f-47e0-a0b7-123f3e69395b": {
+"class": "Cytomegalovirus DNA Terminase Complex Inhibitor [EPC]",
+"drug": "PREVYMIS",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260114",
+"route": "ORAL"
+},
+"1b6503dc-0852-4a4c-9fc3-ac9c5ffd447a": {
+"class": "no class",
+"drug": "Isosorbide",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100603",
+"route": "unknown"
+},
+"1c0511d0-fe63-45c6-8da2-6ceeb56edb17": {
+"class": "Barbiturate [EPC]",
+"drug": "Butalbital, Acetaminophen, Caffeine",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20190301",
+"route": "ORAL"
+},
+"1cd07b54-f66f-4040-9058-462324267196": {
+"class": "no class",
+"drug": "Cenestin",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20040901",
+"route": "unknown"
+},
+"1cd1d710-0c4d-49ef-8b7d-daac8597b2a9": {
+"class": "no class",
+"drug": "Good Sense",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20150420",
+"route": "unknown"
+},
+"1cd497b4-d97e-447a-9251-710d2fddbf23": {
+"class": "no class",
+"drug": "topcare loperamide hydrochloride",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250401",
+"route": "ORAL"
+},
+"1cf090a2-b6c0-42cd-857e-60a9cd85fe19": {
+"class": "no class",
+"drug": "AMILORIDE HYDROCHLORIDE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20090630",
+"route": "unknown"
+},
+"1d53a4c5-576a-4d1b-af8e-180daea093b8": {
+"class": "no class",
+"drug": "Childrens",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20160127",
+"route": "unknown"
+},
+"1e1b2f79-678a-472a-b924-66909c8a4b2e": {
+"class": "no class",
+"drug": "ENSACOVE",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260217",
+"route": "ORAL"
+},
+"1e2f2025-0350-40c4-ab42-3b57f3d105a6": {
+"class": "no class",
+"drug": "diltiazem hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250501",
+"route": "ORAL"
+},
+"1e379543-c4cf-4e72-953b-db15b7f0c2a1": {
+"class": "no class",
+"drug": "Orapred",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250603",
+"route": "ORAL"
+},
+"1e484a50-55db-4b85-8c57-6cd1b0353abd": {
+"class": "Endothelin Receptor Antagonist [EPC]",
+"drug": "OPSUMIT",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250411",
+"route": "ORAL"
+},
+"1e547fac-a9e5-4c7b-adba-4e6b75141183": {
+"class": "no class",
+"drug": "Rizatriptan Benzoate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260908",
+"route": "ORAL"
+},
+"1eb20ef6-7a56-5b3e-e054-00144ff88e88": {
+"class": "no class",
+"drug": "Omega-3 Well Pack",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20150901",
+"route": "unknown"
+},
+"1ef87b6c-9d32-44ac-8c55-8bf01424cc45": {
+"class": "no class",
+"drug": "Cleocin Pediatric",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260601",
+"route": "ORAL"
+},
+"20406b7d-c989-40a5-b066-f3336c27a5fa": {
+"class": "no class",
+"drug": "EXCEDRIN MIGRAINE acetaminophen, aspirin (nsaid) and caffeine",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20230720",
+"route": "unknown"
+},
+"204a6f7e-c9a4-472b-abd2-9527bda64d17": {
+"class": "Hedgehog Pathway Inhibitor [EPC]",
+"drug": "Daurismo",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251212",
+"route": "ORAL"
+},
+"2053418b-a76b-4ec4-8fbe-9898ecba4502": {
+"class": "no class",
+"drug": "Childrens Non-Drowsy",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20121030",
+"route": "unknown"
+},
+"2074d52e-8c0a-4e69-bfb1-864ffc07e25f": {
+"class": "no class",
+"drug": "kirkland signature allerclear",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240117",
+"route": "ORAL"
+},
+"207bb11e-6029-4506-92d2-2d8a776b9408": {
+"class": "no class",
+"drug": "Doxepin",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250502",
+"route": "ORAL"
+},
+"207dfcf6-5239-c907-e5fe-35372da57dd9": {
+"class": "no class",
+"drug": "VALTYA 1/35",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250205",
+"route": "unknown"
+},
+"20b438e1-f461-48fa-b007-4c02ecb91b68": {
+"class": "no class",
+"drug": "leader childrens allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20210617",
+"route": "ORAL"
+},
+"2102da5f-a1a0-4ac7-a1f6-38698cf7273a": {
+"class": "no class",
+"drug": "IBSRELA",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250528",
+"route": "ORAL"
+},
+"211290a4-5e26-4784-aa99-8ccaf2eaaa15": {
+"class": "CCR5 Co-receptor Antagonist [EPC]",
+"drug": "Maraviroc",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250623",
+"route": "ORAL"
+},
+"21149cc3-049b-43e2-b141-c9499160556c": {
+"class": "no class",
+"drug": "TAVALISSE",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251105",
+"route": "ORAL"
+},
+"211ef2da-2868-4a77-8055-1cb2cd78e24b": {
+"class": "no class",
+"drug": "Gleevec",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20260713",
+"route": "unknown"
+},
+"22b07167-2b7b-42ba-9ae9-cf58c98a2ab2": {
+"class": "no class",
+"drug": "Lanthanum Carbonate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250506",
+"route": "ORAL"
+},
+"232053f0-737b-46b0-959f-9edb26d82cbf": {
+"class": "no class",
+"drug": "Equaline Allergy Relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20261025",
+"route": "unknown"
+},
+"23820efc-4df7-9dc9-e063-6394a90a0bb4": {
+"class": "no class",
+"drug": "Quetiapine Fumarate ER",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20241002",
+"route": "ORAL"
+},
+"23fc71d7-0367-4e71-848a-ed72957bd230": {
+"class": "no class",
+"drug": "Desmopressin Acetate",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20110112",
+"route": "unknown"
+},
+"249b19fd-d5b3-4c93-92bb-f277797015b4": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "Signature Care Acid Reducer Complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250327",
+"route": "ORAL"
+},
+"25329c7d-76e7-47b3-914e-ac367bbb750b": {
+"class": "no class",
+"drug": "Equaline Childrens Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20230817",
+"route": "ORAL"
+},
+"25676fc2-1f1f-40d2-8e84-3e52c8abda49": {
+"class": "no class",
+"drug": "Emergency Contraceptive",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20230627",
+"route": "unknown"
+},
+"258e1602-a3cf-4ccc-ca80-73dbbfb812ff": {
+"class": "Estrogen [EPC]",
+"drug": "Premarin",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260604",
+"route": "ORAL"
+},
+"25b0d184-2a4c-42b0-9a57-7a00fa3e0cd7": {
+"class": "no class",
+"drug": "Citalopram",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260715",
+"route": "ORAL"
+},
+"25db7cc0-604c-3d6b-e063-6394a90a337f": {
+"class": "no class",
+"drug": "Tizanidine",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261113",
+"route": "ORAL"
+},
+"26933e69-eb24-4058-8b69-6b62ace02377": {
+"class": "no class",
+"drug": "Premier Value",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251120",
+"route": "unknown"
+},
+"26fcc267-c8d7-e059-1bcf-830dded43690": {
+"class": "no class",
+"drug": "Alfuzosin Hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260903",
+"route": "ORAL"
+},
+"27235c87-2fe9-458f-8eb0-b9880199cd5a": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "Basic Care Dual Action Complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20220711",
+"route": "ORAL"
+},
+"2732e2b8-2ba0-40f3-9ca1-d6552c18455f": {
+"class": "no class",
+"drug": "Lansoprazole",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20180924",
+"route": "unknown"
+},
+"27f15fac-7d98-4114-a2ec-92494a91da98": {
+"class": "GLP-1 Receptor Agonist [EPC]",
+"drug": "RYBELSUS",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260130",
+"route": "ORAL"
+},
+"27f17ae7-939b-402e-9498-3b6611104089": {
+"class": "Nonsteroidal Anti-inflammatory Drug [EPC]",
+"drug": "CELECOXIB",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260721",
+"route": "ORAL"
+},
+"286214e2-a65b-f43b-e063-6394a90a33be": {
+"class": "no class",
+"drug": "Guanfacine ER",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20241203",
+"route": "ORAL"
+},
+"28b360dc-6337-4cae-a5bb-79f974b5a3b2": {
+"class": "no class",
+"drug": "EXXUA",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20251216",
+"route": "unknown"
+},
+"29891f95-9079-4880-7abc-194e49767dd5": {
+"class": "no class",
+"drug": "Gengraf",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20260301",
+"route": "unknown"
+},
+"2a2eee86-273e-4718-8f78-34f15e193040": {
+"class": "no class",
+"drug": "Generlac",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251208",
+"route": "unknown"
+},
+"2a6fe05a-fcd4-42d1-bf5d-1d39ac273363": {
+"class": "Nitrate Vasodilator [EPC]",
+"drug": "isosorbide dinitrate and hydralazine hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240701",
+"route": "ORAL"
+},
+"2a834b33-5759-4e54-9adc-379310656dee": {
+"class": "no class",
+"drug": "Basic Care Allergy Relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20200819",
+"route": "unknown"
+},
+"2aa10bc8-4d85-49c8-ad9b-7a555b26fe0d": {
+"class": "no class",
+"drug": "Sunmark Loratadine ODT",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20120814",
+"route": "unknown"
+},
+"2ac0d97a-35a9-4656-a614-1c8c06a89650": {
+"class": "no class",
+"drug": "Western Family",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20140327",
+"route": "unknown"
+},
+"2b25ef01-5c9e-11e1-b86c-0800200c9a66": {
+"class": "Thalidomide Analog [EPC]",
+"drug": "Pomalyst",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250226",
+"route": "ORAL"
+},
+"2b62f40a-610e-4f37-8798-eaa7bf9377cd": {
+"class": "no class",
+"drug": "NifedicalXL",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20131002",
+"route": "unknown"
+},
+"2bd238d4-4657-4341-9c28-1b468b8f3bf8": {
+"class": "no class",
+"drug": "Caffeine Citrate Oral Solution",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20230731",
+"route": "ORAL"
+},
+"2c57a992-619b-40ce-9395-f12ac47a2c67": {
+"class": "Dihydrofolate Reductase Inhibitor Antimalarial [EPC]",
+"drug": "Pyrimethamine",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20210819",
+"route": "ORAL"
+},
+"2c6d9f8c-bc74-4e1a-bd51-50f84ab63a15": {
+"class": "no class",
+"drug": "berkley jensen allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260206",
+"route": "ORAL"
+},
+"2d8c4743-9a77-4ef5-81c8-a372312b9e65": {
+"class": "no class",
+"drug": "Childrens Loratadine",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20120928",
+"route": "unknown"
+},
+"2e84a188-34c6-4299-8de8-669ca855def7": {
+"class": "no class",
+"drug": "SUNMARK CHILDRENS LORATADINE SRP SF GRAPE",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20241219",
+"route": "unknown"
+},
+"2eda833b-1357-4ed4-a093-194524fcb061": {
+"class": "no class",
+"drug": "Thalomid",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20260903",
+"route": "unknown"
+},
+"2f5a9854-e1da-4835-9ca4-556a84428e2f": {
+"class": "no class",
+"drug": "Up and Up anti diarrheal",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250412",
+"route": "ORAL"
+},
+"2faf0c30-d2b3-b544-e063-6394a90a99f5": {
+"class": "no class",
+"drug": "Calmicid AC",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20250918",
+"route": "unknown"
+},
+"302ae804-37db-44fd-ac2f-3dbdeda9aa4b": {
+"class": "no class",
+"drug": "SYMDEKO",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260821",
+"route": "unknown"
+},
+"302fc570-bec9-43cb-8965-139576102cdd": {
+"class": "no class",
+"drug": "dg health childrens allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20200610",
+"route": "ORAL"
+},
+"306352d1-9d5a-49ad-b72d-893b99546861": {
+"class": "Azole Antifungal [EPC]",
+"drug": "Tolsura",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250423",
+"route": "ORAL"
+},
+"30ab7b30-cc90-4b84-8caf-21058f1d37fa": {
+"class": "no class",
+"drug": "DICLOFENAC POTASSIUM",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20230627",
+"route": "ORAL"
+},
+"30cb1078-929b-4c0f-be1d-49ef352dfab9": {
+"class": "Antimetabolite Immunosuppressant [EPC]",
+"drug": "Mycophenolic Acid",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20251229",
+"route": "ORAL"
+},
+"310d14be-e7ea-44b8-8b04-cffa39440d50": {
+"class": "Expectorant [EPC]",
+"drug": "Guaifenesin and Pseudoephedrine Hydrochloride",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20181027",
+"route": "ORAL"
+},
+"32092beb-c177-4b6b-afa4-b4b5d64621f4": {
+"class": "no class",
+"drug": "Medi First Plus Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251121",
+"route": "ORAL"
+},
+"323351d8-de18-4cd6-9497-c2d5e8666414": {
+"class": "no class",
+"drug": "Afeditab",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20140509",
+"route": "unknown"
+},
+"3253b63b-0533-6cdc-e063-6294a90aa311": {
+"class": "no class",
+"drug": "Prednisolone Sodium Phosphate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251224",
+"route": "ORAL"
+},
+"32bbe864-7374-44da-8c6e-e733f0648243": {
+"class": "no class",
+"drug": "Epitol",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20240101",
+"route": "unknown"
+},
+"32d72d7b-5881-f431-e063-6394a90a3547": {
+"class": "no class",
+"drug": "clonidine hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260626",
+"route": "ORAL"
+},
+"32e6366a-8bb4-4b67-b4a3-e372c7696fa7": {
+"class": "no class",
+"drug": "ERRIN",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20260824",
+"route": "unknown"
+},
+"32f26c74-3052-4a69-9dc7-d18f9d761a8b": {
+"class": "no class",
+"drug": "Esomeprazole Magnesium Delayed-Release Capsules, 20 mg",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240318",
+"route": "ORAL"
+},
+"32f4e1d1-c830-4752-8251-bcc233bf03f6": {
+"class": "no class",
+"drug": "Topcare Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20211129",
+"route": "ORAL"
+},
+"32ffddd1-4e2b-45d9-9b36-bb730167ec80": {
+"class": "Atypical Antipsychotic [EPC]",
+"drug": "LYBALVI",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260131",
+"route": "ORAL"
+},
+"33098a72-9146-4547-9d0b-ff28c8c80030": {
+"class": "Cholinergic Nicotinic Agonist [EPC]",
+"drug": "Kirkland Signature Nicotine",
+"kind": "OTC",
+"length": "medium",
+"openfda_effective_time": "20261105",
+"route": "ORAL"
+},
+"332ec9c1-4e7d-4051-830e-0d17cacd5d78": {
+"class": "no class",
+"drug": "ISOSORBIDE DINITRATE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20090915",
+"route": "unknown"
+},
+"3360d02d-612d-4cc5-acc9-2cc93713c387": {
+"class": "no class",
+"drug": "Loratadine 10mg",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20241125",
+"route": "ORAL"
+},
+"33c772f8-08f0-4f99-8fbd-4de48ad82d89": {
+"class": "no class",
+"drug": "CLOMIPRAMINE HYDROCHLORIDE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20120106",
+"route": "unknown"
+},
+"3400c3aa-15f2-4279-9623-72933298b3dd": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "Equate Acid Reducer Complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20220712",
+"route": "ORAL"
+},
+"34784acf-15ed-4715-b504-eb30430518e9": {
+"class": "no class",
+"drug": "Genvoya",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20250203",
+"route": "unknown"
+},
+"34e5aa53-3943-4e2f-93aa-b5a4d779a703": {
+"class": "Progestin [EPC]",
+"drug": "Athentia Next",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250404",
+"route": "ORAL"
+},
+"352e3476-2bc4-4995-9fd9-4a8864417f1a": {
+"class": "no class",
+"drug": "Terbutaline Sulfate",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100521",
+"route": "unknown"
+},
+"356b02d0-d239-4441-bb33-c4c54166fcd7": {
+"class": "no class",
+"drug": "metformin hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260115",
+"route": "ORAL"
+},
+"35a21f89-cf5f-4e8b-8400-3ef7023bc49c": {
+"class": "no class",
+"drug": "Danazol",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20120126",
+"route": "unknown"
+},
+"35b5ddb5-1729-4588-b2a2-ead56d78b6f9": {
+"class": "Progestin [EPC]",
+"drug": "HEATHER",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260123",
+"route": "ORAL"
+},
+"3637187f-70bc-eb31-e063-6294a90ad3cb": {
+"class": "no class",
+"drug": "Icosapent Ethyl",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260616",
+"route": "ORAL"
+},
+"36710b35-419c-4e64-8bd1-29b81a4c8e03": {
+"class": "no class",
+"drug": "HYRDROCODONE APAP",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20160622",
+"route": "unknown"
+},
+"369f73b9-e032-4315-e063-6294a90a4ca1": {
+"class": "5-alpha Reductase Inhibitor [EPC]",
+"drug": "Dutasteride",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250602",
+"route": "ORAL"
+},
+"36adb32c-638c-4d6e-b66a-1a1c35174ce6": {
+"class": "no class",
+"drug": "ACETAMINOPHEN with CODEINE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20150111",
+"route": "unknown"
+},
+"3757cd8e-6054-4b75-bb04-d11f34c65cbe": {
+"class": "Muscle Relaxant [EPC]",
+"drug": "Methocarbamol",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20180912",
+"route": "ORAL"
+},
+"376084de-d360-5732-e054-00144ff88e88": {
+"class": "no class",
+"drug": "PHENTERMINE HCL",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20160711",
+"route": "unknown"
+},
+"37c111ec-5b62-42b9-bbb2-3b0c530e34c9": {
+"class": "Osmotic Laxative [EPC]",
+"drug": "Polyethylene Glycol 3350, Sodium Chloride, Sodium Bicarbonate and Potassium Chloride - Unflavored",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250901",
+"route": "ORAL"
+},
+"389c0c8b-b34d-47be-a45d-7ce2d6050382": {
+"class": "no class",
+"drug": "Azurette",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20201215",
+"route": "unknown"
+},
+"38eea320-7e0c-485a-bc30-98c3c45e2763": {
+"class": "Kinase Inhibitor [EPC]",
+"drug": "ZELBORAF",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260828",
+"route": "ORAL"
+},
+"39374c29-01cf-43ea-a597-c07f18a91b94": {
+"class": "no class",
+"drug": "DYE-FREE CHILDRENS LORATADINE",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20260224",
+"route": "unknown"
+},
+"394375a9-dd6d-4555-9893-930ef71caf8c": {
+"class": "no class",
+"drug": "Sunmark Nicotine",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20241223",
+"route": "unknown"
+},
+"39685618-1921-4720-9c00-5ca8fb10a815": {
+"class": "no class",
+"drug": "Finzala",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20240930",
+"route": "unknown"
+},
+"3a456dab-0a2d-4e48-a8e2-e49a7acef963": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "Acid Reducer Complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250701",
+"route": "ORAL"
+},
+"3b78df0c-2c83-41e7-a964-7de0d11c423b": {
+"class": "no class",
+"drug": "Promethazine Hydrochloride and Dextromethophan Hydrobromide",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20251017",
+"route": "unknown"
+},
+"3b8bb729-e084-4d45-9774-63cae192be32": {
+"class": "no class",
+"drug": "ROPINIROLE HYDROCHLORIDE",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250129",
+"route": "ORAL"
+},
+"3c0cb60f-1c3a-48a6-ad16-f14351548412": {
+"class": "Benzodiazepine [EPC]",
+"drug": "Alprazolam",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250710",
+"route": "ORAL"
+},
+"3c55594c-7801-4f59-8f4f-e85a03f3776b": {
+"class": "no class",
+"drug": "Naproxen Sodium",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20250605",
+"route": "unknown"
+},
+"3c8baa36-ddf0-46e7-b970-861eb120fce1": {
+"class": "no class",
+"drug": "Norethindrone",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20160125",
+"route": "unknown"
+},
+"3d2732f9-b8a9-4e83-91e7-da616ddcb786": {
+"class": "no class",
+"drug": "Benztropine Mesylate",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20200501",
+"route": "ORAL"
+},
+"3db5409d-d772-4bf1-a183-37fbe01d53d6": {
+"class": "Expectorant [EPC]",
+"drug": "members mark mucus relief dm",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260923",
+"route": "ORAL"
+},
+"3e180dc7-c871-4efc-8755-cae882976c8d": {
+"class": "no class",
+"drug": "Cardizem LA",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251111",
+"route": "ORAL"
+},
+"3ea5bf8f-c3fa-4d44-bc3d-b1912374ee4b": {
+"class": "no class",
+"drug": "Oseltamivir Phosphate",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250501",
+"route": "ORAL"
+},
+"3efa1e5e-5a14-4724-a2ca-25702f10faed": {
+"class": "Herpes Simplex Virus Nucleoside Analog DNA Polymerase Inhibitor [EPC]",
+"drug": "Acyclovir suspension",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20231103",
+"route": "ORAL"
+},
+"3f2ec27e-0e96-4028-a1fa-114e6d501464": {
+"class": "no class",
+"drug": "Sumatriptan and Naproxen Sodium",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20251120",
+"route": "ORAL"
+},
+"3fd415b7-3d17-47ff-86b1-9eeac5f20271": {
+"class": "no class",
+"drug": "Polyethylene Glycol",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20170504",
+"route": "unknown"
+},
+"4023f2a0-896b-45f9-9f62-6c12d318ec66": {
+"class": "no class",
+"drug": "Naproxen",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260911",
+"route": "ORAL"
+},
+"402c635d-4116-4767-baa9-e956fed02884": {
+"class": "no class",
+"drug": "welby childrens allergy relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20220926",
+"route": "unknown"
+},
+"4050ae05-7f1a-48b7-99b9-f8db8aa02741": {
+"class": "no class",
+"drug": "Hydrocodone Bitartrate and Homatropine Methylbromide",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20241008",
+"route": "ORAL"
+},
+"4074b555-7635-41a9-809d-fae3b3610059": {
+"class": "no class",
+"drug": "ANAFRANIL",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20241126",
+"route": "ORAL"
+},
+"40aeb2c5-a37b-446d-9918-8378a75ff327": {
+"class": "Nonsteroidal Anti-inflammatory Drug [EPC]",
+"drug": "Excedrin Migraine, TRAVEL BASIX",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20241213",
+"route": "ORAL"
+},
+"41f88ae7-c124-5b9c-e054-00144ff88e88": {
+"class": "Central Nervous System Stimulant [EPC]",
+"drug": "ergotamine tartrate and caffeine",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20261124",
+"route": "ORAL"
+},
+"41fca2d8-7f3f-45b9-8974-81b89accc211": {
+"class": "no class",
+"drug": "ATORVALIQ",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20261120",
+"route": "ORAL"
+},
+"42582848-38a4-41e9-adb4-cdb14ccd3f3a": {
+"class": "no class",
+"drug": "Childrens Allergy Relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20261019",
+"route": "unknown"
+},
+"42c1be8a-74dd-407a-b5b0-04e3a3ae61e2": {
+"class": "no class",
+"drug": "Julie",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20230524",
+"route": "unknown"
+},
+"42e49120-6f3f-11db-9fe1-0800200c9a66": {
+"class": "no class",
+"drug": "Actoplus Met",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260821",
+"route": "ORAL"
+},
+"42f8d62f-2c57-47bc-92e7-b28111aa8cd1": {
+"class": "no class",
+"drug": "RASAGILINE",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250528",
+"route": "ORAL"
+},
+"4339d964-1997-4c0e-973e-aa69b123b33d": {
+"class": "no class",
+"drug": "Anti Diarrheal",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20110913",
+"route": "unknown"
+},
+"43464a6b-a3b8-445b-b020-cf60f0b5e8a4": {
+"class": "no class",
+"drug": "Amlobenz",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20110720",
+"route": "unknown"
+},
+"43cc254b-6633-63dd-e054-00144ff88e88": {
+"class": "no class",
+"drug": "CYCLOBENZAPRINE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20230417",
+"route": "unknown"
+},
+"44b86290-2391-4b02-abd4-b1c0c611891e": {
+"class": "no class",
+"drug": "Norco",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20120502",
+"route": "unknown"
+},
+"45584fba-8081-4cd1-a21e-3ea8237f62ff": {
+"class": "Antidiarrheal [EPC]",
+"drug": "MYTESI",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260731",
+"route": "ORAL"
+},
+"455892c3-d144-4ba8-9ab4-79cabff9876d": {
+"class": "no class",
+"drug": "TABRECTA",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261026",
+"route": "ORAL"
+},
+"4564e404-8d71-4585-ab78-55857f477143": {
+"class": "no class",
+"drug": "Dextroamphetamine Saccharate, Amphetamine Aspartate, Dextroamphetamine Sulfate, Amphetamine Sulfate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260109",
+"route": "ORAL"
+},
+"46121a30-1361-4f2b-9f3f-3cedabd66c33": {
+"class": "Nonsteroidal Anti-inflammatory Drug [EPC]",
+"drug": "Acetaminophen 250 mg and Ibuprofen 125 mg",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251212",
+"route": "ORAL"
+},
+"4647e9b8-2861-4e4c-af5e-9d07979d7999": {
+"class": "no class",
+"drug": "RYTARY",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20250815",
+"route": "unknown"
+},
+"466cfc50-59d0-47c7-80c7-e113bbf3e748": {
+"class": "no class",
+"drug": "Members Mark Aller-itin",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251103",
+"route": "unknown"
+},
+"46cdccaf-a6f2-4a49-a2b0-7ba0df17bfa8": {
+"class": "no class",
+"drug": "good neighbor pharmacy childrens loratadine",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20241119",
+"route": "ORAL"
+},
+"46e3046f-0aea-4848-b5ab-bac4ff0c7f2e": {
+"class": "no class",
+"drug": "DG Health Anti Diarrheal",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250412",
+"route": "ORAL"
+},
+"46f4a73b-0cd6-4902-9092-3ac79e882c1a": {
+"class": "Hepatitis C Virus NS5A Inhibitor [EPC]",
+"drug": "Ledipasvir and Sofosbuvir",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250110",
+"route": "ORAL"
+},
+"47263647-a9ac-40e4-83c0-d6500fa458cd": {
+"class": "no class",
+"drug": "ETHYNODIOL DIACETATE AND ETHINYL ESTRADIOL",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20211216",
+"route": "unknown"
+},
+"4762c96e-d562-4f74-a275-8cba597987f9": {
+"class": "no class",
+"drug": "non drowsy allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250508",
+"route": "ORAL"
+},
+"4826031b-c2b7-4cd0-a4da-59068bd34430": {
+"class": "no class",
+"drug": "Kaitlib Fe",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261124",
+"route": "unknown"
+},
+"48801d7c-99ac-4a78-b714-299e2a5562ea": {
+"class": "no class",
+"drug": "Fluvastatin",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250626",
+"route": "ORAL"
+},
+"490b4c5f-448b-4563-928b-837117b59b9f": {
+"class": "no class",
+"drug": "Allegra Hives 24hr",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260112",
+"route": "ORAL"
+},
+"4a15c850-9da5-4bdc-a34d-7f740a6149b7": {
+"class": "no class",
+"drug": "ONYDA XR",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250411",
+"route": "ORAL"
+},
+"4a49c617-79d1-488c-a23f-7103c818b365": {
+"class": "Expectorant [EPC]",
+"drug": "Mucus D",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260918",
+"route": "ORAL"
+},
+"4a672fd1-eb7b-4aa9-9b23-845e4b5dc400": {
+"class": "no class",
+"drug": "Ojjaara",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260720",
+"route": "ORAL"
+},
+"4ab27d2f-e385-4e9c-b324-fa69c10b855a": {
+"class": "no class",
+"drug": "Vizimpro",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260623",
+"route": "ORAL"
+},
+"4ab8ddab-8226-4b5a-8774-308ed49d6bc4": {
+"class": "no class",
+"drug": "Metoclopramide",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250610",
+"route": "ORAL"
+},
+"4aec3330-411e-415f-a505-3ab7fa7295bb": {
+"class": "Cholinergic Nicotinic Agonist [EPC]",
+"drug": "Nicorette White Mint nicotine polacrilex",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20241230",
+"route": "ORAL"
+},
+"4afee435-ae60-4260-a1df-e52abf7a043d": {
+"class": "no class",
+"drug": "Nefazodone Hydrochloride",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20101229",
+"route": "unknown"
+},
+"4b1caefa-e6a2-42f3-9194-6dc1dd9e6d85": {
+"class": "no class",
+"drug": "Lopinavir-Ritonavir",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20201118",
+"route": "unknown"
+},
+"4bfc1982-6fe6-4d6d-99f2-f2d1cd708540": {
+"class": "no class",
+"drug": "Felodipine",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20090717",
+"route": "unknown"
+},
+"4c7f024d-ba26-43cf-a36f-597e2168cd9f": {
+"class": "Nitroimidazole Antimicrobial [EPC]",
+"drug": "Bismuth subcitrate potassium, Metronidazole, Tetracycline hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261202",
+"route": "ORAL"
+},
+"4c9d4561-d5b5-463b-ac57-1bc4d84d135d": {
+"class": "Bile Acid Sequestrant [EPC]",
+"drug": "Choleystyramine Light",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260629",
+"route": "ORAL"
+},
+"4cfeb8bd-143e-4dd7-bc34-b0bcda02460d": {
+"class": "Medium-chain Triglyceride [EPC]",
+"drug": "DOJOLVI",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250610",
+"route": "ORAL"
+},
+"4d15d926-9564-4bef-b8a9-768af7a0ab6a": {
+"class": "no class",
+"drug": "CAREALL Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251201",
+"route": "ORAL"
+},
+"4d284ba4-9cd7-48e4-95b9-cd6d0367bfd1": {
+"class": "Progestin [EPC]",
+"drug": "AfterPill",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250501",
+"route": "ORAL"
+},
+"4d952d2f-7766-4e64-8462-3fdff144546a": {
+"class": "no class",
+"drug": "CAREALL Loratadine",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251201",
+"route": "unknown"
+},
+"4f7555ea-6286-4ff6-b125-d12660ae4bdf": {
+"class": "no class",
+"drug": "topcare childrens allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20230620",
+"route": "ORAL"
+},
+"504735bd-6af9-4588-bf85-d09dbf2a7e41": {
+"class": "Progestin [EPC]",
+"drug": "Next Choice One Dose",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20230202",
+"route": "ORAL"
+},
+"508a418e-985f-4208-9324-2230655bb5c2": {
+"class": "Topoisomerase Inhibitor [EPC]",
+"drug": "Etoposide",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20160419",
+"route": "ORAL"
+},
+"509435e4-14fd-4e09-bdc1-ad295b46806b": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "Acid Reducer Plus Antacid",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250811",
+"route": "ORAL"
+},
+"513a41d0-37d4-4355-8a6d-a2c643bce6fa": {
+"class": "no class",
+"drug": "Nardil",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261105",
+"route": "ORAL"
+},
+"51591524-4703-44c6-8bde-dce3e6a463d1": {
+"class": "Tetracycline-class Antibacterial [EPC]",
+"drug": "NUZYRA",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261029",
+"route": "INTRAVENOUS"
+},
+"51925501-ab5b-4e12-a67e-ec2b4b592e83": {
+"class": "no class",
+"drug": "Digoxin",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20260320",
+"route": "unknown"
+},
+"52ab8ee9-a04d-4e27-b0f4-eb050f144715": {
+"class": "no class",
+"drug": "Eszopiclone",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260908",
+"route": "ORAL"
+},
+"52e8e5c4-a552-4adf-b71b-9259e7822fae": {
+"class": "no class",
+"drug": "Loratadine ODT",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20120404",
+"route": "unknown"
+},
+"53283496-4e65-40ea-8dfb-851ea2c0cc15": {
+"class": "no class",
+"drug": "equate diarrhea control",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250619",
+"route": "ORAL"
+},
+"534c5717-382c-4109-3208-e21b32e4c4c9": {
+"class": "Progestin [EPC]",
+"drug": "MELEYA",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260604",
+"route": "ORAL"
+},
+"535dd1ea-b567-49f7-9a84-8ea91e78c466": {
+"class": "Osmotic Laxative [EPC]",
+"drug": "KRISTALOSE",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20180917",
+"route": "ORAL"
+},
+"5368616d-6520-6f6e-2053-686b72656c69": {
+"class": "Dihydrofolate Reductase Inhibitor Antimalarial [EPC]",
+"drug": "Daraprim",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20211111",
+"route": "ORAL"
+},
+"539add06-e0a0-401a-b4f6-20776084aa9c": {
+"class": "no class",
+"drug": "Demeclocycline Hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260402",
+"route": "ORAL"
+},
+"53ad8dff-9134-475c-90b3-8087753e17c4": {
+"class": "Progestin [EPC]",
+"drug": "Aftera",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20230131",
+"route": "ORAL"
+},
+"54262321-1af5-4433-88c6-4409ff428079": {
+"class": "no class",
+"drug": "Microgestin Fe",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20120426",
+"route": "unknown"
+},
+"547c4197-f573-4b30-9e39-2ab11d343609": {
+"class": "no class",
+"drug": "Loperamide HCl",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260710",
+"route": "ORAL"
+},
+"55c177ce-1729-4a9b-a5ae-2b6c96fbc27a": {
+"class": "no class",
+"drug": "Topcare Sinus and Cold D",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250417",
+"route": "ORAL"
+},
+"5603d5e1-8d95-44b9-aceb-4bc37b162ab1": {
+"class": "no class",
+"drug": "equate childrens allergy",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250505",
+"route": "ORAL"
+},
+"566d28f3-4b16-4881-9347-2175e5060ffb": {
+"class": "no class",
+"drug": "Hydrocodone Polistirex and Chlorpheniramine Polisitrex",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20141017",
+"route": "unknown"
+},
+"5777b8a8-ada6-4950-8548-43a1de11f075": {
+"class": "Sodium-Glucose Cotransporter 2 Inhibitor [EPC]",
+"drug": "Jardiance",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20261201",
+"route": "ORAL"
+},
+"59909d47-da42-411c-8e79-fc867974a283": {
+"class": "no class",
+"drug": "Glipizide and Metformin Hydrochloride",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20100312",
+"route": "unknown"
+},
+"59c25dd3-7ab0-4e7f-b839-367db9eeccd2": {
+"class": "no class",
+"drug": "Trimipramine Maleate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20191229",
+"route": "ORAL"
+},
+"59de2889-c3d3-4ebf-8826-13f30a3fa439": {
+"class": "no class",
+"drug": "Fluoxetine",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20101118",
+"route": "unknown"
+},
+"5a1fe098-7006-48aa-a878-805c538116c0": {
+"class": "no class",
+"drug": "Terazosin",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20150119",
+"route": "unknown"
+},
+"5ac59de8-46ad-4731-8f98-167fb5f8b089": {
+"class": "no class",
+"drug": "foster and thrive childrens allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20231030",
+"route": "ORAL"
+},
+"5afd7c3d-c66b-479c-bfd0-6c04658b157d": {
+"class": "Angiotensin 2 Receptor Blocker [EPC]",
+"drug": "valsartan",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261027",
+"route": "ORAL"
+},
+"5b7f49c5-8271-476d-9cbb-9f13e8a51f1d": {
+"class": "no class",
+"drug": "Plan B One-Step",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20210222",
+"route": "unknown"
+},
+"5baaf78c-90f6-abcf-52c8-814490f3cf9f": {
+"class": "Calcineurin Inhibitor Immunosuppressant [EPC]",
+"drug": "CycloSPORINE, Modfied",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260910",
+"route": "ORAL"
+},
+"5bc8dfa8-1c57-4dad-b250-e4da5e492d2f": {
+"class": "no class",
+"drug": "Migraine Pack",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20170113",
+"route": "unknown"
+},
+"5c74bfb0-c80a-4a86-acd1-1e3a1b20255d": {
+"class": "no class",
+"drug": "METHSCOPOLAMINE BROMIDE",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20251210",
+"route": "ORAL"
+},
+"5d05ebf4-fd27-3bd1-5634-b41e33abc41f": {
+"class": "no class",
+"drug": "caffeine citrate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20150326",
+"route": "ORAL"
+},
+"5d4bea42-25d5-4943-b5ed-471eccd36bf8": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "CareOne Acid Reducer Complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250829",
+"route": "ORAL"
+},
+"5e5926a7-1de0-4b54-a5c0-286b6200ff82": {
+"class": "Calcineurin Inhibitor Immunosuppressant [EPC]",
+"drug": "Sandimmune",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260710",
+"route": "INTRAVENOUS"
+},
+"5ee40793-0121-4b8f-b20d-3178bbe262e2": {
+"class": "Progestin [EPC]",
+"drug": "ITHAPPENZ MORNING AFTER",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250407",
+"route": "ORAL"
+},
+"5f23b254-872b-4e88-91be-710c3ea7687b": {
+"class": "no class",
+"drug": "Promethazine HCl, Phenylephrine HCl, Codeine Phosphate",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260108",
+"route": "ORAL"
+},
+"5f246f7a-a221-49d1-94cb-526e0685f48c": {
+"class": "no class",
+"drug": "Loratadine OD",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20130108",
+"route": "unknown"
+},
+"60108084-4be9-4e8a-b354-9438e1694ebc": {
+"class": "Expectorant [EPC]",
+"drug": "Topcare Mucus DM",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260924",
+"route": "ORAL"
+},
+"60285a8d-bcb0-40ba-b359-df5c89480cd6": {
+"class": "no class",
+"drug": "Potassium Chloride Extended-release",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261007",
+"route": "ORAL"
+},
+"6161b881-f422-47ae-86ba-a28d669bce79": {
+"class": "no class",
+"drug": "Naproxen Headache Pain",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260618",
+"route": "ORAL"
+},
+"62eda83d-d043-4c7e-8fcf-75d05efbf35b": {
+"class": "no class",
+"drug": "Salagen",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20241205",
+"route": "ORAL"
+},
+"6302dfd9-24e0-4ec5-ade0-949666a2ab9e": {
+"class": "no class",
+"drug": "sunmark anti diarrheal",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20210416",
+"route": "unknown"
+},
+"63e0b7ca-6b2d-42a9-b9d4-4523b8a20425": {
+"class": "no class",
+"drug": "Rabeprazole Sodium",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20261013",
+"route": "ORAL"
+},
+"643bfe62-7885-4db4-9fff-5d8552b53d14": {
+"class": "no class",
+"drug": "DESVENLAFAXINE",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20261103",
+"route": "ORAL"
+},
+"643dfe16-9cd1-47bb-8bce-303e6885c644": {
+"class": "no class",
+"drug": "good sense childrens allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260420",
+"route": "ORAL"
+},
+"647dc957-4aee-48f6-bb77-e82d3b380e80": {
+"class": "no class",
+"drug": "Gencare-Allergy Relief Loratadine Tablets, 10 mg",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20261116",
+"route": "ORAL"
+},
+"6494d2d9-0ce4-4126-b1c7-49684395942b": {
+"class": "no class",
+"drug": "Aplenzin",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260304",
+"route": "ORAL"
+},
+"651d14d1-c5de-4cb9-9484-b05986e641ac": {
+"class": "no class",
+"drug": "kirkland signature aller fex",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20230502",
+"route": "ORAL"
+},
+"654dc991-1984-43cc-a00e-0c85d910b323": {
+"class": "Expectorant [EPC]",
+"drug": "good sense mucus dm",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260924",
+"route": "ORAL"
+},
+"65889527-1406-45df-8a85-e2690dcf427d": {
+"class": "no class",
+"drug": "AVMAPKI FAKZYNJA CO-PACK",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250501",
+"route": "unknown"
+},
+"6598a875-8be8-0928-e053-2a91aa0a064d": {
+"class": "Progestin [EPC]",
+"drug": "My Way",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240606",
+"route": "ORAL"
+},
+"6626654b-6af4-4fc0-83df-08d6438a6beb": {
+"class": "no class",
+"drug": "Carbamazepine",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20230922",
+"route": "unknown"
+},
+"66753300-fb61-4f09-af74-ee498b0bd595": {
+"class": "Progestin [EPC]",
+"drug": "My Choice TM",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20220421",
+"route": "ORAL"
+},
+"66c20086-5030-441e-842d-2eee0d1a2a3a": {
+"class": "no class",
+"drug": "Dofetilide",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20190509",
+"route": "unknown"
+},
+"66d450fb-cca4-476c-b0c7-c0730e3e4cf3": {
+"class": "no class",
+"drug": "Vocabria",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20250411",
+"route": "unknown"
+},
+"66dbd928-0f1c-48b1-a832-54e4abd9f1db": {
+"class": "no class",
+"drug": "Galafold",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250828",
+"route": "ORAL"
+},
+"6716d8cc-66e6-4cee-935c-ccb85ed984f5": {
+"class": "no class",
+"drug": "iwilfin",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260326",
+"route": "ORAL"
+},
+"67263031-9095-48f2-8b34-e589b28a7416": {
+"class": "no class",
+"drug": "Handy Solutions 24 Hour Allergy",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20230315",
+"route": "ORAL"
+},
+"672ca656-6abb-42d4-8dbc-9f3428c35058": {
+"class": "no class",
+"drug": "Good Sense antidiarrheal",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260123",
+"route": "ORAL"
+},
+"676df130-7748-4a32-8192-1b36c3a658c1": {
+"class": "no class",
+"drug": "Hy-Vee",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20150129",
+"route": "unknown"
+},
+"67e6f2d9-21f6-466f-9def-826c6a4b8257": {
+"class": "no class",
+"drug": "Daybue",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260904",
+"route": "ORAL"
+},
+"6868666b-c25e-40d1-9d1f-306bbe9390c1": {
+"class": "no class",
+"drug": "INVOKAMET",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260824",
+"route": "ORAL"
+},
+"68877160-c88e-4b4e-a61d-abd4dff96742": {
+"class": "no class",
+"drug": "Terazosin Hydrochloride",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100602",
+"route": "unknown"
+},
+"68a4c521-6db0-4e94-9906-96e96e251301": {
+"class": "no class",
+"drug": "Promethazine Hydrochloride and Dextromethorphan Hydrobromide Oral Solution",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20220401",
+"route": "ORAL"
+},
+"6945b183-18d3-40de-afd1-c88e33cc1a63": {
+"class": "Phosphodiesterase 5 Inhibitor [EPC]",
+"drug": "OPSYNVI",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250411",
+"route": "ORAL"
+},
+"6972d9c1-36ec-4246-bf7b-13206d5952c3": {
+"class": "no class",
+"drug": "AcetaZOLAMIDE",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20110805",
+"route": "unknown"
+},
+"6a26e745-7e38-4af0-9bcc-566b2812df75": {
+"class": "no class",
+"drug": "Colesevelam",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250927",
+"route": "ORAL"
+},
+"6a3a8c79-77cb-4f24-e053-2a91aa0a707a": {
+"class": "no class",
+"drug": "Benztropine",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20181219",
+"route": "unknown"
+},
+"6a44eefe-fbe8-431c-a418-2571b26aa42e": {
+"class": "no class",
+"drug": "ZELNORM",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20200609",
+"route": "unknown"
+},
+"6a9597a1-f024-4497-bc52-3d5482758822": {
+"class": "no class",
+"drug": "exchange select aller ease",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250403",
+"route": "ORAL"
+},
+"6afa8056-1b7a-48a4-960c-92927169977e": {
+"class": "no class",
+"drug": "Wal-itin",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250828",
+"route": "ORAL"
+},
+"6b5d43ad-a709-4e0b-b91c-36ea0afe7221": {
+"class": "no class",
+"drug": "CounterAct",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250317",
+"route": "ORAL"
+},
+"6ba35f86-b421-4add-9769-f02b4e4c600f": {
+"class": "no class",
+"drug": "Clindamycin Palmitate Hydrochloride",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20191018",
+"route": "unknown"
+},
+"6beebbfd-4846-49ec-8f5b-62e2c23c468c": {
+"class": "no class",
+"drug": "Methylprednisolone",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20090601",
+"route": "unknown"
+},
+"6c50fcac-b084-4473-e053-2a91aa0ae265": {
+"class": "no class",
+"drug": "LORATADINE SOFTGELS",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20180516",
+"route": "unknown"
+},
+"6ca2803e-a4d6-4e57-a910-13237c93a4ce": {
+"class": "no class",
+"drug": "MOVIPREP",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20091130",
+"route": "unknown"
+},
+"6cc01bb7-27c5-43c4-8e21-64ecbfbb4fa2": {
+"class": "no class",
+"drug": "Triacin-C",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20150728",
+"route": "unknown"
+},
+"6d55baa9-2b62-469c-93ae-3909ab249332": {
+"class": "no class",
+"drug": "DDAVP",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20210203",
+"route": "ORAL"
+},
+"6e175fae-05dd-45c2-b9ab-7d49369a3c05": {
+"class": "no class",
+"drug": "topcare childrens allergy",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20220228",
+"route": "ORAL"
+},
+"6e1c6209-660f-4043-b6a6-eac5f7665ef9": {
+"class": "no class",
+"drug": "AMOXICILLIN AND CLAVULANATE POTASSIUM",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260715",
+"route": "ORAL"
+},
+"6e631755-b7c5-4a3a-b46d-f66b4ceedb1c": {
+"class": "Progestin [EPC]",
+"drug": "Her Style",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251205",
+"route": "ORAL"
+},
+"6e8d8c4f-96eb-4b64-9c8c-4a5448a23a78": {
+"class": "no class",
+"drug": "Saxagliptin",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250228",
+"route": "ORAL"
+},
+"6e9f61a1-93ff-291a-bea8-9307a3b0378e": {
+"class": "Progestin [EPC]",
+"drug": "Orquidea",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260604",
+"route": "ORAL"
+},
+"6f5134c6-ece6-4e35-a0c3-13e0dfa173fa": {
+"class": "no class",
+"drug": "Leader Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20261106",
+"route": "ORAL"
+},
+"6f70564a-4400-4ed0-960b-09135a2f3a7c": {
+"class": "no class",
+"drug": "foster and thrive anti diarrheal",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20231207",
+"route": "ORAL"
+},
+"6f7f5697-acb6-ea95-e053-2991aa0ae7c7": {
+"class": "Progestin [EPC]",
+"drug": "PostDay One-Step",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20231121",
+"route": "ORAL"
+},
+"6f8c55ff-124b-4e91-893d-5e7c5663b60b": {
+"class": "no class",
+"drug": "allergy relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20091201",
+"route": "unknown"
+},
+"6fea0c04-cfbc-4bd2-8a1f-fa3d5ed2a941": {
+"class": "no class",
+"drug": "MICRONOR",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20110401",
+"route": "unknown"
+},
+"6fecbd55-3b9f-79e5-be7b-9fa38229a604": {
+"class": "no class",
+"drug": "Quinapril",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20090909",
+"route": "unknown"
+},
+"7028dcb7-f436-4cf6-9beb-23c1d215c798": {
+"class": "no class",
+"drug": "Dextromethorphan hydrobromide and quinidine sulfate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250203",
+"route": "ORAL"
+},
+"70f3a4ef-3393-432c-a84d-1446ea5fa53a": {
+"class": "no class",
+"drug": "up and up famotidine complete",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251217",
+"route": "unknown"
+},
+"7143e897-03d2-4ef9-b95a-3d43f971b3bd": {
+"class": "no class",
+"drug": "CROMOLYN SODIUM",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20201227",
+"route": "unknown"
+},
+"7281519c-069c-4ce3-a076-49848ad4ee7b": {
+"class": "no class",
+"drug": "Mibelas 24 Fe",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251205",
+"route": "unknown"
+},
+"7281ba0d-b8d4-4692-bf5c-678e1462aa2b": {
+"class": "no class",
+"drug": "Childrens 24 hour allergy",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20121023",
+"route": "unknown"
+},
+"732edad8-9a3f-4ce0-a323-c8bffa4acb5f": {
+"class": "no class",
+"drug": "basic care loperamide hydrochloride",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20210217",
+"route": "ORAL"
+},
+"73af6385-3081-49cc-83de-f872a47c31dc": {
+"class": "Nonsteroidal Anti-inflammatory Drug [EPC]",
+"drug": "Sound Body Ibuprofen",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20171115",
+"route": "ORAL"
+},
+"744e98bd-3534-41e3-be52-47124ff7a224": {
+"class": "no class",
+"drug": "equaline",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20121226",
+"route": "unknown"
+},
+"74858eac-b8de-4af3-b355-f17c95959b05": {
+"class": "no class",
+"drug": "Care One",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20140103",
+"route": "unknown"
+},
+"74adf887-3cfe-41b8-9696-e2535874aad6": {
+"class": "no class",
+"drug": "PIOGLITAZONEHYDROCHLORIDE",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20210104",
+"route": "unknown"
+},
+"74bed4ad-5afe-4293-bef3-e0b9d5f64a29": {
+"class": "no class",
+"drug": "good sense allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20191205",
+"route": "ORAL"
+},
+"74d4f207-2a8c-47e6-81f4-1b52f5e35b99": {
+"class": "no class",
+"drug": "SOLIFENACINE SUCCINATE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20251215",
+"route": "unknown"
+},
+"7545c79a-93ea-4f73-beb5-cac46b2ed7e9": {
+"class": "Melatonin Receptor Agonist [EPC]",
+"drug": "Ramelteon",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250423",
+"route": "ORAL"
+},
+"75b43fb1-4486-48a0-b571-7754dce350a3": {
+"class": "Carnitine Analog [EPC]",
+"drug": "Levocarnitine",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20250318",
+"route": "ORAL"
+},
+"75fb8a60-bdba-4805-9c32-94377d1eb67f": {
+"class": "no class",
+"drug": "Pilocarpine hydrochloride",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20090130",
+"route": "unknown"
+},
+"761834c2-6b61-4583-84c2-f1ca4a97c4f2": {
+"class": "Progestin [EPC]",
+"drug": "Angeliq",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260302",
+"route": "ORAL"
+},
+"7658071e-ee2c-4d23-94ce-1906959ec036": {
+"class": "no class",
+"drug": "Dextroamphetamine",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250519",
+"route": "ORAL"
+},
+"773a19e8-4c3e-4414-99a6-aea98c9790ee": {
+"class": "no class",
+"drug": "Cevimeline",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20220715",
+"route": "ORAL"
+},
+"775731a2-9b30-4a0e-82fb-b517b36317c7": {
+"class": "no class",
+"drug": "Sunmark",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20121112",
+"route": "unknown"
+},
+"77a4eae9-695f-49fb-82e0-f05b7cf7391e": {
+"class": "no class",
+"drug": "Childrens Loratadine Oral",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20210402",
+"route": "unknown"
+},
+"77bb4ef4-c10e-4acc-8225-651d003f4561": {
+"class": "Androgen [EPC]",
+"drug": "METHITEST",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250531",
+"route": "ORAL"
+},
+"78d2742f-250a-4c5c-846f-b45078126281": {
+"class": "no class",
+"drug": "Allegra Allergy",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20220414",
+"route": "unknown"
+},
+"78dffed0-a928-462c-9ea3-f8072c7d948c": {
+"class": "no class",
+"drug": "up and up mini nicotine",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20251216",
+"route": "unknown"
+},
+"78eee7c9-5ca5-45af-898f-92a2f3b2598e": {
+"class": "Progestin [EPC]",
+"drug": "Take Action",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20230131",
+"route": "ORAL"
+},
+"791a2461-971c-4191-8905-5a449c600a49": {
+"class": "Progestin [EPC]",
+"drug": "After Banger",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250404",
+"route": "ORAL"
+},
+"7a2d8dab-750f-43c1-933c-4169a840c60c": {
+"class": "Osmotic Laxative [EPC]",
+"drug": "PEG-3350 and Electrolytes",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20230620",
+"route": "ORAL"
+},
+"7a67f879-9df9-4536-8fd5-4b9aed05fb47": {
+"class": "no class",
+"drug": "ValuMeds Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250228",
+"route": "ORAL"
+},
+"7bbdc9c5-a4b9-44d4-babc-46bd8c2e084a": {
+"class": "no class",
+"drug": "Venlafaxine",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250515",
+"route": "ORAL"
+},
+"7be13a7e-b4ff-4fe1-82a6-f9914596d72a": {
+"class": "Progestin [EPC]",
+"drug": "SheWise",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260715",
+"route": "ORAL"
+},
+"7c332401-afb6-455b-b61a-ea108a377ef6": {
+"class": "no class",
+"drug": "Valacyclovir",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260723",
+"route": "ORAL"
+},
+"7d3ee6a9-e482-af6a-e053-2a91aa0a64d6": {
+"class": "no class",
+"drug": "Vicks Sinex D",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251208",
+"route": "unknown"
+},
+"7dc9c6d2-6d9a-49e4-a8ab-437b0ed5f84e": {
+"class": "no class",
+"drug": "Lithium Carbonate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20221122",
+"route": "ORAL"
+},
+"7e400611-7432-4911-8662-1f0a740f76bb": {
+"class": "no class",
+"drug": "Pravastatin Sodium",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20260724",
+"route": "unknown"
+},
+"7e7261d7-4902-4bb5-a268-6c358890f963": {
+"class": "no class",
+"drug": "ziprasidone hydrochloride",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20260720",
+"route": "unknown"
+},
+"7e877a90-e00f-45b2-a8e9-a9f70dfa8927": {
+"class": "no class",
+"drug": "Gemfibrozil",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100126",
+"route": "unknown"
+},
+"7efed863-919d-458e-99e1-ce0cec95537a": {
+"class": "no class",
+"drug": "Enalapril Maleate",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20210529",
+"route": "unknown"
+},
+"7f77526b-4c40-409c-82ea-d0f934d89cc2": {
+"class": "Alkylating Drug [EPC]",
+"drug": "Gleostine",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240123",
+"route": "ORAL"
+},
+"7f9b6a94-2be4-4c96-9a7d-8443f911a4cc": {
+"class": "no class",
+"drug": "Berkley and Jensen Childrens Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260521",
+"route": "ORAL"
+},
+"8024d787-333d-1235-e053-2991aa0a7e4c": {
+"class": "no class",
+"drug": "Nortriptyline HCL",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20190311",
+"route": "unknown"
+},
+"8094e26b-7280-4777-8ab9-826662be18ea": {
+"class": "no class",
+"drug": "Polyethylene Glycol-3350",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20091006",
+"route": "unknown"
+},
+"80db0042-0c05-4509-8a6b-fa9f4783629a": {
+"class": "Bile Acid Sequestrant [EPC]",
+"drug": "Cholestyramine for Oral Suspension",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20230109",
+"route": "ORAL"
+},
+"81234385-53e1-41a6-9d90-6127532cc61f": {
+"class": "no class",
+"drug": "up and up childrens allergy relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251216",
+"route": "unknown"
+},
+"814bc1e4-85a0-4aa7-baa9-b9636fa38473": {
+"class": "no class",
+"drug": "caring mill mucus dm",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20260120",
+"route": "unknown"
+},
+"81ab5ec4-23c5-44da-b6c8-62f3d3077d48": {
+"class": "no class",
+"drug": "Naproxen Caplets",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20181107",
+"route": "ORAL"
+},
+"81f17f7d-cb04-4052-8682-dd3e330210ab": {
+"class": "Pyridone [EPC]",
+"drug": "ESBRIET",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250609",
+"route": "ORAL"
+},
+"824f19c9-0546-4a8a-8d8f-c4055c04f7c7": {
+"class": "no class",
+"drug": "Stivarga",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260209",
+"route": "ORAL"
+},
+"827c7ef1-a8b7-d0c4-b062-c5154b331a35": {
+"class": "no class",
+"drug": "Norethindrone Acetate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250917",
+"route": "ORAL"
+},
+"82891458-ab0d-459a-8602-dcebd22c3010": {
+"class": "no class",
+"drug": "Aleve PM",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251204",
+"route": "ORAL"
+},
+"829e744d-7bd4-43dc-9b58-ffb016cb8e67": {
+"class": "no class",
+"drug": "Didanosine",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20120502",
+"route": "unknown"
+},
+"836bae74-076b-3c92-dee9-22b8519b529d": {
+"class": "Cholinergic Nicotinic Agonist [EPC]",
+"drug": "Habitrol",
+"kind": "OTC",
+"length": "medium",
+"openfda_effective_time": "20260709",
+"route": "ORAL"
+},
+"837e004e-efd4-4dab-b6ff-932bf0e63de4": {
+"class": "no class",
+"drug": "Levonorgestrel",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20190115",
+"route": "unknown"
+},
+"83cb7914-a683-47bb-a713-f2bc6a596bd2": {
+"class": "no class",
+"drug": "KAZANO",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20261130",
+"route": "ORAL"
+},
+"83f7cfbb-ab84-4594-ae7a-4a657385c8a7": {
+"class": "no class",
+"drug": "Leader All Day Sinus and Cold D",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250425",
+"route": "ORAL"
+},
+"844a16db-17d5-44da-819d-54f3e19cfec2": {
+"class": "no class",
+"drug": "Phenytoin Sodium",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260325",
+"route": "ORAL"
+},
+"8512d0c6-db4e-4673-b3b4-28975c18413f": {
+"class": "no class",
+"drug": "Dipentum",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260515",
+"route": "ORAL"
+},
+"85b8f9c6-aa53-4aa1-85d6-19f823d0d252": {
+"class": "no class",
+"drug": "Olmesartan Medoxomil, Amlodipine and Hydrochlorothiazide 20/5/12.5 mg",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20260402",
+"route": "unknown"
+},
+"85e3a322-e1a2-4f8e-a616-b279ad1bcefe": {
+"class": "Cholinergic Nicotinic Agonist [EPC]",
+"drug": "Nicotine",
+"kind": "OTC",
+"length": "medium",
+"openfda_effective_time": "20260303",
+"route": "ORAL"
+},
+"87d9280d-684e-f5f5-e053-2a95a90aefdf": {
+"class": "no class",
+"drug": "TIZANDINE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20190501",
+"route": "unknown"
+},
+"880f685f-be01-42f4-9e76-ebd1fcfb1f77": {
+"class": "no class",
+"drug": "Candesartan",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251126",
+"route": "ORAL"
+},
+"8917abc8-d391-89d1-ef3b-19e1702bc83d": {
+"class": "no class",
+"drug": "24HR Allergy Relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20260327",
+"route": "unknown"
+},
+"893508f4-d20a-4511-94bb-b8f120734904": {
+"class": "no class",
+"drug": "Cyclosporine",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20100831",
+"route": "unknown"
+},
+"8983d6a0-f63f-4f8e-bba4-38223f39e29b": {
+"class": "no class",
+"drug": "Benznidazole",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260827",
+"route": "ORAL"
+},
+"8a99d6d6-fd9e-45bb-b1bf-48c7f761232a": {
+"class": "no class",
+"drug": "Paxlovid",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260219",
+"route": "unknown"
+},
+"8b82ad14-580c-4145-b825-dce849f95363": {
+"class": "Estrogen [EPC]",
+"drug": "Junel",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250227",
+"route": "ORAL"
+},
+"8c2340e4-2b42-45dc-8fac-9960e8172547": {
+"class": "no class",
+"drug": "Gastrografin",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20211004",
+"route": "ORAL"
+},
+"8c5b2ff0-fd2b-4915-a14c-e18ab0bdf018": {
+"class": "no class",
+"drug": "Nifedical",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20130926",
+"route": "unknown"
+},
+"8c8ab8f4-32bd-497a-befa-70c8a51d8d52": {
+"class": "Calcitonin Gene-related Peptide Receptor Antagonist [EPC]",
+"drug": "Qulipta",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250930",
+"route": "ORAL"
+},
+"8d00c19a-d86b-4a2f-8791-b320ad3ca781": {
+"class": "Proton Pump Inhibitor [EPC]",
+"drug": "Zegerid OTC",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20261026",
+"route": "ORAL"
+},
+"8d247bfb-8309-4cb8-847c-b4619a3d36d8": {
+"class": "no class",
+"drug": "Adalat CC",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20140514",
+"route": "unknown"
+},
+"8d409411-aa9f-4f3a-a52c-fbcb0c3ec053": {
+"class": "Mood Stabilizer [EPC]",
+"drug": "Tegretol",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260820",
+"route": "ORAL"
+},
+"8d59f35f-9b84-def8-e053-2995a90aaba7": {
+"class": "no class",
+"drug": "Claritin",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20190710",
+"route": "unknown"
+},
+"8daa5562-824e-476c-9652-26ceef3d4b0e": {
+"class": "no class",
+"drug": "Wakix",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260213",
+"route": "ORAL"
+},
+"8ddd2577-311a-4967-bb67-ad72e2b76f83": {
+"class": "no class",
+"drug": "Isordil",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20260206",
+"route": "unknown"
+},
+"8df0ca6a-58cf-41fc-b890-5c7fa5a3792c": {
+"class": "no class",
+"drug": "Tekturna HCT",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20221116",
+"route": "unknown"
+},
+"8e396b27-b44a-4aa9-805b-086395444b5f": {
+"class": "no class",
+"drug": "ACETAZOLAMIDE EXTENDED-RELEASE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20210903",
+"route": "unknown"
+},
+"8e837d14-94d3-1ef9-e053-2995a90a7707": {
+"class": "no class",
+"drug": "BUPROPION HCL ER",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20190725",
+"route": "unknown"
+},
+"8e925e57-9036-4658-bf07-578e22675af8": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "UP AND UP DUAL ACTION ACID REDUCER ANTACID",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250811",
+"route": "ORAL"
+},
+"8ebcb33c-f43b-4b36-9f94-9774b2a59e06": {
+"class": "Dihydropyridine Calcium Channel Blocker [EPC]",
+"drug": "Procardia",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260921",
+"route": "ORAL"
+},
+"8ec64ec8-fbc9-440d-9838-654a605d57da": {
+"class": "Progestin [EPC]",
+"drug": "Affodel",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240422",
+"route": "ORAL"
+},
+"8ef70327-9a04-413b-b331-f5d3a94d6b36": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "topcare dual action complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250701",
+"route": "ORAL"
+},
+"8eff9205-84ac-e69d-e053-2995a90aad4b": {
+"class": "Nicotinic Acid [EPC]",
+"drug": "Niacin",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260415",
+"route": "ORAL"
+},
+"900e7dc0-9afe-4f50-80de-90567bb78519": {
+"class": "no class",
+"drug": "Ravicti",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20251029",
+"route": "ORAL"
+},
+"90a69a79-5517-0ccf-e053-2995a90a441f": {
+"class": "no class",
+"drug": "METOPROLOL SUCCINATE",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240109",
+"route": "ORAL"
+},
+"90d09714-a8b1-4696-8ada-f99dc54d0721": {
+"class": "no class",
+"drug": "LAMPIT",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260303",
+"route": "ORAL"
+},
+"913073fe-22ce-40a3-ad22-bf3027c21e99": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "dual action complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250814",
+"route": "ORAL"
+},
+"9179bb1b-8554-4c00-a323-aac951ae2f55": {
+"class": "no class",
+"drug": "AMOXICILLIN",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20150623",
+"route": "unknown"
+},
+"919f5bf3-3b51-4450-9496-def940b3cb81": {
+"class": "Expectorant [EPC]",
+"drug": "Leader Mucus Relief D",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260923",
+"route": "ORAL"
+},
+"91a0f80b-f865-4d06-a40d-4d148d99ee71": {
+"class": "Nucleoside Metabolic Inhibitor [EPC]",
+"drug": "INQOVI",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260525",
+"route": "ORAL"
+},
+"923e22b1-0fa2-4a3c-900d-2d2eb63f841c": {
+"class": "no class",
+"drug": "Chlorhexidine Gluconate 0.12% Oral Rinse",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20240524",
+"route": "ORAL"
+},
+"926eb076-a4a8-45e4-91ef-411f0aa4f3ca": {
+"class": "no class",
+"drug": "Xyrem",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250701",
+"route": "ORAL"
+},
+"9277f433-8b50-4b5b-bfe6-d257d89ebd90": {
+"class": "no class",
+"drug": "equaline loperamide hydrochloride",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250412",
+"route": "ORAL"
+},
+"94252815-03d7-4de0-81f9-ff508dbc4453": {
+"class": "no class",
+"drug": "Best Choice Childrens Loratadine",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20121019",
+"route": "unknown"
+},
+"94461af3-11f1-4670-95d4-2965b9538ae3": {
+"class": "Calcineurin Inhibitor Immunosuppressant [EPC]",
+"drug": "Neoral",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260810",
+"route": "ORAL"
+},
+"94b23c49-dfba-4a70-ada5-e5c212e703c5": {
+"class": "Progestin [EPC]",
+"drug": "EContra One-Step",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250408",
+"route": "ORAL"
+},
+"95c2b45a-d0e5-467c-aad4-7bbb6c9a5204": {
+"class": "no class",
+"drug": "members mark allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240311",
+"route": "ORAL"
+},
+"95c2c515-0f31-49d9-b799-7aaded81a37c": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "DG Health acid reducer complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250707",
+"route": "ORAL"
+},
+"95d420ea-6337-304f-54c3-0c75be1608e2": {
+"class": "no class",
+"drug": "Wal-Fex",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20220122",
+"route": "ORAL"
+},
+"97563516-306a-4e17-9690-edbda49ecd83": {
+"class": "no class",
+"drug": "Safyral",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260304",
+"route": "unknown"
+},
+"97768690-6a7f-4690-8684-371c89bea71c": {
+"class": "no class",
+"drug": "Butalbital, Acetaminophen and Caffeine",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20110906",
+"route": "unknown"
+},
+"97fcc28a-7e00-4ce4-9976-bcb90e3dba64": {
+"class": "no class",
+"drug": "NORLYROC",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20140201",
+"route": "unknown"
+},
+"982c6ccb-f0b2-4e77-8e05-d9f821300740": {
+"class": "no class",
+"drug": "LOSARTAN POTASSIUM AND HYDROCHLOROTHIAZIDE",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20191014",
+"route": "unknown"
+},
+"98b99bb9-d499-9ab4-e053-2a95a90a6ae6": {
+"class": "no class",
+"drug": "Claritin Chewable",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251205",
+"route": "ORAL"
+},
+"993793af-c647-4279-ab1f-93d47fa12a50": {
+"class": "no class",
+"drug": "Up and Up Nicotine",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20251217",
+"route": "unknown"
+},
+"994cefc2-0724-4b56-a816-ccdabef5492e": {
+"class": "no class",
+"drug": "Kelnor 1/35",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20110124",
+"route": "unknown"
+},
+"997946e6-eff0-4c15-8694-020a19c2d336": {
+"class": "Expectorant [EPC]",
+"drug": "Guaifenesin D",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260506",
+"route": "ORAL"
+},
+"99a11bea-8cf5-4c5d-95b1-eaedccaf9e7d": {
+"class": "Expectorant [EPC]",
+"drug": "Exchange Select Mucus DM",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260728",
+"route": "ORAL"
+},
+"9a560b80-972c-4af5-8fe8-eaef0b0d83b3": {
+"class": "Expectorant [EPC]",
+"drug": "MAXIMUM STRENGTH Mucus D",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20221201",
+"route": "ORAL"
+},
+"9ac0a64a-8666-45f7-9d4f-40fd894f7e6d": {
+"class": "no class",
+"drug": "Pradaxa",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20261201",
+"route": "ORAL"
+},
+"9ae3a598-a423-4007-9ca6-95c687cb56d5": {
+"class": "no class",
+"drug": "Mucinex D",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20091223",
+"route": "unknown"
+},
+"9b9e9352-3e4d-4ec3-96aa-8fd58d82fe96": {
+"class": "Progestin [EPC]",
+"drug": "Option 2",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20200730",
+"route": "ORAL"
+},
+"9bc31f67-cfce-4ad6-9c07-3845ead3542c": {
+"class": "no class",
+"drug": "Ketoprofen",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20101228",
+"route": "unknown"
+},
+"9cdde58a-ae8a-451f-92cf-cab178e4ba92": {
+"class": "Proton Pump Inhibitor [EPC]",
+"drug": "omeprazole sodium bicarbonate",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20231101",
+"route": "ORAL"
+},
+"9d5ba8a3-d1ea-4d5b-aafd-3a7ba2d4746c": {
+"class": "no class",
+"drug": "OXCARBAZEPINE",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20260831",
+"route": "unknown"
+},
+"9dda0f0b-fbab-47ee-8db8-95bd126fc61c": {
+"class": "no class",
+"drug": "good neighbor pharmacy loratadine",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20241211",
+"route": "ORAL"
+},
+"9e00ff7f-9660-49f2-bece-343c82be5c44": {
+"class": "no class",
+"drug": "basic care levonorgestrel",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20260107",
+"route": "unknown"
+},
+"9e52c29a-fdbe-4a4d-b280-d700eba5b94f": {
+"class": "no class",
+"drug": "Omeclamox-Pak",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20230817",
+"route": "unknown"
+},
+"9e8c96f6-ab51-4721-b276-1ca02a712510": {
+"class": "Progestin [EPC]",
+"drug": "New Day",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251205",
+"route": "ORAL"
+},
+"9ed710e1-47f4-4d04-a509-12c8c97c192c": {
+"class": "no class",
+"drug": "Cabinet Allergy Relief Fexofenadine",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251105",
+"route": "ORAL"
+},
+"9f18e462-03dd-4296-a02a-a0577e3ee78d": {
+"class": "Kinase Inhibitor [EPC]",
+"drug": "QINLOCK",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250512",
+"route": "ORAL"
+},
+"9fd27952-7787-47d9-b6cf-7af2dc38217b": {
+"class": "no class",
+"drug": "PURIXAN",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260720",
+"route": "ORAL"
+},
+"a0439c85-5ede-4e02-aed2-47debd2c8eb2": {
+"class": "no class",
+"drug": "Phentermine Hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250708",
+"route": "ORAL"
+},
+"a11b1e64-d4aa-4a5d-84fa-85b4b133de71": {
+"class": "no class",
+"drug": "Loratadine",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20091015",
+"route": "unknown"
+},
+"a21006b7-6d6f-4f06-81b4-17978756452b": {
+"class": "no class",
+"drug": "Rukobia",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240213",
+"route": "ORAL"
+},
+"a2c00ec8-3762-4594-a1dd-0b5add001d39": {
+"class": "Cholinergic Nicotinic Agonist [EPC]",
+"drug": "signature care nicotine",
+"kind": "OTC",
+"length": "medium",
+"openfda_effective_time": "20260619",
+"route": "ORAL"
+},
+"a35079fa-b693-45e8-9715-488e33e7c1a9": {
+"class": "no class",
+"drug": "Lisinopril",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260209",
+"route": "ORAL"
+},
+"a369da5a-ee4a-487f-9891-47955e565fb2": {
+"class": "no class",
+"drug": "Pindolol",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20160804",
+"route": "unknown"
+},
+"a38672e5-2a0f-463e-8eed-97a78fc18b8d": {
+"class": "no class",
+"drug": "LYRICA",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20160606",
+"route": "unknown"
+},
+"a3b4b25d-0ddb-4531-badb-f1ba3168ac07": {
+"class": "no class",
+"drug": "Desipramine Hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260917",
+"route": "ORAL"
+},
+"a3bedebd-1fcc-44a1-a889-239c30600de5": {
+"class": "no class",
+"drug": "Harris Teeter Allergy Relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251013",
+"route": "unknown"
+},
+"a4d5dd69-22cf-4d00-b539-133886c09e37": {
+"class": "no class",
+"drug": "Anti-Diarrheal/Anti-Gas Multi-Symptom Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250109",
+"route": "ORAL"
+},
+"a5420ef1-313f-4561-baf1-7ae017ea343a": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "leader acid reducer complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250701",
+"route": "ORAL"
+},
+"a5e5413d-bc22-4ae1-959b-0eb0430dbd38": {
+"class": "no class",
+"drug": "misoprostol",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20120119",
+"route": "unknown"
+},
+"a5fd7378-fd7b-400b-a374-0f3bee37702d": {
+"class": "Expectorant [EPC]",
+"drug": "mucus relief DM MAX",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260603",
+"route": "ORAL"
+},
+"a6335245-7e04-46b9-a505-f47647781e19": {
+"class": "Nonsteroidal Anti-inflammatory Drug [EPC]",
+"drug": "PIROXICAM",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260502",
+"route": "ORAL"
+},
+"a6cc97d8-252a-4527-a470-6d9e356342fd": {
+"class": "Nonsteroidal Anti-inflammatory Drug [EPC]",
+"drug": "Advil Allergy and Congestion Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250409",
+"route": "ORAL"
+},
+"a6e652e1-b2e4-47ba-bed2-c5e902f8b8f1": {
+"class": "Nonsteroidal Anti-inflammatory Drug [EPC]",
+"drug": "Aspirin and Extended - Release Dipyridamole Capsules, 25 mg / 200 mg",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260819",
+"route": "ORAL"
+},
+"a7072c60-6dbf-4125-95e7-497c05a9e6a6": {
+"class": "Protease Inhibitor [EPC]",
+"drug": "Lopinavir and Ritonavir",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20231020",
+"route": "ORAL"
+},
+"a7a23b87-f892-4e2c-8e2e-ebf841220f90": {
+"class": "Prostacyclin Receptor Agonist [EPC]",
+"drug": "UPTRAVI",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260528",
+"route": "ORAL"
+},
+"a7afffba-774f-4136-ac34-44fe8561c2e1": {
+"class": "no class",
+"drug": "KARIVA",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20110116",
+"route": "unknown"
+},
+"a7b85288-9099-4c20-beb7-ee2be484c9b9": {
+"class": "no class",
+"drug": "Captopril",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100519",
+"route": "unknown"
+},
+"a7d008cb-b273-4049-a5d2-9c6902910d58": {
+"class": "no class",
+"drug": "NOURIANZ",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250520",
+"route": "ORAL"
+},
+"a8206207-ad09-83df-e053-2995a90a78b7": {
+"class": "no class",
+"drug": "OXYCODONE HYDROCHLORIDE",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250605",
+"route": "ORAL"
+},
+"a845fc15-c675-4e33-840c-6a74e79d0ced": {
+"class": "no class",
+"drug": "CARBZAH",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20261005",
+"route": "ORAL"
+},
+"a8eb91f6-7f2e-7d57-e053-2995a90a3893": {
+"class": "Nitrate Vasodilator [EPC]",
+"drug": "NITROGLYCERIN LINGUAL",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240222",
+"route": "ORAL"
+},
+"a9241f0b-e1d0-4782-98e6-7f1eaf9ccc85": {
+"class": "no class",
+"drug": "Nora BE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20230616",
+"route": "unknown"
+},
+"a96f5194-ad2a-4783-a9a9-22a288caff25": {
+"class": "no class",
+"drug": "SHAROBEL",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251205",
+"route": "unknown"
+},
+"a9f6ae02-cf29-4111-99e7-7e6b1ecb88f0": {
+"class": "no class",
+"drug": "UP AND UP CHILDRENS ALLERGY",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240731",
+"route": "ORAL"
+},
+"aa66ae5c-2bd2-4444-8178-b55651e054ef": {
+"class": "Estrogen Receptor Antagonist [EPC]",
+"drug": "ORSERDU",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261111",
+"route": "ORAL"
+},
+"aa9bfa49-c3b3-419d-a283-5ea0fd6fc3a0": {
+"class": "no class",
+"drug": "Butalbital, Aspirin, and Caffeine",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100920",
+"route": "unknown"
+},
+"ab07e341-51a3-4d8d-b584-0719da994c1c": {
+"class": "no class",
+"drug": "Dragon",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20150417",
+"route": "unknown"
+},
+"ab6f3cb3-34a8-4492-a5d7-fb6b055a2d6b": {
+"class": "no class",
+"drug": "ERLOTINIB HYDROCHLORIDE",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240610",
+"route": "ORAL"
+},
+"abee4a34-89cc-d886-192c-32582ab8f024": {
+"class": "no class",
+"drug": "Amlodipine besylate and Atorvastatin calcium",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20210216",
+"route": "ORAL"
+},
+"ac01ad52-483a-4cce-9279-51ceecada9b9": {
+"class": "Expectorant [EPC]",
+"drug": "basic care mucus dm",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20210713",
+"route": "ORAL"
+},
+"aca1b9e5-a35e-4eef-b55a-4189cd1b2a02": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "injoy heartburn relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20220907",
+"route": "ORAL"
+},
+"adb0c2bc-adc3-4f53-a3df-65c48c02d2e4": {
+"class": "no class",
+"drug": "Promethazine Hydrochloride",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100310",
+"route": "unknown"
+},
+"add72ca5-94cd-437f-b30f-6149c08b5f21": {
+"class": "Expectorant [EPC]",
+"drug": "DG health mucus dm",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20221114",
+"route": "ORAL"
+},
+"ae6e79c0-a307-4888-b647-1b7be4cb9127": {
+"class": "no class",
+"drug": "Acamprosate Calcium",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260211",
+"route": "ORAL"
+},
+"ae7efe12-460f-4857-bbf1-3417de3557e9": {
+"class": "no class",
+"drug": "Live Better",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20130221",
+"route": "unknown"
+},
+"af225492-73b0-49bb-b32f-5399c3c3ec6d": {
+"class": "no class",
+"drug": "Fenofibric acid",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250703",
+"route": "ORAL"
+},
+"af47bf67-1f07-4650-8064-24c38afc4656": {
+"class": "no class",
+"drug": "ZUNVEYL",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260925",
+"route": "ORAL"
+},
+"af6f0641-7030-4d25-aca2-bd50c3827643": {
+"class": "no class",
+"drug": "Hydroxyzine Pamoate",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20100525",
+"route": "unknown"
+},
+"af8cdd37-8fd0-4651-ae03-36c7d4863301": {
+"class": "no class",
+"drug": "Guardian Loratadine",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20190722",
+"route": "unknown"
+},
+"afd56172-fb6e-ee7a-e053-2995a90ac1a2": {
+"class": "no class",
+"drug": "Duloxetine HCL",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20260429",
+"route": "unknown"
+},
+"afdb0117-dd2d-4ab1-a2f4-2a88b6bf5251": {
+"class": "no class",
+"drug": "Allergy",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20161222",
+"route": "ORAL"
+},
+"aff1ab34-51b0-488c-931e-c95aad226572": {
+"class": "no class",
+"drug": "foster and thrive allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20241211",
+"route": "ORAL"
+},
+"aff45863-ffe1-4d4f-8acf-c7081512a6c0": {
+"class": "no class",
+"drug": "Adderall",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260430",
+"route": "ORAL"
+},
+"b0417ce5-3a5e-42cb-8672-9f2b133c91ca": {
+"class": "no class",
+"drug": "All Day Sinus and Cold D",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250425",
+"route": "ORAL"
+},
+"b04ba893-a825-4450-a6da-eaed492c0a79": {
+"class": "no class",
+"drug": "TopCare",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20130612",
+"route": "unknown"
+},
+"b04e1404-6eee-48f3-a51e-66de3fc95b60": {
+"class": "no class",
+"drug": "Levonorgetsrel and Ethinyl Estradiol",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20230401",
+"route": "unknown"
+},
+"b079834f-9aa3-4db9-bd53-de28e8f81c04": {
+"class": "Corticosteroid [EPC]",
+"drug": "Prednisolone",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250218",
+"route": "ORAL"
+},
+"b118a40d-6b56-cee3-10f6-ded821a97018": {
+"class": "BCL-2 Inhibitor [EPC]",
+"drug": "Venclexta",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260520",
+"route": "ORAL"
+},
+"b15200fb-1826-472b-a907-e677a272513b": {
+"class": "Corticosteroid [EPC]",
+"drug": "Dexamethasone",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261102",
+"route": "ORAL"
+},
+"b21bb11d-bf74-4ee7-9cfe-5b599a3c4775": {
+"class": "no class",
+"drug": "Childrens Fexofenadine Hydrochloride",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260811",
+"route": "ORAL"
+},
+"b225ab20-bc7c-43af-ae93-0f07d5948e1c": {
+"class": "no class",
+"drug": "Cleocin",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20091023",
+"route": "unknown"
+},
+"b25f155a-1259-47c2-aa3b-7c1356e4c7f6": {
+"class": "no class",
+"drug": "Alogliptin",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261130",
+"route": "ORAL"
+},
+"b348b1cf-6250-4ab6-b2bf-3bff86628c53": {
+"class": "no class",
+"drug": "MD GASTROVIEW",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20210101",
+"route": "ORAL"
+},
+"b35947f1-efa0-4779-aa18-e04425824fa1": {
+"class": "no class",
+"drug": "All Day Pain Relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20250611",
+"route": "unknown"
+},
+"b468b62e-629e-4220-a261-f3e4175db07c": {
+"class": "no class",
+"drug": "Quality Choice",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251120",
+"route": "unknown"
+},
+"b48741b3-0889-47b8-a26e-b12614f6e7fc": {
+"class": "Mood Stabilizer [EPC]",
+"drug": "CARBAMAZEPINE ER",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260429",
+"route": "ORAL"
+},
+"b5ff59aa-9c0d-49a8-9053-1f179b482383": {
+"class": "no class",
+"drug": "Xospata",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261001",
+"route": "ORAL"
+},
+"b67ca313-561e-471f-baf3-257b7e253c75": {
+"class": "Progestin [EPC]",
+"drug": "Opcicon One-Step",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20230113",
+"route": "ORAL"
+},
+"b6ae15fd-6be0-48c6-8f8d-793fba0dbc87": {
+"class": "no class",
+"drug": "Camila",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20101202",
+"route": "unknown"
+},
+"b6ce81aa-ed9e-4eac-9f9c-26e2560f06db": {
+"class": "no class",
+"drug": "POTASSIUM CITRATE",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250502",
+"route": "ORAL"
+},
+"b7154648-8c8c-4ce6-88b7-5442a16143c5": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "Good Sense Dual Action Complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251114",
+"route": "ORAL"
+},
+"b716fd2a-b186-447a-85bd-6302284d14e5": {
+"class": "no class",
+"drug": "PIMTREA",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20251205",
+"route": "unknown"
+},
+"b77b4388-36ec-4971-90a5-353879adb8b5": {
+"class": "no class",
+"drug": "Tikosyn",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20170324",
+"route": "unknown"
+},
+"b7ec6ae7-3d76-42aa-9d8a-fc3e187769b5": {
+"class": "no class",
+"drug": "Phenelzine Sulfate",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20140930",
+"route": "unknown"
+},
+"b8351a60-1000-4656-90ae-1fa666030dd4": {
+"class": "no class",
+"drug": "Mycobutin",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100604",
+"route": "unknown"
+},
+"b8b53129-06ab-4143-b9b7-7675e49a52ef": {
+"class": "no class",
+"drug": "Invirase",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100920",
+"route": "unknown"
+},
+"b9057d3b-b104-4f09-8a61-c61ef9d4a3f3": {
+"class": "no class",
+"drug": "INVOKANA",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260611",
+"route": "ORAL"
+},
+"b951455c-c235-4e23-9e21-08672d108726": {
+"class": "no class",
+"drug": "FELODIPINEEXTENDED-RELEASE TABLETS",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20090909",
+"route": "unknown"
+},
+"ba296354-b01c-4b3f-a980-b8a0ac370932": {
+"class": "no class",
+"drug": "Lactulose",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20091231",
+"route": "unknown"
+},
+"ba2fb6de-af86-4c05-9018-135e1f8594f9": {
+"class": "no class",
+"drug": "MECLIZINE HYDROCHLORIDE",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20260703",
+"route": "unknown"
+},
+"baa68c79-5f3d-468a-a510-58b9e978cd50": {
+"class": "Decorporation Agent [EPC]",
+"drug": "Radiogardase",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20211007",
+"route": "ORAL"
+},
+"bb7392d6-77b9-42d3-82d2-8b21715774c8": {
+"class": "no class",
+"drug": "Wal-itin Allergy Relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20130122",
+"route": "unknown"
+},
+"bba4e7c8-db8e-4522-915c-48ee809e3bce": {
+"class": "no class",
+"drug": "365 Whole Foods Market Loratadine",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250611",
+"route": "ORAL"
+},
+"bbd5424f-fa5b-4955-8542-7011b19400ea": {
+"class": "no class",
+"drug": "CareOne Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260701",
+"route": "ORAL"
+},
+"bc03e499-5bac-4293-bff4-6864153a624d": {
+"class": "Mood Stabilizer [EPC]",
+"drug": "Carbatrol",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260817",
+"route": "ORAL"
+},
+"bc1d2548-15a3-4986-92b1-c3ddfb35343a": {
+"class": "no class",
+"drug": "Propafenone Hydrochloride",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20241226",
+"route": "ORAL"
+},
+"bcb387ac-2e90-4f5e-94b2-d3635190678e": {
+"class": "Antileishmanial [EPC]",
+"drug": "IMPAVIDO",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261008",
+"route": "ORAL"
+},
+"bd551845-0878-49a4-860f-839b83f6b801": {
+"class": "Kinase Inhibitor [EPC]",
+"drug": "JAYPIRCA",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261002",
+"route": "ORAL"
+},
+"bd936e35-1af8-42da-bcc0-f22489d68574": {
+"class": "Thiazide Diuretic [EPC]",
+"drug": "DIURIL",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20211101",
+"route": "ORAL"
+},
+"bde478e6-e290-47e0-9241-ce88d927633e": {
+"class": "Sulfonylurea [EPC]",
+"drug": "Glipizide",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260204",
+"route": "ORAL"
+},
+"be478f3c-40f6-47cc-8ab9-f420a9372b1c": {
+"class": "Mood Stabilizer [EPC]",
+"drug": "EQUETRO",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250819",
+"route": "ORAL"
+},
+"bf3007e2-8fcc-48de-8fd5-55e95033d62f": {
+"class": "Thiazide Diuretic [EPC]",
+"drug": "Vaseretic",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20200831",
+"route": "ORAL"
+},
+"bf6bebde-81ef-4a49-bd8b-2b7444f7adbf": {
+"class": "no class",
+"drug": "EVOXAC",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20110802",
+"route": "unknown"
+},
+"c018be7d-f7b8-45e2-97b8-8e7a71740657": {
+"class": "Barbiturate [EPC]",
+"drug": "Fioricet",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251210",
+"route": "ORAL"
+},
+"c09c4cde-9f6c-4c4f-9d96-18beb5377564": {
+"class": "Androgen [EPC]",
+"drug": "Methyltestosterone",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250530",
+"route": "ORAL"
+},
+"c0db84ca-b8d4-4ed2-b2f6-19347283146e": {
+"class": "no class",
+"drug": "Layolis Fe",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20240322",
+"route": "unknown"
+},
+"c0dc0656-3c46-43f9-adea-5285c522cef8": {
+"class": "Antiprotozoal [EPC]",
+"drug": "Nitazoxanide",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251009",
+"route": "ORAL"
+},
+"c10bf97f-f9cf-468a-8a1f-7637f41022e4": {
+"class": "Aromatase Inhibitor [EPC]",
+"drug": "Letrozole",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250624",
+"route": "ORAL"
+},
+"c18c40ae-19c8-4699-842a-43a5c4c236d5": {
+"class": "no class",
+"drug": "dg health allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20210622",
+"route": "ORAL"
+},
+"c271f97f-040e-492b-9194-2c8b74675a95": {
+"class": "no class",
+"drug": "Vistaril",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20240916",
+"route": "unknown"
+},
+"c29d281f-89dd-4c69-8572-6599400c660f": {
+"class": "no class",
+"drug": "Basic Care Allergy",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240422",
+"route": "ORAL"
+},
+"c32cb5be-e1f8-4510-8685-5e03a7d4224c": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "equaline complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260113",
+"route": "ORAL"
+},
+"c3b2ce88-6f09-4f7b-ac73-93dca84aa3b8": {
+"class": "no class",
+"drug": "Paroxetine",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20220902",
+"route": "ORAL"
+},
+"c3d5546b-ccd4-4988-9d86-9f0b29e12128": {
+"class": "no class",
+"drug": "Calcitriol",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20170511",
+"route": "unknown"
+},
+"c3f17bad-f486-4529-90df-5fdab3cb1d0b": {
+"class": "Aromatic Amino Acid Decarboxylation Inhibitor [EPC]",
+"drug": "Carbidopa-levodopa",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250604",
+"route": "ORAL"
+},
+"c3f65da9-f5f4-4161-aded-c23b16fd49ed": {
+"class": "no class",
+"drug": "DIMETHYL FUMARATE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20240423",
+"route": "unknown"
+},
+"c40b3f4e-2d71-41a1-a1fc-f64f38724879": {
+"class": "no class",
+"drug": "Karbinal",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20260312",
+"route": "ORAL"
+},
+"c45fef08-4ac5-49f3-979f-06733059a586": {
+"class": "no class",
+"drug": "caring mill allergy relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20260120",
+"route": "unknown"
+},
+"c48855b7-215e-453b-b3b1-a0f9dee7221f": {
+"class": "no class",
+"drug": "Lopid",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20260521",
+"route": "unknown"
+},
+"c4d65f28-983f-42b4-bb23-023ae0fe81b2": {
+"class": "no class",
+"drug": "Xadago",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261005",
+"route": "ORAL"
+},
+"c4ef0110-89c3-4ded-9a9a-75c0f794f869": {
+"class": "no class",
+"drug": "up and up allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20261005",
+"route": "ORAL"
+},
+"c6bc8fb7-2862-464a-b7c9-e409034f072a": {
+"class": "no class",
+"drug": "OMEPRAZOLE DR",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20230531",
+"route": "unknown"
+},
+"c7bb6ba1-9a7f-43f5-b058-ef26d4b59221": {
+"class": "Kinase Inhibitor [EPC]",
+"drug": "Everolimus",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260706",
+"route": "ORAL"
+},
+"c7cf9276-4b4c-10b2-e053-2995a90a3738": {
+"class": "no class",
+"drug": "DILTIAZEM HYDROCHLORIDE EXTENDED RELEASE",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250120",
+"route": "ORAL"
+},
+"c8b28b1a-d7de-42d0-96bf-a1e04253892f": {
+"class": "no class",
+"drug": "Cetirizine HCl and Pseudoephedrine HCl",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20100607",
+"route": "unknown"
+},
+"c8bea68b-3932-4538-b568-a296a8817291": {
+"class": "no class",
+"drug": "Methyldopa",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20101005",
+"route": "unknown"
+},
+"c8c50e03-5cb8-43f4-bdef-8edd12f1945f": {
+"class": "HMG-CoA Reductase Inhibitor [EPC]",
+"drug": "ZYPITAMAG",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251203",
+"route": "ORAL"
+},
+"c91c0fb0-0b61-4e45-8bea-d0bf57ca7068": {
+"class": "Muscle Relaxant [EPC]",
+"drug": "Metaxalone",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250707",
+"route": "ORAL"
+},
+"c923b712-e269-4270-bba7-972010febe83": {
+"class": "no class",
+"drug": "good neighbor pharmacy loperamide hydrochloride",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20210122",
+"route": "unknown"
+},
+"cb2b9828-1665-4b66-a59a-b9f9539b51b5": {
+"class": "Expectorant [EPC]",
+"drug": "mucus dm",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260924",
+"route": "ORAL"
+},
+"cb2df7f7-fee8-42ba-8936-0788c4fcc0cb": {
+"class": "no class",
+"drug": "Amlodipine besylate  and Olmesartran medoxomil",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20230123",
+"route": "ORAL"
+},
+"cb597206-1c75-4a4f-a17a-524a2010a4b9": {
+"class": "no class",
+"drug": "FESOTERODINE FUMARATE",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250305",
+"route": "ORAL"
+},
+"cb78330b-d8a3-4c16-bbb0-d31368a542e6": {
+"class": "no class",
+"drug": "Sinus and Cold D",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250418",
+"route": "ORAL"
+},
+"cbfb791e-26ac-9fb5-e053-2995a90ac7e5": {
+"class": "Vesicular Monoamine Transporter 2 Inhibitor [EPC]",
+"drug": "Tetrabenazine",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20251013",
+"route": "ORAL"
+},
+"cc158d11-f356-4696-8b73-5d2681dcbcf2": {
+"class": "no class",
+"drug": "Cortisone Acetate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261202",
+"route": "ORAL"
+},
+"cc2f4a6f-2a27-4a60-b5ef-ae0bb0988ff8": {
+"class": "Nonsteroidal Anti-inflammatory Drug [EPC]",
+"drug": "Excedrin",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240128",
+"route": "ORAL"
+},
+"cd597728-35fb-4e43-85ea-84af802e1983": {
+"class": "no class",
+"drug": "CHILDRENS LORATADINE ODT",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240504",
+"route": "ORAL"
+},
+"cdb839fb-27e5-4a11-aed6-da0a7ab6e996": {
+"class": "Benzodiazepine [EPC]",
+"drug": "Diazepam",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251203",
+"route": "ORAL"
+},
+"ce3366e2-ede3-4321-bd1c-8aacc869fe46": {
+"class": "no class",
+"drug": "Nifedipine",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20090803",
+"route": "unknown"
+},
+"cea10014-72b0-4190-a391-733c8912efe0": {
+"class": "no class",
+"drug": "Carvedilol Phosphate",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250708",
+"route": "ORAL"
+},
+"cf5ccdf8-ab27-429f-a1b4-c51ced021046": {
+"class": "no class",
+"drug": "injoy diarrhea relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240812",
+"route": "ORAL"
+},
+"cf73c385-5173-4b54-af23-069581c5d560": {
+"class": "no class",
+"drug": "Prometrium",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100824",
+"route": "unknown"
+},
+"d08984b8-ce03-9e95-e053-2995a90ae6f0": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "Pepcid Complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240125",
+"route": "ORAL"
+},
+"d09a5026-b3eb-403f-bf31-d5991a81a8ce": {
+"class": "Serotonin Reuptake Inhibitor [EPC]",
+"drug": "FLUOXETINE HCL",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20251216",
+"route": "ORAL"
+},
+"d0a79081-71e0-407d-876b-f4393fd4d1e5": {
+"class": "no class",
+"drug": "Fexofenadine Hydrochloride",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20171201",
+"route": "unknown"
+},
+"d0caec89-96ec-411d-a933-63eda74a6da7": {
+"class": "Angiotensin 2 Receptor Blocker [EPC]",
+"drug": "Exforge",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260217",
+"route": "ORAL"
+},
+"d1e33615-0a98-4223-833d-843c758d9db7": {
+"class": "Progestin [EPC]",
+"drug": "LEADER Emergency Contraceptive Levonorgestrel",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260506",
+"route": "ORAL"
+},
+"d1f1453d-75a8-4c54-a28a-fb631db54ba4": {
+"class": "Cholinergic Nicotinic Agonist [EPC]",
+"drug": "nicotine polacrilex",
+"kind": "OTC",
+"length": "medium",
+"openfda_effective_time": "20260203",
+"route": "ORAL"
+},
+"d2151492-c6bb-42c7-887f-37ef3eab3460": {
+"class": "Expectorant [EPC]",
+"drug": "kirkland signature mucus dm",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260910",
+"route": "ORAL"
+},
+"d23222e8-9f87-4892-bc35-203e945f935c": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "foster and thrive acid reducer antacid",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20231031",
+"route": "ORAL"
+},
+"d251b0a6-bc31-45b6-aaa8-f50f8336d959": {
+"class": "no class",
+"drug": "up and up non drowsy allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250819",
+"route": "ORAL"
+},
+"d3b94cce-e6f3-43ec-a927-7b7183744433": {
+"class": "Expectorant [EPC]",
+"drug": "Berkley and Jensen Mucus Relief DM",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260923",
+"route": "ORAL"
+},
+"d3c69436-a681-4e00-8db0-8cbfaac9627e": {
+"class": "no class",
+"drug": "ORBIVAN",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100423",
+"route": "unknown"
+},
+"d4c5fead-bc4a-fb02-e053-2a95a90ae4fc": {
+"class": "Cortisol Synthesis Inhibitor [EPC]",
+"drug": "Recorlev",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260310",
+"route": "ORAL"
+},
+"d5a2cb17-0807-4529-bd6e-d311e06fc460": {
+"class": "no class",
+"drug": "Zovia 1/35",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20201215",
+"route": "unknown"
+},
+"d5b2a717-1b5c-4aed-a69c-64a0c4561c40": {
+"class": "no class",
+"drug": "Velsipity",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20260601",
+"route": "unknown"
+},
+"d5bd3e97-b3f6-4bc2-9fb7-02921be35cdb": {
+"class": "no class",
+"drug": "Methadone Hydrochloride",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20260213",
+"route": "unknown"
+},
+"d5c737e5-51b8-4322-a2a5-4d4a392c1f56": {
+"class": "Tubulin Inhibiting Agent [EPC]",
+"drug": "grisofulvin",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240327",
+"route": "ORAL"
+},
+"d5ebd7fa-c388-4619-8dcb-e862e4ce5285": {
+"class": "no class",
+"drug": "MINZOYA",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20250109",
+"route": "unknown"
+},
+"d637cfab-f1e8-4eb3-a1b3-f85ca3bec612": {
+"class": "Human Immunodeficiency Virus Nucleoside Analog Reverse Transcriptase Inhibitor [EPC]",
+"drug": "COMPLERA",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250716",
+"route": "ORAL"
+},
+"d6718f02-8eea-4c2f-9aa2-65121d9a6e4c": {
+"class": "no class",
+"drug": "CEFIXIME",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260728",
+"route": "ORAL"
+},
+"d6a9be39-ad73-984e-e053-2a95a90a4b96": {
+"class": "no class",
+"drug": "Amitriptyline hcl",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20220128",
+"route": "unknown"
+},
+"d7432a48-1142-431e-997f-8419dc724824": {
+"class": "no class",
+"drug": "cevimeline hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20160209",
+"route": "ORAL"
+},
+"d7e97b99-83db-42d0-8521-b87fe6467a67": {
+"class": "no class",
+"drug": "Cyclophosphamide",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260212",
+"route": "INTRAVENOUS"
+},
+"d82aa06e-5a33-4844-99b7-4701313455a4": {
+"class": "Hypoxia-inducible Factor Prolyl Hydroxylase Inhibitor [EPC]",
+"drug": "Jesduvroq",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20230830",
+"route": "ORAL"
+},
+"d8e00b3d-29de-1de5-e053-2995a90acb51": {
+"class": "no class",
+"drug": "Venlafaxine HCL",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20241231",
+"route": "ORAL"
+},
+"d8efaddf-4c28-4a7d-af58-42850c7901cd": {
+"class": "no class",
+"drug": "Equate Loperamide Hydrochloride",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260119",
+"route": "ORAL"
+},
+"d91612c4-b03a-4be4-a1ee-6a13e3b83d4e": {
+"class": "Neuroactive Steroid Gamma-Aminobutyric Acid A Receptor Positive Modulator [EPC]",
+"drug": "ZTALMY",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260904",
+"route": "ORAL"
+},
+"d9a4185e-43fa-4aeb-9b0f-8db01b166038": {
+"class": "Human Immunodeficiency Virus Nucleoside Analog Reverse Transcriptase Inhibitor [EPC]",
+"drug": "Emtricitabine, Rilpivirine, Tenofovir Disoproxil Fumarate",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20241214",
+"route": "ORAL"
+},
+"d9b3918c-a66e-4277-8b8f-b7ece93fa7db": {
+"class": "Proton Pump Inhibitor [EPC]",
+"drug": "Omeprazole",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260624",
+"route": "ORAL"
+},
+"da47ad78-e62c-4bf3-9b53-d8cc246bcfb6": {
+"class": "Atypical Antipsychotic [EPC]",
+"drug": "Aripiprazole",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250219",
+"route": "ORAL"
+},
+"da8f4a08-6e64-44f6-8830-705e3fbdc05e": {
+"class": "no class",
+"drug": "mucus relief dm",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20260630",
+"route": "unknown"
+},
+"db5b6c1e-449b-413f-b0cc-ca2133aa4986": {
+"class": "no class",
+"drug": "Galantamine Hydrobromide",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240812",
+"route": "ORAL"
+},
+"dbb64747-1505-49d7-9a33-99dd402e96d3": {
+"class": "no class",
+"drug": "Incruse Ellipta",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20231213",
+"route": "ORAL"
+},
+"dc55474c-cc51-4f17-8cb3-0f34b3e68a55": {
+"class": "no class",
+"drug": "POTASSIUM CHLORIDE",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20251211",
+"route": "ORAL"
+},
+"dc5f58ef-baf0-4de4-9f6d-aedee419b59b": {
+"class": "no class",
+"drug": "Childrens Allergy",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20261027",
+"route": "ORAL"
+},
+"dcc29902-1fe6-4713-947e-335503959464": {
+"class": "no class",
+"drug": "Acyclovir",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100709",
+"route": "unknown"
+},
+"dcf1ecd1-08a0-8e47-e053-2a95a90abdc7": {
+"class": "Nonsteroidal Anti-inflammatory Drug [EPC]",
+"drug": "SYMBRAVO",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20261008",
+"route": "ORAL"
+},
+"dd18e808-bb80-8182-bf7b-8e6d5763570d": {
+"class": "no class",
+"drug": "FEIRZA 1.5/30 TM",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20240711",
+"route": "unknown"
+},
+"dd36dc43-a9b7-4cda-86e0-9283d996a60a": {
+"class": "no class",
+"drug": "equate allergy relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20221205",
+"route": "unknown"
+},
+"dd4041cd-00e4-d10f-e053-2a95a90a5945": {
+"class": "no class",
+"drug": "BUPROPION HYDROCHLORIDE   SR",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250122",
+"route": "ORAL"
+},
+"dddad9bc-a0a3-41bf-81e5-65d9903b14c6": {
+"class": "no class",
+"drug": "Minocycline Hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250703",
+"route": "ORAL"
+},
+"de671934-25a8-4df6-b7a1-97e0337e9e2b": {
+"class": "no class",
+"drug": "Cartia",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250602",
+"route": "ORAL"
+},
+"de8b0b67-eb25-4684-83b5-7ad785314227": {
+"class": "no class",
+"drug": "Plavix",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250530",
+"route": "ORAL"
+},
+"df7d4103-42e4-4e4f-e053-2a95a90a8ce8": {
+"class": "Rifamycin Antimycobacterial [EPC]",
+"drug": "Rifabutin",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261201",
+"route": "ORAL"
+},
+"dfe97a3d-247d-4dda-a641-1a95196cd8d8": {
+"class": "no class",
+"drug": "EMBEDA",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20100122",
+"route": "unknown"
+},
+"e0234492-d92d-ee93-493f-1099d4544722": {
+"class": "no class",
+"drug": "Nicotine Polacrilex Lozenge Mint",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20261203",
+"route": "unknown"
+},
+"e1b671ec-5770-47e9-8d72-cc4fe2eab259": {
+"class": "no class",
+"drug": "Medicine Shoppe Loratadine Allergy Relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20120413",
+"route": "unknown"
+},
+"e1e08327-4b90-463e-bb2a-22438cabcef2": {
+"class": "no class",
+"drug": "SEROMYCIN",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20230119",
+"route": "unknown"
+},
+"e2967d3c-238c-40cf-b3d8-89482a502928": {
+"class": "no class",
+"drug": "Raloxifene hydrochloride",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20261123",
+"route": "ORAL"
+},
+"e2bd23c7-dfba-463a-adbe-2183970da740": {
+"class": "no class",
+"drug": "Childrens Allegra Allergy",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260113",
+"route": "ORAL"
+},
+"e2c52c13-2206-6c71-e053-2a95a90aef0a": {
+"class": "no class",
+"drug": "Metformin",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20220701",
+"route": "unknown"
+},
+"e2c83874-aa95-477a-9cfd-cecfd776ba0e": {
+"class": "no class",
+"drug": "Basic Care Childrens Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20210812",
+"route": "ORAL"
+},
+"e2d5960d-6c18-46cc-86bd-089222b09852": {
+"class": "no class",
+"drug": "DOPTELET",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250813",
+"route": "ORAL"
+},
+"e2e18e10-6f02-4ccc-842d-1962a3838b74": {
+"class": "no class",
+"drug": "Esomeprazole strontium",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20221118",
+"route": "unknown"
+},
+"e2fcc382-6fac-4438-ad02-ebc8528dd59a": {
+"class": "no class",
+"drug": "Monobasic Sodium Phosphate and Dibasic Sodium Phosphate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240130",
+"route": "ORAL"
+},
+"e435ee3d-20b1-449b-8704-b2bf2a579af8": {
+"class": "no class",
+"drug": "ENALAPRIL MALEATE AND HYDROCHLOROTHIAZIDE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20091120",
+"route": "unknown"
+},
+"e4766132-4faa-4f76-89fe-75d4a6fd737b": {
+"class": "no class",
+"drug": "Tydemy",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20251229",
+"route": "unknown"
+},
+"e4a2996e-2bfa-376f-e053-2995a90a0ed1": {
+"class": "no class",
+"drug": "Phentermine HCL C-IV",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250122",
+"route": "ORAL"
+},
+"e4c5e195-e3f1-487a-accd-c2c6fbbd7837": {
+"class": "no class",
+"drug": "Carisoprodol and Aspirin",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20101210",
+"route": "unknown"
+},
+"e509800a-e33d-4d22-a6b4-97b7c73b1486": {
+"class": "no class",
+"drug": "Leader 24HR Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250401",
+"route": "ORAL"
+},
+"e533a008-b437-401e-ab50-bda31e6662d3": {
+"class": "no class",
+"drug": "good sense aller ease",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251009",
+"route": "ORAL"
+},
+"e5721cb8-4185-47b9-bbb3-1c587e558a03": {
+"class": "Kinase Inhibitor [EPC]",
+"drug": "CAPRELSA",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261030",
+"route": "ORAL"
+},
+"e5bcfc5b-f5a9-3260-e053-2a95a90ab70e": {
+"class": "Proton Pump Inhibitor [EPC]",
+"drug": "Lansoprazole DR",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20240820",
+"route": "ORAL"
+},
+"e660fa26-b5c4-4d6d-8887-9e22b6666a10": {
+"class": "Dihydropyridine Calcium Channel Blocker [EPC]",
+"drug": "Nymalize",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240830",
+"route": "ORAL"
+},
+"e738dbd9-f4cc-49a0-98ce-73dd0c3ff3b3": {
+"class": "no class",
+"drug": "Fingolimod",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250902",
+"route": "ORAL"
+},
+"e75367ff-78af-4bd2-a99d-d291cb1d21eb": {
+"class": "no class",
+"drug": "DEBLITANE",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251205",
+"route": "unknown"
+},
+"e7d7b18e-101a-49ab-bf6c-c57a5abbe815": {
+"class": "no class",
+"drug": "Zovia 1/35E-28",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20120413",
+"route": "unknown"
+},
+"e881a1ac-9221-4682-939f-966679cfe286": {
+"class": "no class",
+"drug": "Ivabradine",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250701",
+"route": "ORAL"
+},
+"e9130f1a-06c0-4d84-b185-de44e5ba345b": {
+"class": "no class",
+"drug": "Phendimetrazine Tartrate",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20100621",
+"route": "unknown"
+},
+"e91e7bdd-2984-4332-9b0b-04322792d7f6": {
+"class": "Progestin [EPC]",
+"drug": "Jencycla",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251208",
+"route": "ORAL"
+},
+"e920b343-f53e-7487-e053-2995a90a719a": {
+"class": "Glinide [EPC]",
+"drug": "Nateglinide",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250415",
+"route": "ORAL"
+},
+"e93324f1-ad83-7bbe-e053-2995a90a8c9e": {
+"class": "Central alpha-2 Adrenergic Agonist [EPC]",
+"drug": "Clonidine",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240111",
+"route": "ORAL"
+},
+"e935ef7d-a0c8-409e-a59a-51f2b733c556": {
+"class": "no class",
+"drug": "Excedrin Migraine",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20220412",
+"route": "unknown"
+},
+"e981a0ef-08e9-4ac3-92a1-411217e0a251": {
+"class": "no class",
+"drug": "Berkley and Jensen Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260216",
+"route": "ORAL"
+},
+"e9da4d3d-d0ca-44f7-aaeb-ae49c3839775": {
+"class": "no class",
+"drug": "Diatrizoate Meglumine and Diatrizoate Sodium",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20201022",
+"route": "ORAL"
+},
+"ea5622d9-4e71-4a1f-9200-6b4cecac1215": {
+"class": "no class",
+"drug": "exchange select allergy relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20241202",
+"route": "ORAL"
+},
+"ea5d0e55-2191-4094-b082-24b317f95752": {
+"class": "no class",
+"drug": "12HR Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20210924",
+"route": "ORAL"
+},
+"eaa14195-1b9c-423c-9412-d2fe0857e39d": {
+"class": "no class",
+"drug": "Milnacipran HCl",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20260318",
+"route": "ORAL"
+},
+"eb368bb6-80e3-4df9-8a85-91df0a2ada6a": {
+"class": "Hedgehog Pathway Inhibitor [EPC]",
+"drug": "ERIVEDGE",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20241202",
+"route": "ORAL"
+},
+"ec4d1e77-6995-4228-8e63-a9ab6232dace": {
+"class": "no class",
+"drug": "Allervarx",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20241227",
+"route": "ORAL"
+},
+"ec56dce1-f013-4fd5-bacf-ebd44a47c302": {
+"class": "no class",
+"drug": "up and up mini nicotine polacrilex",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20251216",
+"route": "unknown"
+},
+"ec947855-d77b-46ad-88bd-cf05b6ff004b": {
+"class": "Expectorant [EPC]",
+"drug": "Rugby Mucus Relief D",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260918",
+"route": "ORAL"
+},
+"ed075d59-4b6f-467c-bcb1-4dda272d27aa": {
+"class": "no class",
+"drug": "Kelnor 1/50",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20211217",
+"route": "unknown"
+},
+"ed7a3099-ce31-4865-b212-358d9ff6261b": {
+"class": "Thalidomide Analog [EPC]",
+"drug": "Lenalidomide",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250303",
+"route": "ORAL"
+},
+"edefc932-d25d-4ead-b348-b3b6d9232091": {
+"class": "no class",
+"drug": "Venlafaxine Hydrochloride",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250210",
+"route": "ORAL"
+},
+"ef78ff05-8e0f-463a-88cd-ca9a01aed76a": {
+"class": "no class",
+"drug": "Pyridostigmine",
+"kind": "Rx",
+"length": "short",
+"openfda_effective_time": "20190311",
+"route": "ORAL"
+},
+"ef9977cb-ec91-46d7-b769-d26decfd6fe7": {
+"class": "Hepatitis B Virus Nucleoside Analog Reverse Transcriptase Inhibitor [EPC]",
+"drug": "lamivudine",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20251230",
+"route": "ORAL"
+},
+"efb4ab17-7a75-4e1a-9078-457af14c473a": {
+"class": "no class",
+"drug": "loperamide hydrochloride",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251009",
+"route": "unknown"
+},
+"efbdafa9-d18c-4e85-b4a2-1e620fc74e50": {
+"class": "Kinase Inhibitor [EPC]",
+"drug": "Zydelig",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260910",
+"route": "ORAL"
+},
+"efe2fa11-8115-4d33-bb32-8e2509839ef4": {
+"class": "no class",
+"drug": "welby all day allergy relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20210622",
+"route": "unknown"
+},
+"f043ec98-6eb4-4c0c-b74c-56fdd867a520": {
+"class": "no class",
+"drug": "Mucus Relief D",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20260506",
+"route": "unknown"
+},
+"f0976da4-1d20-4517-945c-b60ed2f41c12": {
+"class": "Sodium Channel Blocker [EPC]",
+"drug": "JOURNAVX",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261002",
+"route": "ORAL"
+},
+"f0cd76e9-460c-450e-b094-172e636f340a": {
+"class": "no class",
+"drug": "Lysodren",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251008",
+"route": "ORAL"
+},
+"f1139e7f-2db9-4961-9da3-9b7f2088736f": {
+"class": "no class",
+"drug": "EPZICOM",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20221214",
+"route": "unknown"
+},
+"f14b202e-56bd-4477-84c9-2d99ac38c111": {
+"class": "no class",
+"drug": "Allergy Relief Non Drowsy",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20121015",
+"route": "unknown"
+},
+"f18e53b0-d0bb-422d-8de7-ab64b7292b29": {
+"class": "no class",
+"drug": "ZURZUVAE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20260615",
+"route": "unknown"
+},
+"f234f419-42da-4a6d-82c6-92106cd77c67": {
+"class": "no class",
+"drug": "doxycycline hyclate",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250919",
+"route": "ORAL"
+},
+"f29ebcb5-7e65-4092-bfaa-f5ec026fc255": {
+"class": "Estrogen [EPC]",
+"drug": "Loestrin",
+"kind": "Rx",
+"length": "long",
+"openfda_effective_time": "20250220",
+"route": "ORAL"
+},
+"f2a2a5bc-2efa-c550-e053-2a95a90a55ff": {
+"class": "no class",
+"drug": "Curist Allergy Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260305",
+"route": "ORAL"
+},
+"f2abe3ed-ed3d-4215-a489-b18341ce85bc": {
+"class": "no class",
+"drug": "ZONTIVITY",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20221018",
+"route": "unknown"
+},
+"f2c7e54b-ed7c-4d8f-a86d-5099a8b52f28": {
+"class": "no class",
+"drug": "Perphenazine",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100407",
+"route": "unknown"
+},
+"f34607bc-d4d3-4997-b4fb-1950efbc15ba": {
+"class": "no class",
+"drug": "Constulose",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20210301",
+"route": "unknown"
+},
+"f3a5ec24-63c3-4d83-b1c0-6c550fbe7ae2": {
+"class": "no class",
+"drug": "Isturisa",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251118",
+"route": "ORAL"
+},
+"f3cf2e19-1348-0eac-e053-2a95a90a46c1": {
+"class": "Histamine-2 Receptor Antagonist [EPC]",
+"drug": "DUAL ACTION Pepcid Complete",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20241230",
+"route": "ORAL"
+},
+"f43c087a-7135-4a79-8463-fe5e9319da91": {
+"class": "Sulfonylurea [EPC]",
+"drug": "glyburide-metformin hydrochloride",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260303",
+"route": "ORAL"
+},
+"f4720346-c3e0-4707-b007-1bf1f5e05707": {
+"class": "no class",
+"drug": "Pain Relief",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20240424",
+"route": "ORAL"
+},
+"f4b394a6-8b4d-41ac-8962-82e81d85dd90": {
+"class": "no class",
+"drug": "ALLERGY 24-HR",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20251212",
+"route": "unknown"
+},
+"f51e64e0-f556-65d0-a876-fb709aaeefea": {
+"class": "no class",
+"drug": "PRASUGREL",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261106",
+"route": "ORAL"
+},
+"f55023b0-da8f-48a2-a822-87da16185482": {
+"class": "no class",
+"drug": "Good Neighbor Pharmacy",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20140321",
+"route": "unknown"
+},
+"f73fdec5-d330-4d8c-894b-d0bcf5490624": {
+"class": "no class",
+"drug": "OBREDON",
+"kind": "unknown",
+"length": "long",
+"openfda_effective_time": "20260108",
+"route": "unknown"
+},
+"f7784610-7ca5-4489-b391-f2b3f3f6549b": {
+"class": "no class",
+"drug": "Crcle Fexofenadine Hydrochloride",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20230408",
+"route": "ORAL"
+},
+"f7925a6b-7029-4389-bf1b-8c0f5e79b950": {
+"class": "Expectorant [EPC]",
+"drug": "good neighbor pharmacy mucus dm",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20260825",
+"route": "ORAL"
+},
+"f7962107-f79a-4a04-af8d-f7b989e51f2c": {
+"class": "no class",
+"drug": "Childrens Walitin",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20261027",
+"route": "ORAL"
+},
+"f7cc2093-86ad-4959-a4ed-7a72148f3d74": {
+"class": "no class",
+"drug": "PROGESTERONE",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20131122",
+"route": "unknown"
+},
+"f81dfaeb-46d5-47ce-9ef6-19259f5ac61c": {
+"class": "Intestinal Lipase Inhibitor [EPC]",
+"drug": "ORLISTAT",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20260930",
+"route": "ORAL"
+},
+"f845fad8-6b3c-4c7e-94bc-d4f99f69e4f0": {
+"class": "no class",
+"drug": "leader anti diarrheal",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250721",
+"route": "ORAL"
+},
+"f85b0527-107c-4a4a-aad7-61d2f52bad63": {
+"class": "no class",
+"drug": "Lil Drug Store Claritin",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20230317",
+"route": "ORAL"
+},
+"f8c48a55-5626-438a-a80a-cf74b51b2598": {
+"class": "no class",
+"drug": "signature care anti diarrheal",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20260701",
+"route": "unknown"
+},
+"f9108ac3-ca6e-4faf-9d04-953abb64d072": {
+"class": "no class",
+"drug": "Xermelo",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251001",
+"route": "ORAL"
+},
+"f988aa11-60ef-411e-e053-6294a90a522a": {
+"class": "no class",
+"drug": "Potassium Chloride ER",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20250122",
+"route": "ORAL"
+},
+"f98a45fd-cda8-4884-e053-6294a90a57b5": {
+"class": "no class",
+"drug": "Medique Loradamed",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251121",
+"route": "ORAL"
+},
+"fa2b99f6-84d2-4650-aaf0-5fcfc3570428": {
+"class": "no class",
+"drug": "Fosinopril Sodium and Hydrochlorothiazide",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20091207",
+"route": "unknown"
+},
+"fa5ddd82-33ba-4cc8-a13f-1a866299367e": {
+"class": "no class",
+"drug": "Loratadineantihistamine",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20130520",
+"route": "unknown"
+},
+"fa952140-c9f6-472d-a04f-96c44fe9bca8": {
+"class": "no class",
+"drug": "Nifediac CC",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20100607",
+"route": "unknown"
+},
+"faae4d8e-1d33-4236-b380-7b2884c08812": {
+"class": "no class",
+"drug": "equate",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20261015",
+"route": "unknown"
+},
+"fc5d29bb-4a4b-e61e-e053-6394a90a8a62": {
+"class": "Progestin [EPC]",
+"drug": "Morning After Pill",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20250214",
+"route": "ORAL"
+},
+"fce826ab-4d6a-4139-a2ee-a304a913a253": {
+"class": "Orthopoxvirus VP37 Envelope Wrapping Protein Inhibitor [EPC]",
+"drug": "TPOXX",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20251231",
+"route": "INTRAVENOUS"
+},
+"fd8f495a-9940-363b-e053-6294a90a1097": {
+"class": "no class",
+"drug": "Cetirizine",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20251219",
+"route": "ORAL"
+},
+"fe2895bf-71a6-493a-b0ca-e06b2dfefc82": {
+"class": "Guanylate Cyclase-C Agonist [EPC]",
+"drug": "Trulance",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20240404",
+"route": "ORAL"
+},
+"fe2cb3eb-dcd0-470c-8cf0-78fda554b1f7": {
+"class": "no class",
+"drug": "LYZA",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20210125",
+"route": "unknown"
+},
+"fe8b7729-d870-4e61-a5a4-91e28bdd5a94": {
+"class": "no class",
+"drug": "Cefaclor",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20101208",
+"route": "unknown"
+},
+"fedf43d0-d6d1-4f50-bbab-396701e45cb2": {
+"class": "Expectorant [EPC]",
+"drug": "Guaifenesin 600 mg",
+"kind": "OTC",
+"length": "short",
+"openfda_effective_time": "20261126",
+"route": "ORAL"
+},
+"ff06d68f-d65f-d097-e053-6294a90a7e5f": {
+"class": "Alkaloid [EPC]",
+"drug": "LODOCO",
+"kind": "Rx",
+"length": "medium",
+"openfda_effective_time": "20261020",
+"route": "ORAL"
+},
+"ff1b0b4e-f74f-451d-8d13-4fa707727547": {
+"class": "no class",
+"drug": "Loratadine Allergy Relief",
+"kind": "unknown",
+"length": "short",
+"openfda_effective_time": "20120618",
+"route": "unknown"
+},
+"ff603c99-6620-4945-acdc-c9150b6f77d4": {
+"class": "no class",
+"drug": "Propylthiouracil",
+"kind": "unknown",
+"length": "medium",
+"openfda_effective_time": "20111018",
+"route": "unknown"
+}
+}

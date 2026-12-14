@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabelProof — ask the FDA label, get the line it came from</title>
+<meta name="description" content="Free medicine checker that answers only from official FDA drug labels, shows what changed, and says when the label is silent.">
+<style>
+  :root { --ink:#14213d; --muted:#5c677d; --line:#e3e7ef; --bg:#f7f8fb; --card:#fff; --accent:#0b6e4f; --accent-soft:#e6f4ee;
+          --warn:#a8540b; --warn-soft:#fdf1e4; --stop:#9b1c31; --stop-soft:#fbe9ec; --radius:14px; }
+  * { box-sizing:border-box } body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg) }
+  header { background:var(--ink); color:#fff; padding:14px 24px; display:flex; align-items:center; gap:24px; flex-wrap:wrap }
+  header b { font-size:20px; letter-spacing:.2px } header b span { color:#7ee2b8 }
+  nav a { color:#cdd6ea; text-decoration:none; margin-right:18px; font-size:15px } nav a.on, nav a:hover { color:#fff }
+  main { max-width:920px; margin:0 auto; padding:28px 20px 60px }
+  h1 { font-size:30px; line-height:1.2; margin:8px 0 6px } .sub { color:var(--muted); margin:0 0 22px }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin:16px 0 }
+  .row { display:flex; gap:10px; flex-wrap:wrap } input, button { font:inherit }
+  input[type=text], input[type=date] { flex:1; min-width:220px; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:#fff }
+  button { padding:12px 18px; border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; font-weight:600 }
+  button.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); font-weight:500 }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px } .chip { background:#fff; border:1px solid var(--line); border-radius:99px; padding:6px 12px; font-size:14px; cursor:pointer }
+  .badge { display:inline-block; font-size:13px; font-weight:700; padding:4px 10px; border-radius:99px; margin-bottom:10px }
+  .ok { background:var(--accent-soft); color:var(--accent) } .silent { background:var(--warn-soft); color:var(--warn) } .bad { background:var(--stop-soft); color:var(--stop) }
+  .answer { font-size:18px } .meta { color:var(--muted); font-size:14px; margin-top:8px }
+  details { margin-top:12px } summary { cursor:pointer; color:var(--muted) }
+  .src { border-left:3px solid var(--line); padding:6px 12px; margin:10px 0; font-size:14px; white-space:pre-wrap; color:#33415c }
+  .src b { color:var(--ink) } .changed { background:var(--warn-soft); border:1px solid #f4d3ad; border-radius:10px; padding:12px 14px; margin-top:12px }
+  .timeline { list-style:none; padding:0; margin:0 } .timeline li { padding:10px 0 10px 18px; border-left:2px solid var(--line); position:relative }
+  .timeline li:before { content:""; position:absolute; left:-6px; top:16px; width:10px; height:10px; border-radius:50%; background:var(--accent) }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:14px } @media (max-width:700px){ .cols { grid-template-columns:1fr } h1 { font-size:24px } }
+  .muted { color:var(--muted) } .hide { display:none } footer { color:var(--muted); font-size:13px; text-align:center; padding:30px }
+  .why { font-family:ui-monospace,Consolas,monospace; font-size:13px; background:#f3f5f9; border-radius:8px; padding:10px; white-space:pre-wrap }
+</style>
+</head>
+<body>
+<header>
+  <b>Label<span>Proof</span></b>
+  <nav>
+    <a href="#ask" class="on" data-tab="ask">Ask a label</a>
+    <a href="#meds" data-tab="meds">Check my medicines</a>
+    <a href="#changes" data-tab="changes">What changed</a>
+    <a href="#donate" data-tab="donate">Can I donate blood?</a>
+    <a href="#proof" data-tab="proof">Proof</a>
+  </nav>
+</header>
+<main>
+  <section id="tab-ask">
+    <h1>Ask about any medicine. Get the exact line from its FDA label.</h1>
+    <p class="sub">LabelProof answers only from the official label currently in force, shows the sentence it used, tells you when the label changed, and says <b>"the label doesn't say"</b> instead of guessing.</p>
+    <div class="card">
+      <form id="askForm" class="row">
+        <input type="text" id="q" maxlength="400" placeholder="e.g. Is orlistat safe in pregnancy?" autocomplete="off">
+        <button>Ask</button>
+      </form>
+      <div class="row" style="margin-top:10px;align-items:center">
+        <label class="muted" for="asof" style="font-size:14px">Read the label as it was on</label>
+        <input type="date" id="asof" style="flex:0 0 190px;min-width:0">
+        <span class="muted" style="font-size:13px">(leave empty for today)</span>
+      </div>
+      <div class="chips" id="examples"></div>
+    </div>
+    <div id="result"></div>
+  </section>
+
+  <section id="tab-meds" class="hide">
+    <h1>Check a list of medicines</h1>
+    <p class="sub">Type the medicines someone takes. LabelProof follows the links between their labels and shows every place one label names another, with the sentence that says so.</p>
+    <div class="card">
+      <form id="medsForm" class="row"><input type="text" id="meds" placeholder="e.g. orlistat, cyclosporine, levothyroxine"><button>Check</button></form>
+    </div>
+    <div id="medsResult"></div>
+  </section>
+
+  <section id="tab-changes" class="hide">
+    <h1>What changed on a label</h1>
+    <p class="sub">159 labels in our library changed in 2026. A system that read last year's label would give last year's answer. Pick a medicine to see its versions.</p>
+    <div class="card"><form id="chgForm" class="row"><input type="text" id="chgDrug" placeholder="e.g. orlistat, Invokamet, Uptravi"><button>Show</button></form>
+      <div class="chips" id="chgExamples"></div></div>
+    <div id="chgResult"></div>
+  </section>
+
+  <section id="tab-donate" class="hide">
+    <h1>Can I donate blood on my medicine?</h1>
+    <p class="sub">Some medicines mean waiting before you give blood, to protect you or the person who receives it. LabelProof links each medicine in its library to the blood-donor medication list used by US blood centres (AABB, updated September 2026).</p>
+    <div class="card"><form id="donForm" class="row"><input type="text" id="donDrug" placeholder="e.g. Plavix, dutasteride, isotretinoin"><button>Check</button></form>
+      <div class="chips" id="donExamples"></div></div>
+    <div id="donResult"></div>
+  </section>
+
+  <section id="tab-proof" class="hide">
+    <h1>Proof</h1>
+    <p class="sub">Every number below is re-computed by <code>make eval</code> from the open-source repo.</p>
+    <div class="card" id="proofBox"><p class="muted">Benchmark results will appear here after the frozen test run.</p></div>
+    <div class="card"><b>Live system</b><div id="health" class="muted">checking…</div></div>
+  </section>
+</main>
+<footer>LabelProof is a lookup tool over public FDA labels (FDARxBench, openFDA). It is not medical advice — ask a pharmacist or doctor before changing any medicine.</footer>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const EX = ["Is orlistat contraindicated in pregnancy?", "Can Invokamet cause lactic acidosis?",
+            "What is the INR cutoff for starting orlistat in patients with G6PD deficiency?", "How should Uptravi be stored?"];
+$("#examples").innerHTML = EX.map(e => `<span class="chip">${esc(e)}</span>`).join("");
+$("#examples").onclick = e => { if (e.target.classList.contains("chip")) { $("#q").value = e.target.textContent; ask(); } };
+$("#chgExamples").innerHTML = ["orlistat", "Invokamet", "Uptravi", "Venclexta"].map(e => `<span class="chip">${e}</span>`).join("");
+$("#chgExamples").onclick = e => { if (e.target.classList.contains("chip")) { $("#chgDrug").value = e.target.textContent; changes(); } };
+
+function tab(name) {
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hide", s.id !== "tab-" + name));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.tab === name));
+  if (name === "proof") proof();
+}
+window.onhashchange = () => tab((location.hash || "#ask").slice(1)); tab((location.hash || "#ask").slice(1));
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || j.detail || r.status); return j;
+}
+
+function cite(text, ctx) {
+  return esc(text).replace(/\[(\d+)\]/g, (m, n) => `<a href="#src${n}" title="${esc((ctx[n-1]||"").slice(0,300))}">[${n}]</a>`);
+}
+
+async function ask(ev) {
+  ev && ev.preventDefault(); const q = $("#q").value.trim(); if (!q) return;
+  $("#result").innerHTML = `<div class="card muted">Reading the label…</div>`;
+  try {
+    const r = await api("/api/ask", {question:q, as_of:$("#asof").value || null}); const t = r.trace || {};
+    const ver = (t.label_version||"").split("-").slice(-3).join("-");
+    let html = `<div class="card">`;
+    if (r.verdict === "label_silent") {
+      html += `<span class="badge silent">The label is silent</span><div class="answer">The label for this medicine doesn't cover this. LabelProof won't guess.</div>
+               <div class="meta">Not in the label: ${(t.silent_terms||[]).map(x=>`<b>${esc(x[0])}</b>`).join(", ")} · decided by the graph, no AI call, $0</div>`;
+    } else if (r.verdict === "no_drug") {
+      html += `<span class="badge bad">Medicine not found</span><div class="answer">${esc(r.answer)}</div>`;
+    } else {
+      const ctx = r.context || [];
+      html += `<span class="badge ok">From the label effective ${esc(ver)}</span>`;
+      html += r.answer ? `<div class="answer">${cite(r.answer, ctx)}</div>` : `<div class="meta">AI answers are switched off on this server; here are the label passages the graph selected.</div>`;
+      html += `<div class="meta">Sections: ${(t.routed_sections||[]).join(", ") || "best-matching passages"} · ${r.latency_s ?? "?"} s${r.cost_usd!=null?` · $${(+r.cost_usd).toFixed(5)}`:""}</div>`;
+      html += `<details ${r.answer?"":"open"}><summary>Label passages used (${ctx.length})</summary>${ctx.map((c,i)=>`<div class="src" id="src${i+1}"><b>[${i+1}]</b> ${esc(c.replace(/^\[section: [^\]]*\]\s*/,""))}</div>`).join("")}</details>`;
+      if (t.drug) { const ch = await api("/api/changes?drug=" + encodeURIComponent(t.drug));
+        const cur = ch.find(v => v.current); const old = ch.filter(v => !v.current);
+        if (old.length && cur && cur.changes.length) html += `<div class="changed"><b>This label changed on ${esc(cur.effective)}.</b> ${cur.changes.map(c=>`${esc(c.what)} (${esc(c.section)})${c.removed?" — removed":""}`).join("; ")}. <a href="#changes" onclick="setTimeout(()=>{document.querySelector('#chgDrug').value='${esc(t.drug.slice(5))}';changes()},0)">Compare versions</a></div>`; }
+    }
+    html += `<details><summary>Why this answer (graph path)</summary><div class="why">${esc(JSON.stringify(t, null, 1))}</div></details></div>`;
+    $("#result").innerHTML = html;
+  } catch (e) { $("#result").innerHTML = `<div class="card bad">${esc(e.message)}</div>`; }
+}
+$("#askForm").onsubmit = ask;
+
+$("#medsForm").onsubmit = async ev => {
+  ev.preventDefault(); const list = $("#meds").value.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
+  if (list.length < 2) { $("#medsResult").innerHTML = `<div class="card">Enter at least two medicines.</div>`; return; }
+  $("#medsResult").innerHTML = `<div class="card muted">Following the links between labels…</div>`;
+  try { const r = await api("/api/check-meds", {drugs:list});
+    let html = `<div class="card"><div class="meta">${r.resolved.map(x=>`${esc(x.asked)} → ${x.drug?esc(x.drug.slice(5)):"<b>not found</b>"}`).join(" · ")}</div>`;
+    html += r.interactions.length ? r.interactions.map(p=>`<div class="src"><b>${esc(p.label_of.slice(5))}'s label</b> (section ${esc(p.section)}, effective ${esc(p.label_effective)}) names <b>${esc(p.mentions.slice(5))}</b>:<br>“${esc(p.quote)}”</div>`).join("")
+      : `<p>None of these labels names another medicine on the list. That is not a guarantee of safety — ask a pharmacist.</p>`;
+    $("#medsResult").innerHTML = html + `</div>`;
+  } catch (e) { $("#medsResult").innerHTML = `<div class="card bad">${esc(e.message)}</div>`; }
+};
+
+async function changes(ev) {
+  ev && ev.preventDefault(); const name = $("#chgDrug").value.trim(); if (!name) return;
+  const ds = await api("/api/drugs?q=" + encodeURIComponent(name)); if (!ds.length) { $("#chgResult").innerHTML = `<div class="card">Not found.</div>`; return; }
+  const d = ds[0].id, vs = await api("/api/changes?drug=" + encodeURIComponent(d));
+  let html = `<div class="card"><b>${esc(ds[0].name)}</b><ul class="timeline">` + vs.map(v=>`<li><b>${esc(v.effective)}</b> ${v.current?'<span class="badge ok">in force</span>':'<span class="badge silent">replaced</span>'}<br>${v.changes.map(c=>`${esc(c.what)} — section ${esc(c.section)} ${c.removed?"(removed)":""} ${esc(c.date||"")}`).join("<br>") || '<span class="muted">no change notes</span>'}</li>`).join("") + `</ul>`;
+  const secs = [...new Set(vs.flatMap(v=>v.changes.map(c=>c.section)))];
+  if (secs.length && vs.length > 1) {
+    const cmp = await api(`/api/compare?drug=${encodeURIComponent(d)}&section=${encodeURIComponent(secs[0])}`);
+    html += `<h3>${esc(secs[0])}: before and after</h3><div class="cols">` + cmp.map(c=>`<div><div class="badge ${c.current?"ok":"silent"}">${esc(c.effective)}</div>${c.passages.slice(0,2).map(p=>`<div class="src">${esc(p.replace(/^\[section: [^\]]*\]\s*/,"").slice(0,900))}</div>`).join("")}</div>`).join("") + `</div>`;
+  }
+  $("#chgResult").innerHTML = html + `</div>`;
+}
+$("#chgForm").onsubmit = changes;
+
+$("#donExamples").innerHTML = ["Plavix", "dutasteride", "Pradaxa", "orlistat"].map(e => `<span class="chip">${e}</span>`).join("");
+$("#donExamples").onclick = e => { if (e.target.classList.contains("chip")) { $("#donDrug").value = e.target.textContent; donate(); } };
+async function donate(ev) {
+  ev && ev.preventDefault(); const n = $("#donDrug").value.trim(); if (!n) return;
+  try { const r = await api("/api/donate?drug=" + encodeURIComponent(n));
+    let html = `<div class="card">`;
+    html += r.rules.length ? r.rules.map(x => `<span class="badge silent">Wait: ${esc(x.wait)}</span><div class="answer">${esc(x.rule)}</div>${x.check_source?'<div class="meta">Check the official list for this group.</div>':""}`).join("<hr>")
+      : `<span class="badge ok">Not on the list</span><div class="answer">${esc(n)} is not on the blood-donor medication deferral list.</div><div class="meta">Other health questions still apply at the blood centre.</div>`;
+    html += `<div class="meta">${esc(r.notice)}<br>Source: <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.source)}</a></div></div>`;
+    $("#donResult").innerHTML = html;
+  } catch (e) { $("#donResult").innerHTML = `<div class="card bad">${esc(e.message)}</div>`; }
+}
+$("#donForm").onsubmit = donate;
+
+async function proof() {
+  try { const h = await api("/api/health"); $("#health").innerHTML = `Graph store: <b>${esc(h.store)}</b> · ready: ${h.ready} · ${esc(JSON.stringify(h.counts && {entities:h.counts.entities, relations:h.counts.relations, sources:h.counts.sources}))} · AI answers: ${h.llm?"on":"off"}`; }
+  catch (e) { $("#health").textContent = "unreachable"; }
+}
+</script>
+</body>
+</html>
