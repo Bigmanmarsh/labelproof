@@ -45,6 +45,7 @@
   </nav>
 </header>
 <main>
+  <div id="offline" class="card muted" style="display:none">The live engine is asleep or busy, so this answer was <b>recorded earlier from the same engine</b> (HydraDB + SelfGraph). Live answers resume when it wakes.</div>
   <section id="tab-ask">
     <h1>Ask about any medicine. Get the exact line from its FDA label.</h1>
     <p class="sub">LabelProof answers only from the official label currently in force, shows the sentence it used, tells you when the label changed, and says <b>"the label doesn't say"</b> instead of guessing.</p>
@@ -97,6 +98,7 @@
   </section>
 </main>
 <footer>LabelProof is a lookup tool over public FDA labels (FDARxBench, openFDA). It is not medical advice — ask a pharmacist or doctor before changing any medicine.</footer>
+<script src="config.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -114,9 +116,27 @@ function tab(name) {
 }
 window.onhashchange = () => tab((location.hash || "#ask").slice(1)); tab((location.hash || "#ask").slice(1));
 
+// The engine (HydraDB + SelfGraph) may run on another host than this page (window.LP_API, set in config.js).
+// If it is asleep or down, the page falls back to answers recorded from the same engine (saved.json), and says so.
+const API = (window.LP_API || "").replace(/\/$/, "");
+let SAVED = null;
+async function saved(path, body) {
+  if (!SAVED) SAVED = await fetch("saved.json").then(r => r.json()).catch(() => ({}));
+  return SAVED[path + (body ? " " + JSON.stringify(body) : "")];
+}
+function banner(on) {
+  const b = $("#offline"); if (b) b.style.display = on ? "block" : "none";
+}
 async function api(path, body) {
-  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
-  const j = await r.json(); if (!r.ok) throw new Error(j.error || j.detail || r.status); return j;
+  try {
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 90000);
+    const r = await fetch(API + path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body), signal:ctl.signal} : {signal:ctl.signal});
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || j.detail || r.status); banner(false); return j;
+  } catch (e) {
+    const s = await saved(path, body);
+    if (s) { banner(true); return s; }
+    throw new Error("The live engine is waking up (free hosting sleeps when idle). Try again in a minute, or use one of the example buttons.");
+  }
 }
 
 function cite(text, ctx) {

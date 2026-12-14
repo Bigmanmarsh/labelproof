@@ -13,13 +13,16 @@ from labelproof.engine import Engine, changes_for, compare_section, check_meds, 
 ROOT = Path(__file__).resolve().parent
 graphs = G.open_graphs()
 try:
-    from labelproof.llm import chat
-    chat_fn = chat if (os.environ.get("OPENROUTER_API_KEY") or (ROOT.parent / ".env").exists()) else None
-except Exception:
+    from labelproof.llm import chat, provider
+    provider()          # raises SystemExit when no key (OPENROUTER_API_KEY or NANOGPT_API_KEY) is set
+    chat_fn = chat
+except BaseException:
     chat_fn = None
 engine = Engine(graphs, [json.loads(l)["label_raw"] for l in open(labels.FDARX, encoding="utf-8")], llm=chat_fn,
                 ontology=G.open_ontology(), versions=(V := labels.load()), hybrid=Hybrid())
 app = FastAPI(title="LabelProof", docs_url="/api/docs")
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
 HITS = defaultdict(deque)
 LIMIT, WINDOW = int(os.environ.get("RATE_LIMIT", "30")), 60
@@ -35,6 +38,25 @@ async def rate_limit(request: Request, call_next):
             return JSONResponse({"error": "Too many requests, try again in a minute."}, status_code=429)
         q.append(now)
     return await call_next(request)
+
+
+RECORD = os.environ.get("LP_RECORD")  # local only: save every API answer to public/saved.json (the page's offline fallback)
+if RECORD:
+    @app.middleware("http")
+    async def record(request: Request, call_next):
+        body = (await request.body()).decode() if request.method == "POST" else ""
+        resp = await call_next(request)
+        if request.url.path.startswith("/api/") and resp.status_code == 200:
+            chunks = [c async for c in resp.body_iterator]
+            raw = b"".join(chunks)
+            key = request.url.path + (("?" + request.url.query) if request.url.query else "") + ((" " + body) if body else "")
+            f = ROOT / "public" / "saved.json"
+            d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+            d[key] = json.loads(raw)
+            f.write_text(json.dumps(d), encoding="utf-8")
+            from starlette.responses import Response
+            return Response(raw, status_code=200, media_type="application/json")
+        return resp
 
 
 class Ask(BaseModel):
