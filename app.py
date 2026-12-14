@@ -1,5 +1,5 @@
 """LabelProof web app: FastAPI over the SelfGraph/HydraDB label graph."""
-import json, os, time
+import json, os, threading, time
 from collections import defaultdict, deque
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
@@ -74,8 +74,27 @@ class Meds(BaseModel):
     drugs: list[str] = Field(min_length=2, max_length=10)
 
 
+HEALTH = {"value": None}
+
+
+def _health_loop():  # counting the whole graph is slow on a big store: do it in the background, serve the last result
+    while True:
+        try:
+            HEALTH["value"] = _health_now()
+        except Exception as e:
+            HEALTH["value"] = {"ready": False, "error": f"{type(e).__name__}: {e}", "llm": bool(chat_fn)}
+        time.sleep(6 * 3600)  # the graph client runs one call at a time: a full count blocks answers, so rarely
+
+
 @app.get("/api/health")
 def health():
+    if HEALTH["value"] is None:
+        return {"ready": None, "checking": True, "graphs": len(graphs), "llm": bool(chat_fn),
+                "store": type(getattr(graphs[0], "store", None)).__name__}
+    return HEALTH["value"]
+
+
+def _health_now():
     rs = [g.readiness() for g in graphs]
     counts = {}
     for r in rs:
@@ -83,7 +102,10 @@ def health():
             counts[k] = counts.get(k, 0) + v if isinstance(v, (int, float)) else v
     g0 = graphs[0]
     return {"ready": all(r.ready for r in rs), "counts": counts, "graphs": len(graphs),
-            "store": type(g0._graph.store).__name__ if hasattr(g0, "_graph") else "?", "llm": bool(chat_fn)}
+            "store": type(getattr(g0, "store", None)).__name__, "llm": bool(chat_fn)}
+
+
+threading.Thread(target=_health_loop, daemon=True).start()
 
 
 @app.get("/api/drugs")

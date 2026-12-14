@@ -116,24 +116,78 @@ def boot():
         say("building the label graph inside HydraDB (about 20 minutes)")
         run("scripts/build_graph.py")
         run("scripts/build_interactions.py")
-        say("loading the app")
-        os.chdir(APP)
-        sys.path.insert(0, str(APP))
-        import app as lp
-        h = lp.health()
-        say(f"ready: store={h.get('store')} ready={h.get('ready')} entities={h.get('counts', {}).get('entities')} llm={h.get('llm')}")
-        REAL = lp.app
+        say("starting the app (its own process, like the Docker image)")
+        app_proc = subprocess.Popen([sys.executable, "-m", "uvicorn", "app:app", "--host", "127.0.0.1", "--port", str(APP_PORT),
+                                     "--workers", "1", "--log-level", "info"], cwd=APP,
+                                    env=dict(os.environ, PYTHONUNBUFFERED="1", LP_ROOT=str(APP)))
+        for _ in range(600):
+            if app_proc.poll() is not None:
+                raise RuntimeError(f"app exited with code {app_proc.returncode}")
+            try:
+                urllib.request.urlopen(f"http://127.0.0.1:{APP_PORT}/config.js", timeout=3)
+                break
+            except Exception:
+                time.sleep(1)
+        REAL = True
+        say("app is up; self-test follows")
+        selftest()
     except Exception as e:
         STATE["error"] = f"{type(e).__name__}: {e}"
         traceback.print_exc()
         say("boot failed: " + STATE["error"])
 
 
+APP_PORT = 8001
+
+
+def selftest():
+    """Time one call of each kind against the live engine and log it (shows up in the Space logs)."""
+    tests = [("GET", "/api/donate?drug=Plavix", None), ("GET", "/api/drugs?q=orlistat", None),
+             ("GET", "/api/changes?drug=drug%3Aorlistat", None),
+             ("POST", "/api/ask", {"question": "Is orlistat contraindicated in pregnancy?"}),
+             ("POST", "/api/check-meds", {"drugs": ["Paxlovid", "digoxin", "cyclosporine"]}),
+             ("GET", "/api/health", None)]
+    for method, path, body in tests:
+        t0 = time.time()
+        try:
+            req = urllib.request.Request(f"http://127.0.0.1:{APP_PORT}{path}", json.dumps(body).encode() if body else None,
+                                         {"Content-Type": "application/json"}, method=method)
+            out = urllib.request.urlopen(req, timeout=600).read().decode()[:160]
+        except Exception as e:
+            out = f"FAILED {type(e).__name__}: {e}"
+        print(f"[selftest] {path} {time.time() - t0:.1f}s {out}", flush=True)
+    say("live")
+
+
+async def proxy(scope, receive, send):
+    import httpx
+    body = b""
+    while True:
+        m = await receive()
+        body += m.get("body", b"")
+        if not m.get("more_body"):
+            break
+    path = scope.get("path", "/").removeprefix(scope.get("root_path", "")) or "/"
+    url = f"http://127.0.0.1:{APP_PORT}{path}" + (("?" + scope["query_string"].decode()) if scope.get("query_string") else "")
+    headers = [(k, v) for k, v in scope.get("headers", []) if k.lower() not in (b"host", b"content-length")]
+    try:
+        async with httpx.AsyncClient(timeout=300) as c:
+            r = await c.request(scope["method"], url, content=body, headers=headers)
+        out_headers = [(k.encode(), v.encode()) for k, v in r.headers.items()
+                       if k.lower() not in ("content-length", "transfer-encoding", "connection", "content-encoding")]
+        await send({"type": "http.response.start", "status": r.status_code, "headers": out_headers})
+        await send({"type": "http.response.body", "body": r.content})
+    except Exception as e:
+        await send({"type": "http.response.start", "status": 502,
+                    "headers": [(b"content-type", b"application/json"), (b"access-control-allow-origin", b"*")]})
+        await send({"type": "http.response.body", "body": json.dumps({"error": f"engine unreachable: {e}"}).encode()})
+
+
 async def asgi(scope, receive, send):
-    if REAL is not None:
-        return await REAL(scope, receive, send)
     if scope["type"] != "http":
         return
+    if REAL is not None:
+        return await proxy(scope, receive, send)
     path = scope.get("path", "/").removeprefix(scope.get("root_path", ""))
     status, body = (503, {"error": "The live engine is starting: " + STATE["stage"], "stage": STATE["stage"],
                           "error_detail": STATE["error"], "seconds": int(time.time() - STATE["since"])})
