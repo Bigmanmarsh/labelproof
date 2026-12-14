@@ -13,7 +13,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-DATA = HERE.parent.parent / "data/fdarx/FDARxBench-main/data"
+DATA = HERE.parent / "data/fdarx/FDARxBench-main/data"
 NOT_FOUND = "information not found"
 JUDGE_MODEL = "openai/gpt-oss-120b"
 JUDGE = """You grade an answer to a question about an FDA drug label against the gold answer.
