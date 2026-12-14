@@ -142,6 +142,24 @@ class Engine:
         return [bm25(tk) for tk in toks]
 
     # ---- the pipeline ----
+    def change_notes(self, lv, question, routed_l):
+        try:
+            rels = self.g.relations.list(from_entity=lv, type="CHANGED")
+        except Exception:
+            return []
+        eff = lv[-10:]
+        qw = set(WORD.findall(question.lower()))
+        out = []
+        for r in getattr(rels, "items", rels):
+            pr = r.properties or {}
+            what, sec = str(pr.get("what") or ""), r.to_entity.split(":")[0].lower()
+            ww = {w for w in WORD.findall(what.lower()) if len(w) >= 4}
+            if (ww & qw) or (sec in routed_l and not ww - set(sec.split("_"))):
+                act = "REMOVED from" if pr.get("removed") else "added or changed in"
+                out.append(f"[Label change note, label effective {eff}] \"{what}\" was {act} the "
+                           f"{sec.replace('_', ' ').title()} section on {pr.get('date')}.")
+        return out[:2]
+
     def ask(self, question, drug_hint=None, as_of=None, answer=True):
         t0, trace = time.perf_counter(), {}
         lap = lambda k: trace.setdefault("timing_s", {}).__setitem__(k, round(time.perf_counter() - t0, 3))
@@ -180,6 +198,13 @@ class Engine:
         order = sorted(range(len(P)), key=lambda i: -(base[i] + (self.bonus if P[i][0] in routed_l else 0)))
         trace["route_bonus"] = self.bonus
         passages = [P[i][1] for i in order[: self.k]]
+        # The version's own CHANGED edges (from the label's "Recent Major Changes"): when the question names what
+        # changed, the dated change note goes in as a cited passage, so "removed in 9/2026" can be answered.
+        # Only newer label versions carry CHANGED edges, so benchmark answers (pinned to v1) never see these.
+        notes = self.change_notes(lv, question, routed_l)
+        if notes:
+            passages = notes + passages
+            trace["change_notes"] = notes
         trace["passages"] = len(passages)
         out = {"verdict": "answer", "context": passages, "trace": trace}
         if answer and self.llm:
