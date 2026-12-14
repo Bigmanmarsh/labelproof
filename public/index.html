@@ -154,7 +154,8 @@ window.onhashchange = () => tab((location.hash || "#ask").slice(1)); tab((locati
 
 // The engine (HydraDB + SelfGraph) may run on another host than this page (window.LP_API, set in config.js).
 // If it is asleep or down, the page falls back to answers recorded from the same engine (saved.json), and says so.
-const API = (window.LP_API || "").replace(/\/$/, "");
+// Engines in order (main, then backup). A 503 "starting", a timeout or a network error moves on to the next one.
+const ENGINES = [].concat(window.LP_API || "").map(u => u.replace(/\/$/, ""));
 let SAVED = null;
 async function saved(path, body) {
   if (!SAVED) SAVED = await fetch("saved.json").then(r => r.json()).catch(() => ({}));
@@ -164,15 +165,20 @@ function banner(on) {
   const b = $("#offline"); if (b) b.style.display = on ? "block" : "none";
 }
 async function api(path, body) {
-  try {
-    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 90000);
-    const r = await fetch(API + path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body), signal:ctl.signal} : {signal:ctl.signal});
-    const j = await r.json(); if (!r.ok) throw new Error(j.error || j.detail || r.status); banner(false); return j;
-  } catch (e) {
-    const s = await saved(path, body);
-    if (s) { banner(true); return s; }
-    throw new Error("The live engine is waking up (free hosting sleeps when idle). Try again in a minute, or use one of the example buttons.");
+  let lastErr = null;
+  for (const base of ENGINES) {
+    try {
+      const ctl = new AbortController(); setTimeout(() => ctl.abort(), base === ENGINES[ENGINES.length - 1] ? 90000 : 45000);
+      const r = await fetch(base + path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body), signal:ctl.signal} : {signal:ctl.signal});
+      const j = await r.json();
+      if (r.status === 503) { lastErr = new Error(j.error || "starting"); continue; }   // this engine is starting: try the next
+      if (!r.ok) throw new Error(j.error || j.detail || r.status);
+      banner(false); return j;
+    } catch (e) { lastErr = e; if (/Too many|budget/.test(e.message)) throw e; }
   }
+  const s = await saved(path, body);
+  if (s) { banner(true); return s; }
+  throw new Error("The live engine is waking up (free hosting sleeps when idle). Try again in a minute, or use one of the example buttons.");
 }
 
 function cite(text, ctx) {
