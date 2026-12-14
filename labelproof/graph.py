@@ -73,8 +73,12 @@ def _quote(chunk: str) -> str:
 SHARDS = int(os.environ.get("LP_SHARDS", "4"))
 
 
+def graph_dir():
+    return __import__("pathlib").Path(os.environ.get("LP_GRAPH_DIR") or __import__("pathlib").Path(__file__).resolve().parents[1])
+
+
 def shard_paths():
-    base = __import__("pathlib").Path(__file__).resolve().parents[1]
+    base = graph_dir()
     return [str(base / f"graph_s{i}.kuzu") for i in range(SHARDS)]
 
 
@@ -88,7 +92,7 @@ def open_graphs(**kw):
 def open_ontology():
     """The schema ontology alone (types, synonyms, definitions) in its own namespace. check_answerable here routes
     a question to label-section types in ~50 ms; on the full graph it takes ~2.5 s and common words match data nodes."""
-    path = str(__import__("pathlib").Path(__file__).resolve().parents[1] / "ontology.kuzu")
+    path = str(graph_dir() / "ontology.kuzu")
     g = open_graph(path, namespace="ontology")
     if not g.entities.get("drug:_schema_probe"):
         g.insert.facts({"entities": [{"id": "drug:_schema_probe", "type": "Drug", "name": "schema probe"}], "relations": []})

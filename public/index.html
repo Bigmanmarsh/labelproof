@@ -67,7 +67,8 @@
     <h1>Check a list of medicines</h1>
     <p class="sub">Type the medicines someone takes. LabelProof follows the links between their labels and shows every place one label names another, with the sentence that says so.</p>
     <div class="card">
-      <form id="medsForm" class="row"><input type="text" id="meds" placeholder="e.g. orlistat, cyclosporine, levothyroxine"><button>Check</button></form>
+      <form id="medsForm" class="row"><input type="text" id="meds" placeholder="e.g. Paxlovid, digoxin, cyclosporine"><button>Check</button></form>
+      <div class="chips" id="medsExamples"></div>
     </div>
     <div id="medsResult"></div>
   </section>
@@ -150,6 +151,8 @@ async function ask(ev) {
 }
 $("#askForm").onsubmit = ask;
 
+$("#medsExamples").innerHTML = ["Paxlovid, digoxin, cyclosporine", "fluoxetine, carbamazepine, diazepam", "orlistat, cyclosporine, phenytoin"].map(e => `<span class="chip">${e}</span>`).join("");
+$("#medsExamples").onclick = e => { if (e.target.classList.contains("chip")) { $("#meds").value = e.target.textContent; $("#medsForm").requestSubmit(); } };
 $("#medsForm").onsubmit = async ev => {
   ev.preventDefault(); const list = $("#meds").value.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
   if (list.length < 2) { $("#medsResult").innerHTML = `<div class="card">Enter at least two medicines.</div>`; return; }
