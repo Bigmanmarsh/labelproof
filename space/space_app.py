@@ -134,7 +134,7 @@ async def asgi(scope, receive, send):
         return await REAL(scope, receive, send)
     if scope["type"] != "http":
         return
-    path = scope.get("path", "/")
+    path = scope.get("path", "/").removeprefix(scope.get("root_path", ""))
     status, body = (503, {"error": "The live engine is starting: " + STATE["stage"], "stage": STATE["stage"],
                           "error_detail": STATE["error"], "seconds": int(time.time() - STATE["since"])})
     if path in ("/", "/index.html"):
@@ -144,7 +144,41 @@ async def asgi(scope, receive, send):
     await send({"type": "http.response.body", "body": json.dumps(body).encode()})
 
 
+def status_md():
+    if REAL is not None:
+        return ("### Engine: **live**\nHydraDB 0.5.0 + SelfGraph, label graph loaded.\n\n"
+                "API base: `https://bigmanmarsh-labelproof.hf.space/lp` · try "
+                "[/lp/api/health](/lp/api/health)\n\nUse it at **https://labelproof-taupe.vercel.app**")
+    err = f"\n\nError: `{STATE['error']}`" if STATE["error"] else ""
+    return (f"### Engine: starting ({int(time.time() - STATE['since'])} s)\nStage: {STATE['stage']}{err}\n\n"
+            "Meanwhile the website answers its examples from responses recorded from this same engine: "
+            "**https://labelproof-taupe.vercel.app**")
+
+
 if __name__ == "__main__":
+    # Free Spaces run on ZeroGPU, which requires a Gradio app with at least one @spaces.GPU function.
+    # LabelProof needs no GPU: this one is never called. The engine is mounted under /lp next to the Gradio page.
+    import gradio as gr
+    try:
+        import spaces
+
+        @spaces.GPU
+        def gpu_not_needed():
+            return "LabelProof runs on CPU; no GPU is used."
+    except Exception:
+        def gpu_not_needed():
+            return "LabelProof runs on CPU; no GPU is used."
+
     threading.Thread(target=boot, daemon=True).start()
-    import uvicorn
-    uvicorn.run(asgi, host="0.0.0.0", port=int(os.environ.get("PORT", 7860)), lifespan="off", log_level="warning")
+    with gr.Blocks(title="LabelProof engine") as demo:
+        gr.Markdown("# LabelProof engine\nAsk any FDA drug label, get the exact line. Source: "
+                    "[github.com/Bigmanmarsh/labelproof](https://github.com/Bigmanmarsh/labelproof)")
+        md = gr.Markdown(status_md())
+        btn = gr.Button("Refresh status")
+        btn.click(status_md, None, md)
+        gr.Button("GPU check (not used)", visible=False).click(gpu_not_needed, None, None)
+    from starlette.routing import Mount
+    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)), prevent_thread_lock=True)
+    demo.app.router.routes.insert(0, Mount("/lp", app=asgi))
+    print("[space] engine mounted at /lp", flush=True)
+    demo.block_thread()
