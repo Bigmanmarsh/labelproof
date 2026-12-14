@@ -1,0 +1,8 @@
+selfgraph[kuzu]==0.3.0
+neo4j>=5.14
+fastapi
+uvicorn
+numpy
+rank_bm25
+PyStemmer
+fastembed==0.9.1
