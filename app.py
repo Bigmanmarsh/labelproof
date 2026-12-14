@@ -26,23 +26,30 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "P
 
 HITS = defaultdict(deque)
 LIMIT, WINDOW = int(os.environ.get("RATE_LIMIT", "30")), 60
+SEEN_XFF = []
 DAILY_CAP, DAY = int(os.environ.get("DAILY_CAP", "3000")), ["", 0]
 
 
 @app.middleware("http")
 async def rate_limit(request: Request, call_next):
     if request.url.path.startswith("/api/") and request.method == "POST":
-        ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[0]
+        # The client's own X-Forwarded-For entries can be forged; the LAST entry is the one the host's proxy added.
+        xff = [x.strip() for x in request.headers.get("x-forwarded-for", "").split(",") if x.strip()]
+        ip = xff[-1] if xff else (request.client.host if request.client else "?")
+        if len(SEEN_XFF) < 5: SEEN_XFF.append(len(xff)); print(f"[rate] x-forwarded-for entries: {len(xff)}", flush=True)
         q, now = HITS[ip], time.time()
         while q and now - q[0] > WINDOW: q.popleft()
         if len(q) >= LIMIT:
             return JSONResponse({"error": "Too many requests, try again in a minute."}, status_code=429)
-        day = time.strftime("%Y-%m-%d")
-        if DAY[0] != day: DAY[:] = [day, 0]
-        if DAY[1] >= DAILY_CAP:  # whole-site cap on LLM-backed calls per day, so a public demo cannot run up a bill
-            return JSONResponse({"error": "Today's free answer budget is used up; the examples still work."}, status_code=429)
-        DAY[1] += 1
         q.append(now)
+        if request.url.path == "/api/ask":  # only questions reach the paid model, so only they count toward the daily cap
+            day = time.strftime("%Y-%m-%d")
+            if DAY[0] != day: DAY[:] = [day, 0]
+            if DAY[1] >= DAILY_CAP:
+                return JSONResponse({"error": "Today's free answer budget is used up; the examples still work."}, status_code=429)
+            resp = await call_next(request)
+            if resp.status_code == 200: DAY[1] += 1  # refused or invalid requests cost nothing and don't use the budget
+            return resp
     return await call_next(request)
 
 
