@@ -178,7 +178,8 @@ if __name__ == "__main__":
         btn.click(status_md, None, md)
         gr.Button("GPU check (not used)", visible=False).click(gpu_not_needed, None, None)
     from starlette.routing import Mount
-    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)), prevent_thread_lock=True)
+    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)), prevent_thread_lock=True,
+                ssr_mode=False)  # SSR puts a Node server in front that would swallow /lp
     demo.app.router.routes.insert(0, Mount("/lp", app=asgi))
     print("[space] engine mounted at /lp", flush=True)
     demo.block_thread()
