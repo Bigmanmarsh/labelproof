@@ -158,8 +158,11 @@ window.onhashchange = () => tab((location.hash || "#ask").slice(1)); tab((locati
 const ENGINES = [].concat(window.LP_API || "").map(u => u.replace(/\/$/, ""));
 let SAVED = null;
 async function saved(path, body) {
-  if (!SAVED) SAVED = await fetch("saved.json").then(r => r.json()).catch(() => ({}));
-  return SAVED[path + (body ? " " + JSON.stringify(body) : "")];
+  if (!SAVED) {  // recorded answers, matched without regard to capital letters
+    const raw = await fetch("saved.json").then(r => r.json()).catch(() => ({}));
+    SAVED = {}; for (const k in raw) SAVED[k.toLowerCase()] = raw[k];
+  }
+  return SAVED[(path + (body ? " " + JSON.stringify(body) : "")).toLowerCase()];
 }
 function banner(on) {
   const b = $("#offline"); if (b) b.style.display = on ? "block" : "none";
