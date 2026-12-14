@@ -2,7 +2,7 @@
 
 **Ask about any medicine. Get the exact line from its official FDA label: the label in force today, what changed, and "the label doesn't say" instead of a guess.**
 
-Live: _(link after deploy)_ · Walkthrough video: _(Loom)_ · Launch video: _(link)_
+**Live: https://labelproof-taupe.vercel.app** · Engine (HydraDB 0.5.0 + SelfGraph): [Hugging Face Space](https://huggingface.co/spaces/Bigmanmarsh/labelproof), API `https://bigmanmarsh-labelproof.hf.space/lp/api/health` · Walkthrough video: _(Loom)_ · Launch video: _(link)_
 
 > Orlistat's label said it was **contraindicated in pregnancy**. In September 2026 that line was **removed**.
 > Plain search over label text still ranks the old sentence first (BM25 7.45 vs 3.95).
@@ -71,6 +71,12 @@ Honest notes: the date-filter RAG matches the graph on single-date questions; th
 
 Retrieval alone is close to a tie. 224 of the 704 benchmark labels had lost their section headings (7,889 passages in "section 0"); `labelproof/labels.py: official_sections` re-tags each passage from the official openFDA section fields frozen in `snapshot/openfda_sections_2026-12-14.json` (section 0 now holds 789). Passage text is never changed.
 
+## Hosting (all free)
+
+- **Site:** `public/` on Vercel. If the engine is asleep or still starting, every example on the page falls back to an answer recorded from the same engine (`public/saved.json`, made by `scripts/record_examples.py`) and the page says so.
+- **Engine:** a free Hugging Face Space (`space/`). On boot it pulls the official HydraDB 0.5.0 image from ghcr.io, runs `graph-node` with that image's own libraries on 127.0.0.1 with a random token, downloads this repo and the pinned data, builds the graph inside HydraDB (about 20 minutes), then serves the API at `/lp`. After 48 h with no visits the Space sleeps; the next visit wakes it.
+- **Limits:** 30 LLM-backed calls per visitor per minute, 3,000 per day for the whole site.
+
 ## Reproduce
 
 ```
@@ -88,12 +94,12 @@ python bench/changed_test.py score   # the sealed label-change test (refuses if 
 
 | Asked for | Where |
 |---|---|
-| HydraDB ≥ 0.5.0 as the graph store | `Dockerfile` (hydradb:0.5.0), `start.sh`, live `/api/health` |
+| HydraDB ≥ 0.5.0 as the graph store | Live engine runs the official `ghcr.io/hydra-db/hydradb:0.5.0` binary (`space/space_app.py`; `Dockerfile` + `start.sh` for Docker hosts); live `/lp/api/health` |
 | SelfGraph turns text into the graph | `labelproof/graph.py` (insert.text with markdown chunking + facts, schema ontology, supersede), `engine.py` (search, check_answerable, retrieve, check_citations) |
 | Public benchmark, real documents, gold answers | FDARxBench (above) |
-| Beats vector RAG, same text, same LLM | Benchmark table |
+| Beats vector RAG, same text, same LLM | Sealed label-change test: 81.6 vs 52.7. FDARxBench (single version): a tie on accuracy, 13% cheaper, refusals 4.5× cheaper. Both tables above |
 | Accuracy, cost, latency per question; `make eval` | `bench/`, `Makefile` |
-| Deployed product people can use | Live link above |
+| Deployed product people can use | https://labelproof-taupe.vercel.app (site on Vercel, engine on a free Hugging Face Space) |
 | Open source | Apache-2.0 |
 
 LLM: `openai/gpt-oss-20b` for both arms (OpenRouter or NanoGPT, whichever key is in `.env`); judge `openai/gpt-oss-120b`.
