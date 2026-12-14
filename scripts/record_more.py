@@ -23,7 +23,7 @@ def call(path, body=None):
     global n_ok, n_fail
     key = path + (" " + json.dumps(body, separators=(",", ":"), ensure_ascii=False) if body is not None else "")
     if key.lower() in done:
-        return saved.get(key)
+        return next(v for k, v in saved.items() if k.lower() == key.lower())
     for attempt in range(3):
         try:
             req = urllib.request.Request(BASE + path, json.dumps(body).encode() if body is not None else None,
