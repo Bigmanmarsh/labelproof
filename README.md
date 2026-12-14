@@ -22,7 +22,22 @@ Live: _(link after deploy)_ · Walkthrough video: _(Loom)_ · Launch video: _(li
 
 ## Benchmark (FDARxBench, frozen split, same text, same LLM)
 
-_(Filled by `make eval` after the one test run. Per question type, with 95% CIs, McNemar p, cost per 1,000 questions, and p50/p90 latency.)_
+Held-out **test**, run once after the config was frozen (commit "Freeze config before the one test run"): **14,552 questions**, LLM `openai/gpt-oss-20b` for both arms, judge `openai/gpt-oss-120b`. Full output: `bench/runs/test-answer/score.txt`.
+
+| Question type | n | Graph correct (95% CI) | Strong RAG correct (95% CI) | Graph $/1k q | RAG $/1k q |
+|---|---|---|---|---|---|
+| **All** | 14,552 | **80.3** (79.6–80.9) | 80.1 (79.4–80.7) | **0.047** | 0.054 |
+| Factual | 6,590 | **72.1** (71.0–73.2) | 69.0 (67.9–70.1) | 0.058 | 0.059 |
+| Multihop | 2,922 | 70.2 (68.6–71.9) | **75.5** (73.9–77.0) | 0.058 | 0.062 |
+| List | 875 | 90.5 (88.5–92.4) | 91.4 (89.5–93.3) | 0.063 | 0.063 |
+| Numeric | 857 | 93.7 (92.0–95.2) | 95.2 (93.7–96.6) | 0.055 | 0.054 |
+| "No answer" (refusal) | 3,308 | 99.5 | 99.3 | **0.008** | 0.036 |
+
+- **Overall: a tie.** Paired difference +0.3 pts (95% CI −0.3 to +0.8), McNemar p = 0.34. We do not claim to beat strong RAG on this benchmark's single-version questions.
+- **Where the graph wins:** factual questions (+3.1, CIs don't overlap), because ontology section routing finds the right section; "no answer" questions, 77.8% refused by code before any LLM call (p50 **0.18 s** vs 1.66 s, **4.5× cheaper**); **13% lower** LLM cost overall.
+- **Where it loses:** multihop (−5.3), where routing to one section narrows passages that span sections. Logged as the next fix, not tuned on test.
+- **Where it matters most:** labels that change. See the sealed test below: 81.6 vs 52.7 for the best RAG.
+- Latency p50: graph 2.16 s, RAG 2.15 s (p90 3.97 s vs 3.86 s). Dev results (2,655 q) agreed: 79.8 vs 80.3, a tie.
 
 - **Data:** [FDARxBench](https://github.com/xiongbetty/FDARxBench) (Apache-2.0): 700 FDA labels, 17,207 questions. Pinned commit, hashes in `splits/SHA256SUMS`.
 - **Split:** FDARxBench has no official split, so ours is stratified by label, **diverse** (test covers all 84 drug classes) and **faithful** (every mix within 0.33% of the full benchmark). It was picked on metadata only. See [SPLIT.md](SPLIT.md).

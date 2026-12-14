@@ -120,7 +120,7 @@
       <div class="stat"><b>81.6%</b><span>right label version found on the sealed 2026 label-change test (best vector RAG: 52.7%)</span></div>
       <div class="stat"><b>0%</b><span>outdated passages shown (plain vector RAG: 33–34%)</span></div>
       <div class="stat"><b>78%</b><span>of "the label doesn't say" questions refused by code, with no AI call</span></div>
-      <div class="stat"><b>−16%</b><span>AI cost per answer vs vector RAG, same model and same text</span></div>
+      <div class="stat"><b>−13%</b><span>AI cost per answer vs vector RAG on the 14,552-question test, same model and same text</span></div>
     </div>
     <div class="card" id="proofBox"><b>Sealed label-change test</b> <span class="muted">(201 questions on 43 labels that changed in 2026; the file was hashed and sealed before any system ran)</span>
       <table class="res"><tr><th>System</th><th>All</th><th>Label today</th><th>Label on a past date</th><th>What changed</th><th>Outdated text shown</th></tr>
@@ -128,7 +128,7 @@
       <tr><td>Vector RAG, all versions mixed</td><td>18.4</td><td>19.4</td><td>0</td><td>35.8</td><td>34.1%</td></tr>
       <tr><td>Vector RAG + date filter</td><td>52.7</td><td>79.1</td><td>79.1</td><td>0</td><td>0%</td></tr>
       <tr class="us"><td>LabelProof (HydraDB graph)</td><td>81.6</td><td>79.1</td><td>82.1</td><td>83.6</td><td>0%</td></tr></table>
-      <p class="meta">On the standard FDARxBench questions (single label version), LabelProof and a strong vector RAG tie on accuracy (dev: 79.8% vs 80.3%, not a significant difference), so the gains come from versions, refusals and cost — not from overtuning. The held-out test run (14,552 questions) is published in the repo.</p>
+      <p class="meta">On the standard FDARxBench questions (single label version), LabelProof and a strong vector RAG tie on accuracy (held-out test, 14,552 questions, run once: 80.3% vs 80.1%, not a significant difference). The graph wins on factual questions (72.1% vs 69.0%) and answers "the label doesn't say" in 0.18 s instead of 1.66 s; it loses on multi-step questions (70.2% vs 75.5%). The big gain is on labels that change.</p>
       <p class="meta">Rerun everything: <code>make eval</code> · <a href="https://github.com/Bigmanmarsh/labelproof" target="_blank" rel="noopener">github.com/Bigmanmarsh/labelproof</a></p></div>
     <div class="card"><b>Live system</b><div id="health" class="muted">checking…</div></div>
   </section>

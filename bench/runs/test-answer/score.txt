@@ -1,0 +1,18 @@
+
+== graph
+  all       {'n': 14552, 'all_gold': 71.4, 'any_gold': 90.1, 'passage_recall': 79.3, 'refused_by_code': 19.0, 'correct': 80.3, 'correct_ci95': (79.6, 80.9), 'latency_p50_s': 2.157, 'latency_p90_s': 3.965, 'cost_per_1000_q_usd': 0.047}
+  factual   {'n': 6590, 'all_gold': 70.0, 'any_gold': 89.1, 'passage_recall': 77.1, 'refused_by_code': 0.6, 'correct': 72.1, 'correct_ci95': (71.0, 73.2), 'latency_p50_s': 2.377, 'latency_p90_s': 4.337, 'cost_per_1000_q_usd': 0.058}
+  multihop  {'n': 2922, 'all_gold': 61.6, 'any_gold': 90.4, 'passage_recall': 76.0, 'refused_by_code': 4.7, 'correct': 70.2, 'correct_ci95': (68.6, 71.9), 'latency_p50_s': 2.563, 'latency_p90_s': 4.306, 'cost_per_1000_q_usd': 0.058}
+  list      {'n': 875, 'all_gold': 93.9, 'any_gold': 93.9, 'passage_recall': 93.9, 'refused_by_code': 1.1, 'correct': 90.5, 'correct_ci95': (88.5, 92.4), 'latency_p50_s': 2.355, 'latency_p90_s': 4.06, 'cost_per_1000_q_usd': 0.063}
+  numeric   {'n': 857, 'all_gold': 92.9, 'any_gold': 92.9, 'passage_recall': 92.9, 'refused_by_code': 0.8, 'correct': 93.7, 'correct_ci95': (92.0, 95.2), 'latency_p50_s': 2.077, 'latency_p90_s': 3.647, 'cost_per_1000_q_usd': 0.055}
+  refusal   {'n': 3308, 'refused_by_code': 77.8, 'correct': 99.5, 'correct_ci95': (99.3, 99.8), 'latency_p50_s': 0.178, 'latency_p90_s': 1.872, 'cost_per_1000_q_usd': 0.008}
+
+== rag
+  all       {'n': 14552, 'all_gold': 72.5, 'any_gold': 89.8, 'passage_recall': 79.4, 'refused_by_code': 0.0, 'correct': 80.1, 'correct_ci95': (79.4, 80.7), 'latency_p50_s': 2.146, 'latency_p90_s': 3.857, 'cost_per_1000_q_usd': 0.054}
+  factual   {'n': 6590, 'all_gold': 67.0, 'any_gold': 84.0, 'passage_recall': 72.6, 'refused_by_code': 0.0, 'correct': 69.0, 'correct_ci95': (67.9, 70.1), 'latency_p50_s': 2.265, 'latency_p90_s': 4.129, 'cost_per_1000_q_usd': 0.059}
+  multihop  {'n': 2922, 'all_gold': 69.8, 'any_gold': 98.1, 'passage_recall': 84.0, 'refused_by_code': 0.0, 'correct': 75.5, 'correct_ci95': (73.9, 77.0), 'latency_p50_s': 2.498, 'latency_p90_s': 4.118, 'cost_per_1000_q_usd': 0.062}
+  list      {'n': 875, 'all_gold': 97.9, 'any_gold': 97.9, 'passage_recall': 97.9, 'refused_by_code': 0.0, 'correct': 91.4, 'correct_ci95': (89.5, 93.3), 'latency_p50_s': 2.228, 'latency_p90_s': 3.801, 'cost_per_1000_q_usd': 0.063}
+  numeric   {'n': 857, 'all_gold': 97.4, 'any_gold': 97.4, 'passage_recall': 97.4, 'refused_by_code': 0.0, 'correct': 95.2, 'correct_ci95': (93.7, 96.6), 'latency_p50_s': 1.952, 'latency_p90_s': 3.539, 'cost_per_1000_q_usd': 0.054}
+  refusal   {'n': 3308, 'refused_by_code': 0.0, 'correct': 99.3, 'correct_ci95': (99.0, 99.6), 'latency_p50_s': 1.66, 'latency_p90_s': 2.809, 'cost_per_1000_q_usd': 0.036}
+
+paired: {'arms': ['graph', 'rag'], 'n': 14254, 'diff_pts': np.float64(0.3), 'ci95': [np.float64(-0.3), np.float64(0.8)], 'mcnemar_p': 0.3395357280709523}
