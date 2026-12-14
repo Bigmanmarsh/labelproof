@@ -26,6 +26,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "P
 
 HITS = defaultdict(deque)
 LIMIT, WINDOW = int(os.environ.get("RATE_LIMIT", "30")), 60
+DAILY_CAP, DAY = int(os.environ.get("DAILY_CAP", "3000")), ["", 0]
 
 
 @app.middleware("http")
@@ -36,6 +37,11 @@ async def rate_limit(request: Request, call_next):
         while q and now - q[0] > WINDOW: q.popleft()
         if len(q) >= LIMIT:
             return JSONResponse({"error": "Too many requests, try again in a minute."}, status_code=429)
+        day = time.strftime("%Y-%m-%d")
+        if DAY[0] != day: DAY[:] = [day, 0]
+        if DAY[1] >= DAILY_CAP:  # whole-site cap on LLM-backed calls per day, so a public demo cannot run up a bill
+            return JSONResponse({"error": "Today's free answer budget is used up; the examples still work."}, status_code=429)
+        DAY[1] += 1
         q.append(now)
     return await call_next(request)
 
