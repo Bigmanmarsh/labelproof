@@ -1,5 +1,5 @@
 """LabelProof web app: FastAPI over the SelfGraph/HydraDB label graph."""
-import json, os, threading, time
+import json, os, time
 from collections import defaultdict, deque
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
@@ -74,24 +74,12 @@ class Meds(BaseModel):
     drugs: list[str] = Field(min_length=2, max_length=10)
 
 
-HEALTH = {"value": None}
-
-
-def _health_loop():  # counting the whole graph is slow on a big store: do it in the background, serve the last result
-    while True:
-        try:
-            HEALTH["value"] = _health_now()
-        except Exception as e:
-            HEALTH["value"] = {"ready": False, "error": f"{type(e).__name__}: {e}", "llm": bool(chat_fn)}
-        time.sleep(6 * 3600)  # the graph client runs one call at a time: a full count blocks answers, so rarely
-
-
 @app.get("/api/health")
 def health():
-    if HEALTH["value"] is None:
-        return {"ready": None, "checking": True, "graphs": len(graphs), "llm": bool(chat_fn),
-                "store": type(getattr(graphs[0], "store", None)).__name__}
-    return HEALTH["value"]
+    # No whole-graph count here: on HydraDB it is slow, and the graph client takes one call at a time, so a count
+    # would hold up every answer. Readiness is "the graph opened and the app started"; numbers come from the build.
+    return {"ready": bool(graphs), "graphs": len(graphs), "llm": bool(chat_fn),
+            "store": type(getattr(graphs[0], "store", None)).__name__ if graphs else None}
 
 
 def _health_now():
@@ -103,9 +91,6 @@ def _health_now():
     g0 = graphs[0]
     return {"ready": all(r.ready for r in rs), "counts": counts, "graphs": len(graphs),
             "store": type(getattr(g0, "store", None)).__name__, "llm": bool(chat_fn)}
-
-
-threading.Thread(target=_health_loop, daemon=True).start()
 
 
 @app.get("/api/drugs")

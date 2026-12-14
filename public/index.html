@@ -262,7 +262,7 @@ async function donate(ev) {
 $("#donForm").onsubmit = donate;
 
 async function proof() {
-  try { const h = await api("/api/health"); $("#health").innerHTML = `Graph store: <b>${esc(h.store)}</b> · ready: ${h.ready} · ${esc(JSON.stringify(h.counts && {entities:h.counts.entities, relations:h.counts.relations, sources:h.counts.sources}))} · AI answers: ${h.llm?"on":"off"}`; }
+  try { const h = await api("/api/health"); $("#health").innerHTML = `Graph store: <b>${esc(h.store)}</b> · ready: ${h.ready} · AI answers: ${h.llm?"on":"off"}`; }
   catch (e) { $("#health").textContent = "unreachable"; }
 }
 </script>
