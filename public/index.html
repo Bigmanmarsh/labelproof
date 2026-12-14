@@ -44,6 +44,7 @@
   .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px } .chip { background:#fff; border:1px solid var(--line); border-radius:99px; padding:6px 12px; font-size:14px; cursor:pointer }
   .badge { display:inline-block; font-size:13px; font-weight:700; padding:4px 10px; border-radius:99px; margin-bottom:10px }
   .ok { background:var(--accent-soft); color:var(--accent) } .silent { background:var(--warn-soft); color:var(--warn) } .bad { background:var(--stop-soft); color:var(--stop) }
+  p.warn { background:var(--warn-soft); color:var(--warn); padding:10px 12px; border-radius:10px; margin-top:10px }
   .answer { font-size:18px } .meta { color:var(--muted); font-size:14px; margin-top:8px }
   details { margin-top:12px } summary { cursor:pointer; color:var(--muted) }
   .src { border-left:3px solid var(--line); padding:6px 12px; margin:10px 0; font-size:14px; white-space:pre-wrap; color:#33415c }
@@ -229,6 +230,8 @@ $("#medsForm").onsubmit = async ev => {
     let html = `<div class="card"><div class="meta">${r.resolved.map(x=>`${esc(x.asked)} → ${x.drug?esc(x.drug.slice(5)):"<b>not found</b>"}`).join(" · ")}</div>`;
     html += r.interactions.length ? r.interactions.map(p=>`<div class="src"><b>${esc(p.label_of.slice(5))}'s label</b> (section ${esc(p.section)}, effective ${esc(p.label_effective)}) names <b>${esc(p.mentions.slice(5))}</b>:<br>“${esc(p.quote)}”</div>`).join("")
       : `<p>None of these labels names another medicine on the list. That is not a guarantee of safety — ask a pharmacist.</p>`;
+    const missing = r.resolved.filter(x => !x.drug).map(x => x.asked);
+    if (missing.length) html += `<p class="warn"><b>Not checked:</b> ${missing.map(esc).join(", ")} ${missing.length>1?"are":"is"} not among the 704 labels LabelProof holds, so ${missing.length>1?"their":"its"} interactions were not checked at all. Ask a pharmacist about ${missing.length>1?"them":"it"}.</p>`;
     $("#medsResult").innerHTML = html + `</div>`;
   } catch (e) { $("#medsResult").innerHTML = `<div class="card bad">${esc(e.message)}</div>`; }
 };

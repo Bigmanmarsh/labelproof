@@ -72,7 +72,8 @@ class Engine:
         return drug
 
     # ---- graph steps ----
-    def drug(self, question, hint=None):
+    def drug(self, question, hint=None, exact=False):
+        """exact=True: a typed medicine name must match a label's name or alias (no closest-sounding guess)."""
         q = hint or question
         words = WORD.findall(q.lower())
         for n in range(min(6, len(words)), 0, -1):  # longest exact name/alias phrase wins
@@ -82,6 +83,8 @@ class Engine:
                     self.use(d)
                     if d in self._home:
                         return d
+        if exact:
+            return None
         res = list(self.pool.map(lambda g: g.search(q, types=["Drug"], kinds=["entity"], k=3).hits, self.graphs))
         hits = sorted((h for hs in res for h in hs), key=lambda h: -h.score)
         for h in hits:  # skip link-only placeholders: the drug must have a label in some graph
@@ -251,7 +254,7 @@ def compare_section(engine, drug, section_type):
 
 def check_meds(engine, names_):
     """Pairwise interaction links among a med list, each with the label sentence that says so."""
-    ids = [(n, engine.drug(n)) for n in names_]
+    ids = [(n, engine.drug(n, exact=True)) for n in names_]  # never swap a medicine for a similar-sounding one
     found, pairs = [d for _, d in ids if d], []
     for a in found:
         engine.use(a)
@@ -267,7 +270,7 @@ def donate_check(engine, name):
     """Can I donate blood on this medicine? Graph: Drug -DEFERS_DONATION-> DeferralRule (AABB list)."""
     import json
     from .interactions import DEFERRAL
-    drug = engine.drug(name)
+    drug = engine.drug(name, exact=True)
     out = {"asked": name, "drug": drug, "rules": []}
     drug and engine.use(drug)
     if drug:
