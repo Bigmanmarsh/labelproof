@@ -20,5 +20,7 @@ ENV RUST_MIN_STACK=33554432 PYTHONUNBUFFERED=1 LP_ROOT=/app
 # Build the graph inside HydraDB now (BUILD_GRAPH=1), then stop HydraDB cleanly; the store stays in the image.
 ARG BUILD_GRAPH=1
 RUN if [ "$BUILD_GRAPH" = "1" ]; then MODE=build /usr/local/bin/start.sh; fi
+# Hugging Face Spaces (and some hosts) run the container as uid 1000, not root: let it write the store and caches.
+RUN mkdir -p /var/lib/labelproof /app/bench/cache && chmod -R a+rwX /var/lib/labelproof /app
 EXPOSE 10000
 ENTRYPOINT ["/usr/local/bin/start.sh"]
