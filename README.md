@@ -26,8 +26,35 @@ _(Filled by `make eval` after the one test run. Per question type, with 95% CIs,
 
 - **Data:** [FDARxBench](https://github.com/xiongbetty/FDARxBench) (Apache-2.0): 700 FDA labels, 17,207 questions. Pinned commit, hashes in `splits/SHA256SUMS`.
 - **Split:** FDARxBench has no official split, so ours is stratified by label, **diverse** (test covers all 84 drug classes) and **faithful** (every mix within 0.33% of the full benchmark). It was picked on metadata only. See [SPLIT.md](SPLIT.md).
-- **Baseline:** strong vector RAG: within-label hybrid search (stemmed BM25 + bge-small embeddings, z-score fused). It's the paper's own within-label setting made stronger, with the same k, prompt and LLM.
+- **Baseline:** strong vector RAG: within-label hybrid search (stemmed BM25 + MiniLM embeddings (the paper's dense retriever), z-score fused). It's the paper's own within-label setting made stronger, with the same k, prompt and LLM.
 - **No overtuning:** thresholds, ontology and prompts are set on dev only. Test runs once. Every answer and judge verdict is saved, so `make eval` re-scores with no key and no database.
+
+### Second test, sealed: "the label in force" (2026 label changes)
+
+`bench/sealed/changes_2026.jsonl`: 201 questions generated **mechanically** from the FDA's own *Recent Major Changes* lists (43 labels, 67 changed sections). The file's sha256 was written to `bench/sealed/SEALED.txt` before any system was scored. Gold = the label version and section, never a phrase, so nobody wrote or tuned the answers. Three kinds per changed section: the **current** text, the text **on a past date**, and **what changed** (needs both versions). Top 6 passages, same passage units and same hybrid ranker for every system. "ok" = the right version's changed section retrieved **and** no passage from a version not in force.
+
+| System | all | current | on a date | what changed | outdated passages served |
+|---|---|---|---|---|---|
+| Vector RAG built once (benchmark text) | 26.4 | 0.0 | 79.1 | 0.0 | 33.3% |
+| Vector RAG, both versions in one index | 18.4 | 19.4 | 0.0 | 35.8 | 34.1% |
+| **Strong RAG + date filter** | 52.7 | **79.1** | **79.1** | 0.0 | 0.0% |
+| **LabelProof graph** (final setting) | **81.6** | **79.1** | **82.1** | **83.6** | 0.0% |
+| LabelProof graph, run 1 (earlier route setting) | 74.1 | 76.1 | 74.6 | 71.6 | 0.0% |
+
+Honest notes: the date-filter RAG matches the graph on single-date questions; the graph's edge is **what changed**, because its `CHANGED` edges say which versions changed which section, so it reads that section in both (two lookups). The final route setting was chosen on dev halves only (`bench/runs/tune_route.json`); both runs are published. Retrieval only; answer accuracy on this test is UNVERIFIED until it is run.
+
+### Dev (practice) results so far, retrieval, free
+
+2,655 dev questions, top 6. All-gold = every gold passage retrieved.
+
+| | Graph | Strong RAG |
+|---|---|---|
+| All-gold, all types | 73.4 | 72.4 |
+| Passage recall | 81.1 | 79.5 |
+| "No answer" questions refused by code, $0, before any LLM call | 78.3% | 0% |
+| p50 latency (retrieval) | 0.10 s | 0.015 s |
+
+Retrieval alone is close to a tie. 224 of the 704 benchmark labels had lost their section headings (7,889 passages in "section 0"); `labelproof/labels.py: official_sections` re-tags each passage from the official openFDA section fields frozen in `snapshot/openfda_sections_2026-12-14.json` (section 0 now holds 789). Passage text is never changed.
 
 ## Reproduce
 
@@ -37,6 +64,7 @@ make data split        # download FDARxBench at the pinned commit, verify hashes
 make graph             # build the label graph (Kuzu locally, or HydraDB with HYDRA_URI set)
 make bench-dev         # free retrieval run on dev
 make eval              # re-score every recorded run from saved outputs
+python bench/changed_test.py score   # the sealed label-change test (refuses if the file's hash changed)
 ```
 
 `bench/` is the harness: `run.py` (both arms), `score.py` (metrics, CIs, McNemar, judge cache), `runs/` (recorded outputs).
@@ -52,6 +80,8 @@ make eval              # re-score every recorded run from saved outputs
 | Accuracy, cost, latency per question; `make eval` | `bench/`, `Makefile` |
 | Deployed product people can use | Live link above |
 | Open source | Apache-2.0 |
+
+LLM: `openai/gpt-oss-20b` for both arms (OpenRouter or NanoGPT, whichever key is in `.env`); judge `openai/gpt-oss-120b`.
 
 ## Limits (honest)
 

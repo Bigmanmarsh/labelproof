@@ -1,0 +1,121 @@
+{
+ "grid": {
+  "A (1.5, 2.0, 0)": {
+   "all": 71.8,
+   "factual": 67.7,
+   "list": 92.0,
+   "multihop": 63.8,
+   "numeric": 98.9
+  },
+  "A (1.5, 2.0, 1)": {
+   "all": 71.8,
+   "factual": 67.8,
+   "list": 94.7,
+   "multihop": 62.4,
+   "numeric": 98.9
+  },
+  "A (1.5, 2.0, 2)": {
+   "all": 70.9,
+   "factual": 66.8,
+   "list": 94.7,
+   "multihop": 61.4,
+   "numeric": 98.9
+  },
+  "A (1.5, 2.0, 3)": {
+   "all": 70.5,
+   "factual": 66.0,
+   "list": 94.7,
+   "multihop": 61.9,
+   "numeric": 98.9
+  },
+  "A (1.5, 4.0, 0)": {
+   "all": 72.4,
+   "factual": 69.7,
+   "list": 90.7,
+   "multihop": 61.9,
+   "numeric": 97.9
+  },
+  "A (1.5, 4.0, 1)": {
+   "all": 72.5,
+   "factual": 69.3,
+   "list": 93.3,
+   "multihop": 61.9,
+   "numeric": 98.9
+  },
+  "A (1.5, 4.0, 2)": {
+   "all": 72.2,
+   "factual": 68.5,
+   "list": 94.7,
+   "multihop": 62.4,
+   "numeric": 98.9
+  },
+  "A (1.5, 4.0, 3)": {
+   "all": 71.5,
+   "factual": 67.2,
+   "list": 94.7,
+   "multihop": 63.3,
+   "numeric": 98.9
+  },
+  "B (1.5, 2.0, 0)": {
+   "all": 74.0,
+   "factual": 70.6,
+   "list": 95.9,
+   "multihop": 67.5,
+   "numeric": 97.2
+  },
+  "B (1.5, 2.0, 1)": {
+   "all": 73.5,
+   "factual": 70.1,
+   "list": 95.9,
+   "multihop": 66.0,
+   "numeric": 98.6
+  },
+  "B (1.5, 2.0, 2)": {
+   "all": 72.6,
+   "factual": 69.5,
+   "list": 94.9,
+   "multihop": 64.5,
+   "numeric": 98.6
+  },
+  "B (1.5, 2.0, 3)": {
+   "all": 72.1,
+   "factual": 68.5,
+   "list": 93.9,
+   "multihop": 65.3,
+   "numeric": 98.6
+  },
+  "B (1.5, 4.0, 0)": {
+   "all": 75.0,
+   "factual": 71.9,
+   "list": 95.9,
+   "multihop": 68.3,
+   "numeric": 97.2
+  },
+  "B (1.5, 4.0, 1)": {
+   "all": 75.5,
+   "factual": 72.1,
+   "list": 95.9,
+   "multihop": 69.4,
+   "numeric": 98.6
+  },
+  "B (1.5, 4.0, 2)": {
+   "all": 74.0,
+   "factual": 71.4,
+   "list": 95.9,
+   "multihop": 65.3,
+   "numeric": 98.6
+  },
+  "B (1.5, 4.0, 3)": {
+   "all": 73.5,
+   "factual": 70.8,
+   "list": 93.9,
+   "multihop": 65.7,
+   "numeric": 98.6
+  }
+ },
+ "chosen_on_A": [
+  1.5,
+  4.0,
+  1
+ ]
+}
