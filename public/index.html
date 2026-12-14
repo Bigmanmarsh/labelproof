@@ -154,8 +154,11 @@ window.onhashchange = () => tab((location.hash || "#ask").slice(1)); tab((locati
 
 // The engine (HydraDB + SelfGraph) may run on another host than this page (window.LP_API, set in config.js).
 // If it is asleep or down, the page falls back to answers recorded from the same engine (saved.json), and says so.
-// Engines in order (main, then backup). A 503 "starting", a timeout or a network error moves on to the next one.
+// Engines (main and backup). A 503 "starting", a timeout or a network error moves on to the next one.
 const ENGINES = [].concat(window.LP_API || "").map(u => u.replace(/\/$/, ""));
+// Share the load: each visitor starts on a random engine (each one answers one graph call at a time), and still
+// falls over to the other one if it is starting or down.
+if (ENGINES.length > 1 && Math.random() < 0.5) ENGINES.reverse();
 let SAVED = null;
 async function saved(path, body) {
   if (!SAVED) {  // recorded answers, matched without regard to capital letters

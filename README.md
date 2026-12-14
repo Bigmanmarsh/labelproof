@@ -74,7 +74,7 @@ Retrieval alone is close to a tie. 224 of the 704 benchmark labels had lost thei
 ## Hosting (all free)
 
 - **Site:** `public/` on Vercel. If the engine is asleep or still starting, every example on the page falls back to an answer recorded from the same engine (`public/saved.json`, made by `scripts/record_examples.py`) and the page says so.
-- **Engine:** two free Hugging Face Spaces running the same `space/` code, [main](https://huggingface.co/spaces/Bigmanmarsh/labelproof) and [backup](https://huggingface.co/spaces/Bigmanmarsh/labelproof-backup); the page tries main, then backup, then recorded answers. On boot it pulls the official HydraDB 0.5.0 image from ghcr.io, runs `graph-node` with that image's own libraries on 127.0.0.1 with a random token, downloads this repo and the pinned data, builds the graph inside HydraDB (about 20 minutes), then serves the API at `/lp`. After 48 h with no visits the Space sleeps; the next visit wakes it.
+- **Engine:** two free Hugging Face Spaces running the same `space/` code, [main](https://huggingface.co/spaces/Bigmanmarsh/labelproof) and [backup](https://huggingface.co/spaces/Bigmanmarsh/labelproof-backup); each visitor starts on a random one (sharing the load), fails over to the other, then to recorded answers. On boot it pulls the official HydraDB 0.5.0 image from ghcr.io, runs `graph-node` with that image's own libraries on 127.0.0.1 with a random token, downloads this repo and the pinned data, builds the graph inside HydraDB (about 20 minutes), then serves the API at `/lp`. After 48 h with no visits the Space sleeps; the next visit wakes it.
 - **Limits:** 30 LLM-backed calls per visitor per minute, 3,000 per day for the whole site.
 
 ## Reproduce
