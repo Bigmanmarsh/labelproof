@@ -178,7 +178,7 @@ async function api(path, body) {
       const ctl = new AbortController(); setTimeout(() => ctl.abort(), base === ENGINES[ENGINES.length - 1] ? 90000 : 45000);
       const r = await fetch(base + path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body), signal:ctl.signal} : {signal:ctl.signal});
       const j = await r.json();
-      if (r.status === 503) { lastErr = new Error(j.error || "starting"); continue; }   // this engine is starting: try the next
+      if (r.status >= 500) { lastErr = new Error(j.error || "starting"); continue; }  // starting or failing: try the next engine   // this engine is starting: try the next
       if (!r.ok) throw new Error(j.error || j.detail || r.status);
       banner(false); return j;
     } catch (e) { lastErr = e; if (/Too many|budget/.test(e.message)) throw e; }
