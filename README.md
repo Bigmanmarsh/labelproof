@@ -48,6 +48,14 @@ LLM: `openai/gpt-oss-20b` for every system (OpenRouter or NanoGPT); judge `opena
 | **Check my medicines** | `INTERACTS_WITH` edges, one wherever a label's Interactions, Contraindications or Warnings text names another drug in the library, each carrying the sentence as evidence. |
 | **Why this answer** | Every response returns its graph path (drug, version, sections, refusal terms). |
 
+Screenshots of the live site, taken by `scripts/screenshots.mjs` from the one-click links above:
+
+| Orlistat in pregnancy, today's label | The same question, label as of 2025 |
+|---|---|
+| ![Today's label: not contraindicated, removed 2026-09](docs/ask-today.png) | ![2025 label: contraindicated](docs/ask-2025.png) |
+| **Label Watch** on orlistat, Invokana, celecoxib | **The whole library:** warnings changed in 2026 |
+| ![Label Watch](docs/watch.png) | ![Library count](docs/library.png) |
+
 ## Headline: sealed label-change test, answer accuracy
 
 `bench/sealed/changes_2026.jsonl`: 201 questions generated **mechanically** from the FDA's own *Recent Major Changes* lists for the 2026 label updates (43 labels, 67 changed sections), sealed with a sha256 (`bench/sealed/SEALED.txt`) before any system was scored. Three kinds per changed section: what the **current** label says, what the label said **on a past date**, and **what changed, and when**.
