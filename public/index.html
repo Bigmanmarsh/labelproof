@@ -133,7 +133,7 @@
     <div class="stats">
       <div class="stat"><b>55.7%</b><span>answers right on the sealed 2026 label-change test (vector RAG, same AI model: 26.4%)</span></div>
       <div class="stat"><b>+14.4</b><span>points ahead of the strongest RAG we could build, one that also reads each label's change list (p = 0.001)</span></div>
-      <div class="stat"><b>0%</b><span>outdated passages shown (plain vector RAG: 33–34%)</span></div>
+      <div class="stat"><b>88.9%</b><span>exact answers on 99 sealed questions that need every label at once (best vector RAG: 59.6%, p = 2e-6)</span></div>
       <div class="stat"><b>−13%</b><span>AI cost per answer vs vector RAG on the 14,552-question test, same model and same text</span></div>
     </div>
     <div class="card" id="proofBox"><b>Sealed label-change test: answers</b> <span class="muted">(201 questions on 43 labels that changed in 2026; the file was hashed and sealed before any system ran; every system's passages go to the same AI model with the same prompt, and a different model grades each answer against both label versions)</span>
@@ -144,6 +144,7 @@
       <tr><td>RAG that also reads the label's change list</td><td>39.8</td><td>43.3</td><td>31.3</td><td>44.8</td></tr>
       <tr class="us"><td>LabelProof (HydraDB graph)</td><td>55.7</td><td>46.3</td><td>35.8</td><td>85.1</td></tr></table>
       <p class="meta">Graph vs vector RAG: +29.4 points (95% CI +20.4 to +37.8, p = 1e-9). The change-list RAG was added after we noticed the first RAGs never saw that list; against it the graph scores 54.2 vs 39.8 (+14.4, p = 0.001) in the same grading batch. Most of the gain is in "what changed"; on "what does it say now" a RAG with the right version is about as good, and we say so.</p>
+      <p class="meta"><b>Sealed counting test</b> (99 questions that need every label at once, e.g. “which drugs changed their warnings in 2026?”; sealed and pushed before any system answered; graded by code, no AI judge): LabelProof 88.9% exact vs 59.6% for the best vector RAG (+29.3, p = 2e-6), 45.5% for RAG with 5× more passages, and 36.4% with every change list pasted into the prompt. We picked this kind of question after seeing where graphs win, and its gold comes from the same FDA lists the graph stores: both said plainly in the README.</p>
       <p class="meta">Retrieval on the same test (which passages each system finds): right version's section 81.6% vs 52.7% for RAG + date filter, 0% outdated passages.</p>
       <p class="meta">On the standard FDARxBench questions (single label version), LabelProof and a strong vector RAG tie on accuracy (held-out test, 14,552 questions, run once: 80.3% vs 80.1%, not a significant difference). The graph wins on factual questions (72.1% vs 69.0%) and answers "the label doesn't say" in 0.18 s instead of 1.66 s; it loses on multi-step questions (70.2% vs 75.5%).</p>
       <p class="meta">Rerun everything: <code>make eval</code> · <a href="https://github.com/Bigmanmarsh/labelproof" target="_blank" rel="noopener">github.com/Bigmanmarsh/labelproof</a></p></div>

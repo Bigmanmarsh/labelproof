@@ -10,7 +10,7 @@
 
 159 of the 700 labels in the public FDARxBench benchmark changed in 2026 after the benchmark was made. A system that reads last year's label gives last year's medical answer.
 
-**Headline result (sealed test, answer accuracy, same LLM and prompt for every system):** on 201 questions about labels that changed in 2026, LabelProof answers **55.7%** correctly against **26.4%** for vector RAG over the same text (**+29.4 points**, 95% CI +20.4 to +37.8, McNemar p = 1e-9) and **25.4%** for RAG with a date filter (**+30.3**). Against the strongest baseline we could build, a RAG that also indexes each label's own Recent Major Changes list, the graph still wins **54.2 vs 39.8** (+14.4, CI +6.0 to +22.9, p = 0.001). On the public FDARxBench benchmark it ties strong RAG (80.3 vs 80.1) and costs 13% less. Every table is below, with the losses.
+**Headline result (sealed test, answer accuracy, same LLM and prompt for every system):** on 201 questions about labels that changed in 2026, LabelProof answers **55.7%** correctly against **26.4%** for vector RAG over the same text (**+29.4 points**, 95% CI +20.4 to +37.8, McNemar p = 1e-9) and **25.4%** for RAG with a date filter (**+30.3**). Against the strongest baseline we could build, a RAG that also indexes each label's own Recent Major Changes list, the graph still wins **54.2 vs 39.8** (+14.4, CI +6.0 to +22.9, p = 0.001). On the public FDARxBench benchmark it ties strong RAG (80.3 vs 80.1) and costs 13% less. On a third sealed test, **99 questions that need every label at once** (which drugs changed their warnings in 2026, how many, which kinase inhibitors changed), the graph answers **88.9%** exactly right against **59.6%** for the best RAG (**+29.3**, CI +18.2 to +40.4, p = 2e-6) and 36.4% when every change list is pasted into the prompt. Every table is below, with the losses.
 
 ## What it does
 
@@ -18,6 +18,7 @@
 |---|---|
 | **Ask a label** | Drug found by name, brand or generic alias → its **current** `HAS_LABEL` version → sections routed by the schema ontology ("pregnant" → Specific Populations) → only that version's passages go to the LLM, numbered. `check_citations` checks every cited sentence. |
 | **"The label doesn't say"** | `check_answerable` lists the question's terms the graph doesn't hold. Any left that appear nowhere in that label version, weighted by rarity, make code refuse **before any LLM call**: $0, about 0 ms. |
+| **Label Watch** | `change_feed` reads every `CHANGED` relation across all labels (paged), filtered by section, date or `IN_CLASS` drug class: your medicines' label changes, or "which drugs changed their warnings in 2026?" over the whole library, with the counted rows shown. |
 | **What changed** | Each label version is a node. A newer version supersedes the old `HAS_LABEL` by `event_time`. `CHANGED` edges come from the label's own "Recent Major Changes". `as_of` reads the label on any past date. |
 | **Check my medicines** | `INTERACTS_WITH` edges, one wherever a label's Interactions, Contraindications or Warnings text names another drug in the library, each carrying the sentence as evidence. |
 | **Why this answer** | Every response returns its graph path (drug, version, sections, refusal terms). |
@@ -52,6 +53,25 @@ Every system's passages go to the same LLM (`openai/gpt-oss-20b`) with the same 
 **Where the graph's win comes from, honestly:** almost all of it is **"what changed, and when"** (80.6 vs 49.3 even when RAG is handed the change list), because the graph knows which two versions of which section to read and when each was in force. On "what does the label say now" and "what did it say on a date", a RAG with the right version or a date filter is about as good (46.3 vs 43.3–49.3; 35.8 vs 31.3–35.8). We don't claim a win there.
 
 **What we tried and dropped before sealing:** a third test asking for the exact sentences added or removed. We dropped it unscored because the graph would run the same diff that makes the gold answers, so it would be grading itself.
+
+## Sealed counting test: questions that need every label at once
+
+`bench/sealed/counts_2026.jsonl`: **99 questions** generated mechanically from the FDA's own Recent Major Changes lists (75 change records on 43 labels): *which* drugs list a change to a section in a year or month, *how many*, and *which drugs of a class* list any change. Gold is the set of drug names (or its size). The file and its sha256 (`bench/sealed/COUNTS-SEALED.txt`) were committed and pushed (commit `e12613a`) **before any system answered**. Every system answered **once** (`bench/count_test.py answer`), same LLM (`openai/gpt-oss-20b`), same prompt as everywhere else. **Grading is mechanical, no LLM judge:** exact = the answer names exactly the gold drugs (or gives the gold count).
+
+| System (same LLM, same prompt) | exact | F1 | which, year | how many | which, month | which, class | LLM $/1k q | p50 s |
+|---|---|---|---|---|---|---|---|---|
+| Vector RAG (hybrid, all 159 labels + their change lists), top 6 | 59.6 | 69.9 | 52.4 | 57.1 | 65.5 | 0.0 | 0.030 | 2.28 |
+| Same, top 30 (5× the passages) | 45.5 | 57.9 | 23.8 | 38.1 | 58.2 | 0.0 | 0.086 | 3.50 |
+| RAG over the change lists only, top 10 | 50.5 | 62.4 | 47.6 | 42.9 | 56.4 | 0.0 | 0.034 | 2.47 |
+| Reference: all 43 change lists pasted into the prompt | 36.4 | 45.3 | 38.1 | 23.8 | 41.8 | 0.0 | 0.086 | 3.84 |
+| **LabelProof graph** (`engine.change_feed` over `CHANGED` relations) | **88.9** | **93.4** | **85.7** | **85.7** | **90.9** | **100** | **0.020** | 2.92 |
+
+- **Graph vs the best RAG: +29.3** (95% paired bootstrap CI +18.2 to +40.4), graph-only correct 34, RAG-only 5, McNemar p = 2.4e-6. vs top-30 RAG +43.4 (p = 2e-10); vs change-lists RAG +38.4 (p = 5e-9); vs everything pasted in +52.5 (p = 2e-13).
+- More text makes RAG worse, not better: the answer model can't reliably filter and count across dozens of passages. The graph hands it the counted rows ("11 drugs match: …"), the way a database would.
+- **Disclosed, so you can discount it:** we chose this kind of question *after* seeing that the field's biggest gaps come from counting across records. The gold comes from the same FDA lists the graph's `CHANGED` relations are built from, so the graph partly reads its own answer key; what this measures is gathering and counting facts spread over 43 labels, which top-k retrieval can't see whole. The graph still misses 11: 8 of the 75 listed changes name a section the 2026 label text doesn't carry, so they never became `CHANGED` edges.
+- **Grader fix, both published:** the first grading (`score_v1.txt`, graph 81.8 vs RAG 57.6) missed names the LLM wrote with U+202F spaces or as "A, B, and C". `norm()` in `bench/count_test.py` fixes the matcher for every system; no answer was changed or re-generated. `make eval` rebuilds both tables with no key.
+- **Found on the way:** SelfGraph's `relations.list()` returns 50 items per page by default; a whole-graph scan must follow `next_cursor` (`engine._all_rels`). It's in our SelfGraph issue.
+- The same feed is a product feature: **Label Watch** on the site lists every change on your medicines' current labels, or answers "which drugs changed their warnings in 2026?" over the whole library.
 
 ## Benchmark (FDARxBench, frozen split, same text, same LLM)
 
@@ -119,6 +139,7 @@ make graph             # build the label graph (Kuzu locally, or HydraDB with HY
 make bench-dev         # free retrieval run on dev
 make eval              # re-score every recorded run from saved outputs
 python bench/changed_test.py score   # the sealed label-change test (refuses if the file's hash changed)
+python bench/count_test.py table     # the sealed counting test, from saved answers
 ```
 
 `bench/` is the harness: `run.py` (both arms), `score.py` (metrics, CIs, McNemar, judge cache), `runs/` (recorded outputs).
@@ -130,7 +151,7 @@ python bench/changed_test.py score   # the sealed label-change test (refuses if 
 | HydraDB ≥ 0.5.0 as the graph store | Live engine runs the official `ghcr.io/hydra-db/hydradb:0.5.0` binary (`space/space_app.py`; `Dockerfile` + `start.sh` for Docker hosts); live `/lp/api/health` |
 | SelfGraph turns text into the graph | `labelproof/graph.py` (insert.text with markdown chunking + facts, schema ontology, supersede), `engine.py` (search, check_answerable, retrieve, check_citations) |
 | Public benchmark, real documents, gold answers | FDARxBench (above) |
-| Beats vector RAG, same text, same LLM | Sealed label-change test, answers: **55.7 vs 26.4** (+29.4, p = 1e-9); vs the strongest RAG we could build, 54.2 vs 39.8 (+14.4, p = 0.001). FDARxBench (single version): a tie on accuracy, 13% cheaper, refusals 4.5× cheaper. All tables above |
+| Beats vector RAG, same text, same LLM | Sealed label-change test, answers: **55.7 vs 26.4** (+29.4, p = 1e-9); vs the strongest RAG we could build, 54.2 vs 39.8 (+14.4, p = 0.001). Sealed counting test (every label at once): **88.9 vs 59.6** (+29.3, p = 2e-6). FDARxBench (single version): a tie on accuracy, 13% cheaper, refusals 4.5× cheaper. All tables above |
 | Accuracy, cost, latency per question; `make eval` | `bench/`, `Makefile` |
 | Deployed product people can use | https://labelproof-taupe.vercel.app (site on Vercel, engine on a free Hugging Face Space) |
 | Open source | Apache-2.0 |

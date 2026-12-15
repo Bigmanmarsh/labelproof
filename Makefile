@@ -25,6 +25,7 @@ bench-test: split ## the one frozen test run (needs OPENROUTER_API_KEY)
 
 eval: split      ## re-score every recorded run from saved answers and judge verdicts: no key, no database
 	@for r in bench/runs/*/; do echo "== $$r"; \
-	  if [ -f $${r}graded.jsonl ]; then $(PY) bench/changed_test.py table $$(basename $$r) || exit 1; \
+	  if [ "$$(basename $$r)" = counts-2026 ]; then $(PY) bench/count_test.py table graded_v1.jsonl >/dev/null && $(PY) bench/count_test.py table || exit 1; \
+	  elif [ -f $${r}graded.jsonl ]; then $(PY) bench/changed_test.py table $$(basename $$r) || exit 1; \
 	  elif ls $$r*.jsonl >/dev/null 2>&1; then $(PY) bench/score.py $$r || exit 1; \
 	  else cat $${r}score.txt; fi; done
