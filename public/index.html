@@ -284,8 +284,9 @@ $("#watchForm").onsubmit = async ev => {
       ? `<div class="src"><b>${esc(m.asked)}</b>: <span class="warn">not among the 704 labels LabelProof holds, so it was not checked. Ask a pharmacist.</span></div>`
       : `<div class="src"><b>${esc(m.drug.slice(5))}</b>: ${m.changes.length ? `${m.changes.length} change${m.changes.length>1?"s":""} listed on its current label<ul>${m.changes.map(chgRow).join("")}</ul><a href="#changes" onclick="$('#chgDrug').value='${esc(m.drug.slice(5))}';setTimeout(changes,50)">See before and after →</a>` : `no Recent Major Changes listed on its current label.`}</div>`).join("");
     $("#watchResult").innerHTML = html + `<p class="meta">Source: ${esc(r.source)}. Not medical advice: ask a pharmacist before changing anything.</p></div>`;
-  } catch (e) { if (!stale("watch", n)) $("#watchResult").innerHTML = `<div class="card bad">${esc(e.message)}</div>`; }
+  } catch (e) { if (!stale("watch", n)) $("#watchResult").innerHTML = watchErr(e); }
 };
+const watchErr = e => `<div class="card bad">${/404|not found/i.test(e.message) ? "Label Watch is new and the engine is restarting to load it. Please try again in a few minutes." : esc(e.message)}</div>`;
 $("#feedForm").onsubmit = async ev => {
   ev.preventDefault(); const q = $("#feedQ").value.trim(); if (!q) return;
   const n = turn("watch"); $("#watchResult").innerHTML = `<div class="card muted">Counting across every label…</div>`;
@@ -296,7 +297,7 @@ $("#feedForm").onsubmit = async ev => {
     $("#watchResult").innerHTML = `<div class="card"><h3>${r.drugs.length} drug${r.drugs.length===1?"":"s"} match (${esc(filt)})</h3>` +
       (r.drugs.length ? Object.entries(by).map(([d, cs]) => `<div class="src"><b>${esc(d)}</b><ul>${cs.map(chgRow).join("")}</ul></div>`).join("") : `<p>No label in the library lists a change that matches.</p>`) +
       `<p class="meta">Read from the graph's CHANGED relations: every row above is one change the FDA lists on a current label.</p></div>`;
-  } catch (e) { if (!stale("watch", n)) $("#watchResult").innerHTML = `<div class="card bad">${esc(e.message)}</div>`; }
+  } catch (e) { if (!stale("watch", n)) $("#watchResult").innerHTML = watchErr(e); }
 };
 
 async function changes(ev) {
