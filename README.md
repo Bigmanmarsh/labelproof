@@ -2,7 +2,7 @@
 
 **Ask about any medicine. Get the exact line from its official FDA label: the label in force today, what changed, and "the label doesn't say" instead of a guess.**
 
-**Live: https://labelproof-taupe.vercel.app** · Engine (HydraDB 0.5.0 + SelfGraph): [Hugging Face Space](https://huggingface.co/spaces/Bigmanmarsh/labelproof), API `https://bigmanmarsh-labelproof.hf.space/lp/api/health` · Walkthrough video: [Loom](https://www.loom.com/share/7f03ec06c04441ec84f50459168b9144) · [Launch video](https://x.com/Mxrshxll_on_X/status/2132750825747366067) · [Article](https://x.com/Mxrshxll_on_X/status/2132745148794593547)
+**Live: https://labelproof-taupe.vercel.app** · Engine (HydraDB 0.5.0 + SelfGraph): [Hugging Face Space](https://huggingface.co/spaces/Bigmanmarsh/labelproof), API `https://bigmanmarsh-labelproof.hf.space/lp/api/health` · Walkthrough video: [Loom](https://www.loom.com/share/7f03ec06c04441ec84f50459168b9144) · [Launch video](https://x.com/Mxrshxll_on_X/status/2132760160539930627) · [Article](https://x.com/Mxrshxll_on_X/status/2132745148794593547)
 
 | At a glance | Result (same LLM and prompt for every system) |
 |---|---|
@@ -25,7 +25,7 @@
 | Accuracy, cost and latency per question | Every results table below has all three |
 | `make eval` reruns every number | `make eval`: about a minute, no API key, re-scores every saved answer in `bench/runs/` |
 | Who needs it, and would they pay | [Who pays](#who-pays) |
-| Deployed product, open source, videos | [labelproof-taupe.vercel.app](https://labelproof-taupe.vercel.app) · Apache-2.0 · [Loom walkthrough](https://www.loom.com/share/7f03ec06c04441ec84f50459168b9144) · [launch video](https://x.com/Mxrshxll_on_X/status/2132750825747366067) |
+| Deployed product, open source, videos | [labelproof-taupe.vercel.app](https://labelproof-taupe.vercel.app) · Apache-2.0 · [Loom walkthrough](https://www.loom.com/share/7f03ec06c04441ec84f50459168b9144) · [launch video](https://x.com/Mxrshxll_on_X/status/2132760160539930627) |
 
 LLM: `openai/gpt-oss-20b` for every system (OpenRouter or NanoGPT); judge `openai/gpt-oss-120b`.
 
