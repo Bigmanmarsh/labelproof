@@ -18,6 +18,9 @@ Systems (same LLM, same answer prompt as bench/run.py, each answered ONCE):
   rag_rmc    : the ranker over the Recent Major Changes texts only, top 10 (a RAG told where change facts live)
   ref_all    : reference, not a system: all 43 Recent Major Changes texts pasted into the prompt
   graph      : LabelProof: engine.change_feed() reads CHANGED relations from HydraDB, filtered by section/date/class
+  graph_norel: ablation, added 15 Dec after the first run: the SAME graph read with SelfGraph's own search() over its
+               passages (top 10 across the shards, each tagged with its label and version date), with no CHANGED,
+               HAS_LABEL or IN_CLASS relations used. Run once (`ablate`), graded by the same code, kept in its own files.
 
 Grading is mechanical (no LLM judge): drug names found in the answer vs the gold set (exact set match and F1);
 for count questions, the first number in the answer that is not a year or a citation vs the gold count.
@@ -37,7 +40,7 @@ from labelproof import labels  # noqa: E402
 SEALED = HERE / "sealed" / "counts_2026.jsonl"
 HASHF = HERE / "sealed" / "COUNTS-SEALED.txt"
 RUN = HERE / "runs" / "counts-2026"
-ARMS = ("rag", "rag_wide", "rag_rmc", "ref_all", "graph")
+ARMS = ("rag", "rag_wide", "rag_rmc", "ref_all", "graph_norel", "graph")
 
 
 def _versions():
@@ -154,6 +157,46 @@ def answer():
     print("wrote", RUN / "answers.jsonl")
 
 
+def ablate():
+    """graph_norel: the same graph without its relations. Answers once into answers_ablation.jsonl."""
+    import concurrent.futures as cf
+    from run import PROMPT
+    from labelproof.llm import chat
+    from labelproof import graph as G
+    out = RUN / "answers_ablation.jsonl"
+    if out.exists():
+        sys.exit("ablation answers exist: it answers once")
+    V = _versions()
+    name = {v.vid: v.drug_name for vs in V.values() for v in vs}
+    graphs = G.open_graphs()
+    qs = load_sealed()
+
+    def ctx(q):
+        t0 = time.perf_counter()
+        hits = [h for g in graphs for h in g.search(q["question"], k=10).hits if h.kind == "passage" and h.passage]
+        hits = sorted(hits, key=lambda h: -float(h.score))[:10]
+        P = []
+        for h in hits:
+            vid = h.passage.source_id.split(":", 1)[1]
+            nm = name.get(vid) or vid.split("@")[0].replace("_", " ")
+            P.append(f"[{nm} label, version {vid.split('@')[-1]}] {h.passage.text}")
+        return P, time.perf_counter() - t0
+
+    def one(q):
+        P, lat = ctx(q)
+        numbered = "\n\n".join(f"[{i+1}] {p}" for i, p in enumerate(P))
+        t0 = time.perf_counter()
+        ans, meta = chat([{"role": "system", "content": PROMPT},
+                          {"role": "user", "content": f"Passages:\n{numbered}\n\nQuestion: {q['question']}"}])
+        return {"qid": q["qid"], "kind": q["kind"], "arm": "graph_norel", "n_ctx": len(P), "answer": ans,
+                "retrieve_s": round(lat, 3), "answer_s": round(time.perf_counter() - t0, 3), **meta}
+
+    with cf.ThreadPoolExecutor(8) as ex, open(out, "w", encoding="utf-8") as f:
+        for rec in ex.map(one, qs):
+            f.write(json.dumps(rec) + "\n")
+    print("wrote", out)
+
+
 def _names():
     V = _versions()
     return sorted({vs[-1].drug_name for vs in V.values()}, key=len, reverse=True)
@@ -190,11 +233,18 @@ def first_count(ans):
 def grade(v1=False):
     """v2 (current) uses norm(); v1 is the first grading, kept as graded_v1.jsonl / score_v1.txt."""
     out = RUN / ("graded_v1.jsonl" if v1 else "graded.jsonl")
+    _grade_file(RUN / "answers.jsonl", out)
+    if not v1 and (RUN / "answers_ablation.jsonl").exists():
+        _grade_file(RUN / "answers_ablation.jsonl", RUN / "graded_ablation.jsonl")
+    table(out)
+
+
+def _grade_file(src, out):
     if not out.exists():
         names = _names()
         gold = {q["qid"]: q for q in load_sealed()}
         with open(out, "w", encoding="utf-8") as f:
-            for l in open(RUN / "answers.jsonl", encoding="utf-8"):
+            for l in open(src, encoding="utf-8"):
                 r = json.loads(l); q = gold[r["qid"]]
                 if q["kind"] == "count_year":
                     c = first_count(r["answer"])
@@ -205,18 +255,19 @@ def grade(v1=False):
                     p = tp / len(got) if got else 0.0; rc = tp / len(g)
                     r.update(pred=sorted(got), correct=got == g, f1=round(2 * p * rc / (p + rc), 4) if tp else 0.0)
                 f.write(json.dumps(r) + "\n")
-    table(out)
 
 
 def table(graded=None):
     from score import mcnemar
     graded = Path(graded or RUN / "graded.jsonl")
     rows = [json.loads(l) for l in open(graded, encoding="utf-8")]
+    if graded.name == "graded.jsonl" and (RUN / "graded_ablation.jsonl").exists():
+        rows += [json.loads(l) for l in open(RUN / "graded_ablation.jsonl", encoding="utf-8")]
     kinds = ["which_year", "count_year", "which_month", "which_class"]
     nq = len({r["qid"] for r in rows})
     L = [f"Sealed counting test: {nq} questions ({HASHF.read_text().split()[0][:12]}), mechanical grading",
          "exact = the answer names exactly the gold drugs (or gives the gold count); F1 = partial credit on drug lists",
-         f"{'system':<10} {'exact':>6} {'F1':>6} " + " ".join(f"{k:>11}" for k in kinds) + f" {'$/1k q':>8} {'p50 s':>6}"]
+         f"{'system':<11} {'exact':>6} {'F1':>6} " + " ".join(f"{k:>11}" for k in kinds) + f" {'$/1k q':>8} {'p50 s':>6}"]
     for a in ARMS:
         R = [r for r in rows if r["arm"] == a]
         if not R:
@@ -229,7 +280,7 @@ def table(graded=None):
             per.append(f"{100 * sum(r['correct'] for r in K) / len(K):11.1f}" if K else f"{'-':>11}")
         cost = 1000 * sum(r.get("cost_usd") or 0 for r in R) / len(R)
         lat = sorted((r.get("retrieve_s") or 0) + r["answer_s"] for r in R)[len(R) // 2]
-        L.append(f"{a:<10} {ex:6.1f} {f1:6.1f} " + " ".join(per) + f" {cost:8.4f} {lat:6.2f}")
+        L.append(f"{a:<11} {ex:6.1f} {f1:6.1f} " + " ".join(per) + f" {cost:8.4f} {lat:6.2f}")
     g = {r["qid"]: r["correct"] for r in rows if r["arm"] == "graph"}
     for a in ARMS[:-1]:
         o = {r["qid"]: r["correct"] for r in rows if r["arm"] == a}
@@ -238,6 +289,8 @@ def table(graded=None):
             b = sum(g[i] and not o[i] for i in ids); c = sum(o[i] and not g[i] for i in ids)
             L.append(f"graph vs {a}: graph-only correct {b}, {a}-only correct {c}, McNemar p = {mcnemar([g[i] for i in ids], [o[i] for i in ids]):.2g}")
     L.append("ref_all is a reference (every change list pasted in), not a retrieval system.")
+    if any(r["arm"] == "graph_norel" for r in rows):
+        L.append("graph_norel is an ablation added after the first run: the same graph read by SelfGraph search() without its relations.")
     if graded.name == "graded_v1.jsonl":
         L.insert(0, "FIRST GRADING (v1): its name matcher missed U+202F spaces and 'A, B, and C' names; superseded by score.txt")
     (RUN / ("score_v1.txt" if graded.name == "graded_v1.jsonl" else "score.txt")).write_text("\n".join(L) + "\n", encoding="utf-8")
@@ -249,4 +302,4 @@ if __name__ == "__main__":
     if cmd == "table" and len(sys.argv) > 2:
         table(RUN / sys.argv[2])
     else:
-        {"build": build, "answer": answer, "grade": grade, "table": table}[cmd]()
+        {"build": build, "answer": answer, "ablate": ablate, "grade": grade, "table": table}[cmd]()
