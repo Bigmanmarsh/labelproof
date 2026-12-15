@@ -341,6 +341,15 @@ async function proof() {
   try { const h = await api("/api/health"); $("#health").innerHTML = `Graph store: <b>${esc(h.store)}</b> · ready: ${h.ready} · AI answers: ${h.llm?"on":"off"}`; }
   catch (e) { $("#health").textContent = "unreachable"; }
 }
+
+// Shareable links that open straight on a result: ?q=…&asof=YYYY-MM-DD, ?watch=drug,drug, ?library=…, ?changes=drug
+(() => {
+  const p = new URLSearchParams(location.search), go = (t, f) => { location.hash = t; tab(t); f(); };
+  if (p.get("q")) go("ask", () => { $("#q").value = p.get("q"); if (p.get("asof")) $("#asof").value = p.get("asof"); ask(); });
+  else if (p.get("watch")) go("watch", () => { $("#watchMeds").value = p.get("watch"); $("#watchForm").requestSubmit(); });
+  else if (p.get("library")) go("watch", () => { $("#feedQ").value = p.get("library"); $("#feedForm").requestSubmit(); });
+  else if (p.get("changes")) go("changes", () => { $("#chgDrug").value = p.get("changes"); changes(); });
+})();
 </script>
 </body>
 </html>
