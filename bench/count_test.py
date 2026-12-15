@@ -182,8 +182,12 @@ def ablate():
             P.append(f"[{nm} label, version {vid.split('@')[-1]}] {h.passage.text}")
         return P, time.perf_counter() - t0
 
+    C = {}
+    for q in qs:  # graph searches one at a time (the local graph files are not safe to search from many threads)
+        C[q["qid"]] = ctx(q)
+
     def one(q):
-        P, lat = ctx(q)
+        P, lat = C[q["qid"]]
         numbered = "\n\n".join(f"[{i+1}] {p}" for i, p in enumerate(P))
         t0 = time.perf_counter()
         ans, meta = chat([{"role": "system", "content": PROMPT},
