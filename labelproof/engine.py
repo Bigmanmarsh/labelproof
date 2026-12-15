@@ -287,3 +287,80 @@ def donate_check(engine, name):
     d = json.loads(DEFERRAL.read_text())
     out["source"], out["url"], out["notice"] = d["source"], d["url"], d["notice"]
     return out
+
+
+def _all_rels(g, **kw):
+    """Every relation matching kw, following SelfGraph's page cursor (pages default to 50)."""
+    out, cur = [], None
+    while True:
+        p = g.relations.list(limit=500, cursor=cur, **kw)
+        out += getattr(p, "items", p)
+        cur = getattr(p, "next_cursor", None)
+        if not cur:
+            return out
+
+
+_MONTHS = {m.lower(): i for i, m in enumerate(
+    "January February March April May June July August September October November December".split(), 1)}
+
+
+def feed_query(graphs, question):
+    """Read a change-feed question into filters: a section name, a month or year, and a drug class known to the graph."""
+    from .labels import SECTION_NAMES
+    q = question.lower()
+    sec = max((n for n, s in SECTION_NAMES.items() if s.lower() in q), key=lambda n: len(SECTION_NAMES[n]), default=None)
+    m = re.search(r"\b(" + "|".join(_MONTHS) + r")\s+((?:19|20)\d{2})\b", q)
+    period = f"{m.group(2)}-{_MONTHS[m.group(1)]:02d}" if m else (re.search(r"\b(?:19|20)\d{2}\b", q) or [None])[0]
+    classes = {e for g in graphs for e in _class_names(g)}
+    cls = max((c for c in classes if c.lower() in q), key=len, default=None)
+    return {"section": sec, "period": period, "drug_class": cls}
+
+
+def _class_names(g):
+    names = {}
+    for r in _all_rels(g, type="IN_CLASS"):
+        if r.to_entity not in names:
+            e = g.entities.get(r.to_entity)
+            names[r.to_entity] = e.name if e else r.to_entity
+    return names.values()
+
+
+def change_feed(graphs, section=None, period=None, drug_class=None):
+    """Every label change the FDA lists, across ALL labels, from CHANGED relations: filter by section number,
+    'YYYY' or 'YYYY-MM', and drug class. Returns rows plus numbered context lines that show what was counted."""
+    from .labels import SECTION_NAMES
+    sec_of = {t.lower(): n for n, (t, _) in SECTION_TYPES.items()}
+    rows = []
+    for g in graphs:
+        in_class = None
+        if drug_class:
+            in_class = set()
+            for r in _all_rels(g, type="IN_CLASS"):
+                e = g.entities.get(r.to_entity)
+                if e and e.name.lower() == drug_class.lower():
+                    in_class.add(r.from_entity)
+        names = {}
+        for r in _all_rels(g, type="CHANGED"):
+            num = sec_of.get(r.to_entity.split(":")[0])
+            date_ = r.properties.get("date") or ""
+            if section and num != section:
+                continue
+            if period and not date_.startswith(period):
+                continue
+            drug = "drug:" + r.from_entity.split(":", 1)[1].rsplit("-", 3)[0]
+            if in_class is not None and drug not in in_class:
+                continue
+            if r.from_entity not in names:
+                e = g.entities.get(r.from_entity)
+                names[r.from_entity] = e.name.rsplit(" label ", 1)[0] if e else drug
+            rows.append({"drug": names[r.from_entity], "section": num, "section_name": SECTION_NAMES.get(num, num),
+                         "date": date_, "removed": bool(r.properties.get("removed")), "label_version": r.from_entity})
+    rows.sort(key=lambda x: (x["drug"].lower(), x["date"], x["section"] or ""))
+    drugs = sorted({r["drug"] for r in rows}, key=str.lower)
+    filt = ", ".join(f for f in [section and f"section {section} {SECTION_NAMES.get(section, '')}", period and f"dated {period}",
+                                 drug_class and f"class {drug_class}"] if f) or "no filter"
+    ctx = [f"LabelProof change feed over every label in the library ({filt}): {len(drugs)} drugs match: "
+           + (", ".join(drugs) if drugs else "none") + "."]
+    ctx += [f"[{r['drug']} label] Recent Major Change: {r['section_name']} (section {r['section']})"
+            f"{' removed' if r['removed'] else ''}, dated {r['date']}" for r in rows]
+    return {"filters": {"section": section, "period": period, "drug_class": drug_class}, "drugs": drugs, "rows": rows, "context": ctx}
