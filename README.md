@@ -11,6 +11,24 @@
 | FDARxBench held-out test, 14,552 questions | **Tie**: 80.3% vs 80.1% (p = 0.34), 13% cheaper; reported as is, not rerun |
 | Rerun every number | `make eval`: about a minute, no API key |
 
+## How this meets the brief
+
+| The brief asks for | Where it is |
+|---|---|
+| HydraDB as the graph DB | The live engine runs the official `ghcr.io/hydra-db/hydradb:0.5.0` binary (`space/space_app.py`), checkable at [`/lp/api/health`](https://bigmanmarsh-labelproof.hf.space/lp/api/health) (`"store": "HydraDBStore"`) |
+| SelfGraph turns text into the graph | `labelproof/graph.py`: `insert.text` with markdown chunking and facts, schema ontology, supersede by `event_time`. `labelproof/engine.py`: `search`, `check_answerable`, `retrieve`, `check_citations` |
+| An industry, and the tool a professional would trust | Medical: pharmacists checking a drug label before dispensing. Every answer quotes the label line, the version and its date |
+| Every answer shows its path and its sources | "Why this answer" on every response: drug → label version → sections → numbered passages. Try [orlistat in pregnancy today](https://labelproof-taupe.vercel.app/?q=Is%20orlistat%20contraindicated%20in%20pregnancy%3F) and [the same question as of 2025](https://labelproof-taupe.vercel.app/?q=Is%20orlistat%20contraindicated%20in%20pregnancy%3F&asof=2025-01-01) |
+| A graph doing work a vector index couldn't | Label Watch counts changes across every label from `CHANGED` relations: [which drugs changed their warnings in 2026?](https://labelproof-taupe.vercel.app/?library=Which%20drugs%20changed%20their%20Warnings%20and%20Precautions%20section%20in%202026%3F), or [watch orlistat, Invokana and celecoxib](https://labelproof-taupe.vercel.app/?watch=orlistat,%20Invokana,%20celecoxib). Counting test: 88.9% vs 59.6% |
+| Public benchmark with real documents, gold answers and a test split | FDARxBench (700 FDA labels, 17,207 gold answers). It has no official split, so ours is label-stratified and picked on metadata only ([SPLIT.md](SPLIT.md), hashes in `splits/`). Plus two sealed tests built mechanically from the FDA's own 2026 change lists |
+| Beat vector RAG on the same text with the same LLM | Sealed answer test 55.7 vs 26.4 (+29.4, p = 1e-9), and 54.2 vs 39.8 (+14.4) against the strongest RAG we could build. Counting test 88.9 vs 59.6 (+29.3, p = 2e-6). FDARxBench: a tie, 80.3 vs 80.1, reported as is |
+| Accuracy, cost and latency per question | Every results table below has all three |
+| `make eval` reruns every number | `make eval`: about a minute, no API key, re-scores every saved answer in `bench/runs/` |
+| Who needs it, and would they pay | [Who pays](#who-pays) |
+| Deployed product, open source, videos | [labelproof-taupe.vercel.app](https://labelproof-taupe.vercel.app) · Apache-2.0 · [Loom walkthrough](https://www.loom.com/share/7f03ec06c04441ec84f50459168b9144) · [launch video](https://x.com/Mxrshxll_on_X/status/2132750825747366067) |
+
+LLM: `openai/gpt-oss-20b` for every system (OpenRouter or NanoGPT); judge `openai/gpt-oss-120b`.
+
 > Orlistat's label said it was **contraindicated in pregnancy**. In September 2026 that line was **removed**.
 > Plain search over label text still ranks the old sentence first (BM25 7.45 vs 3.95).
 > LabelProof walks Drug → current label version → Contraindications and answers from the 2026 text, with the date it changed.
@@ -152,19 +170,13 @@ python bench/count_test.py table     # the sealed counting test, from saved answ
 
 `bench/` is the harness: `run.py` (both arms), `score.py` (metrics, CIs, McNemar, judge cache), `runs/` (recorded outputs).
 
-## Judges' checklist
+## Who pays
 
-| Asked for | Where |
-|---|---|
-| HydraDB ≥ 0.5.0 as the graph store | Live engine runs the official `ghcr.io/hydra-db/hydradb:0.5.0` binary (`space/space_app.py`; `Dockerfile` + `start.sh` for Docker hosts); live `/lp/api/health` |
-| SelfGraph turns text into the graph | `labelproof/graph.py` (insert.text with markdown chunking + facts, schema ontology, supersede), `engine.py` (search, check_answerable, retrieve, check_citations) |
-| Public benchmark, real documents, gold answers | FDARxBench (above) |
-| Beats vector RAG, same text, same LLM | Sealed label-change test, answers: **55.7 vs 26.4** (+29.4, p = 1e-9); vs the strongest RAG we could build, 54.2 vs 39.8 (+14.4, p = 0.001). Sealed counting test (every label at once): **88.9 vs 59.6** (+29.3, p = 2e-6). FDARxBench (single version): a tie on accuracy, 13% cheaper, refusals 4.5× cheaper. All tables above |
-| Accuracy, cost, latency per question; `make eval` | `bench/`, `Makefile` |
-| Deployed product people can use | https://labelproof-taupe.vercel.app (site on Vercel, engine on a free Hugging Face Space) |
-| Open source | Apache-2.0 |
+- **Pharmacies and pharmacy chains first.** A dispensing check costs far less than one error. About **$29 per pharmacy per month** for Label Watch alerts on the drugs they stock, plus cited answers.
+- **Drug-information and clinical-software vendors** through an API, at about **$0.002 per answer**. Our LLM cost is about $0.00005 per question, so the margin holds.
+- **Students and patients** use the free tier, which is also how pharmacists hear about it.
 
-LLM: `openai/gpt-oss-20b` for both arms (OpenRouter or NanoGPT, whichever key is in `.env`); judge `openai/gpt-oss-120b`.
+We showed it to pharmacy students (the founder is an optometry student). Their reaction: it would take a lot of the worry out of checking for outdated or wrong label information.
 
 ## Limits (honest)
 
