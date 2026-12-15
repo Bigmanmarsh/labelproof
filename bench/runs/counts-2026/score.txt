@@ -1,13 +1,16 @@
 Sealed counting test: 99 questions (7a24322f481c), mechanical grading
 exact = the answer names exactly the gold drugs (or gives the gold count); F1 = partial credit on drug lists
-system      exact     F1  which_year  count_year which_month which_class   $/1k q  p50 s
-rag          59.6   69.9        52.4        57.1        65.5         0.0   0.0296   2.28
-rag_wide     45.5   57.9        23.8        38.1        58.2         0.0   0.0864   3.50
-rag_rmc      50.5   62.4        47.6        42.9        56.4         0.0   0.0339   2.47
-ref_all      36.4   45.3        38.1        23.8        41.8         0.0   0.0856   3.84
-graph        88.9   93.4        85.7        85.7        90.9       100.0   0.0204   2.92
+system       exact     F1  which_year  count_year which_month which_class   $/1k q  p50 s
+rag           59.6   69.9        52.4        57.1        65.5         0.0   0.0296   2.28
+rag_wide      45.5   57.9        23.8        38.1        58.2         0.0   0.0864   3.50
+rag_rmc       50.5   62.4        47.6        42.9        56.4         0.0   0.0339   2.47
+ref_all       36.4   45.3        38.1        23.8        41.8         0.0   0.0856   3.84
+graph_norel    0.0    0.0         0.0         0.0         0.0         0.0   0.1012  92.66
+graph         88.9   93.4        85.7        85.7        90.9       100.0   0.0204   2.92
 graph vs rag: graph-only correct 34, rag-only correct 5, McNemar p = 2.4e-06
 graph vs rag_wide: graph-only correct 47, rag_wide-only correct 4, McNemar p = 2.4e-10
 graph vs rag_rmc: graph-only correct 42, rag_rmc-only correct 4, McNemar p = 5.1e-09
 graph vs ref_all: graph-only correct 55, ref_all-only correct 3, McNemar p = 2.3e-13
+graph vs graph_norel: graph-only correct 88, graph_norel-only correct 0, McNemar p = 6.5e-27
 ref_all is a reference (every change list pasted in), not a retrieval system.
+graph_norel is an ablation added after the first run: the same graph read by SelfGraph search() without its relations.

@@ -7,7 +7,7 @@
 | At a glance | Result (same LLM and prompt for every system) |
 |---|---|
 | Sealed label-change test, 201 questions | **55.7%** vs 26.4% vector RAG (+29.4, p = 1e-9); vs strongest RAG 54.2% vs 39.8% (+14.4, p = 0.001) |
-| Sealed counting test, 99 questions, graded by code | **88.9%** vs 59.6% vector RAG (+29.3, p = 2e-6); top-30 RAG 45.5%; every change list pasted in 36.4% |
+| Sealed counting test, 99 questions, graded by code | **88.9%** vs 59.6% vector RAG (+29.3, p = 2e-6); top-30 RAG 45.5%; every change list pasted in 36.4%; same graph with relations removed 0% |
 | FDARxBench held-out test, 14,552 questions | **Tie**: 80.3% vs 80.1% (p = 0.34), 13% cheaper; reported as is, not rerun |
 | Rerun every number | `make eval`: about a minute, no API key |
 
@@ -97,9 +97,11 @@ Every system's passages go to the same LLM (`openai/gpt-oss-20b`) with the same 
 | Same, top 30 (5× the passages) | 45.5 | 57.9 | 23.8 | 38.1 | 58.2 | 0.0 | 0.086 | 3.50 |
 | RAG over the change lists only, top 10 | 50.5 | 62.4 | 47.6 | 42.9 | 56.4 | 0.0 | 0.034 | 2.47 |
 | Reference: all 43 change lists pasted into the prompt | 36.4 | 45.3 | 38.1 | 23.8 | 41.8 | 0.0 | 0.086 | 3.84 |
+| Ablation: the same graph with its relations removed (SelfGraph `search()` over its passages, top 10, every version dated) | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.101 | 92.7* |
 | **LabelProof graph** (`engine.change_feed` over `CHANGED` relations) | **88.9** | **93.4** | **85.7** | **85.7** | **90.9** | **100** | **0.020** | 2.92 |
 
 - **Graph vs the best RAG: +29.3** (95% paired bootstrap CI +18.2 to +40.4), graph-only correct 34, RAG-only 5, McNemar p = 2.4e-6. vs top-30 RAG +43.4 (p = 2e-10); vs change-lists RAG +38.4 (p = 5e-9); vs everything pasted in +52.5 (p = 2e-13).
+- **Ablation, relations removed (added 15 Dec, after the first run; code committed before it ran, run once, graded by the same code):** the same HydraDB/SelfGraph graph, read with SelfGraph's own `search()` and no `CHANGED`, `HAS_LABEL` or `IN_CLASS` relations, scores **0 of 99**. Search finds passages that mention "adverse reactions" and "2021", but not which labels *list a change*, so the model says "not found" on 87 questions and guesses wrong on 12. Graph-only correct 88, ablation-only 0, McNemar p = 7e-27. The gain comes from the relations, not from putting text in a graph. (*Its latency is local CPU search over four shards, not comparable.) Answers: `answers_ablation.jsonl`, `graded_ablation.jsonl`.
 - More text makes RAG worse, not better: the answer model can't reliably filter and count across dozens of passages. The graph hands it the counted rows ("11 drugs match: …"), the way a database would.
 - **Disclosed, so you can discount it:** we chose this kind of question *after* seeing that the field's biggest gaps come from counting across records. The gold comes from the same FDA lists the graph's `CHANGED` relations are built from, so the graph partly reads its own answer key; what this measures is gathering and counting facts spread over 43 labels, which top-k retrieval can't see whole. The graph still misses 11. A main cause, found after grading: 8 of the 75 listed changes hit a section that the same label lists twice with different dates, and our build keeps one `CHANGED` edge per label version and section (SelfGraph's supersede keeps the latest date), so the earlier date is lost. That's a modelling bug of ours, logged and **not** fixed before this run; fixing it now would be tuning on the test.
 - **Grader fix, both published:** the first grading (`score_v1.txt`, graph 81.8 vs RAG 57.6) missed names the LLM wrote with U+202F spaces or as "A, B, and C". `norm()` in `bench/count_test.py` fixes the matcher for every system; no answer was changed or re-generated. `make eval` rebuilds both tables with no key.
