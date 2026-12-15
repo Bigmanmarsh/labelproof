@@ -140,10 +140,10 @@ Held-out **test**, run once after the config was frozen (commit "Freeze config b
 | Vector RAG built once (benchmark text) | 26.4 | 0.0 | 79.1 | 0.0 | 33.3% |
 | Vector RAG, both versions in one index | 18.4 | 19.4 | 0.0 | 35.8 | 34.1% |
 | **Strong RAG + date filter** | 52.7 | **79.1** | **79.1** | 0.0 | 0.0% |
-| **LabelProof graph** (final setting) | **81.6** | **79.1** | **82.1** | **83.6** | 0.0% |
-| LabelProof graph, run 1 (earlier route setting) | 74.1 | 76.1 | 74.6 | 71.6 | 0.0% |
+| **LabelProof graph, first run (the official result)** | **74.1** | 76.1 | 74.6 | **71.6** | 0.0% |
+| LabelProof graph, second run after a route setting was changed (not counted) | 81.6 | 79.1 | 82.1 | 83.6 | 0.0% |
 
-Honest notes: the date-filter RAG matches the graph on single-date questions; the graph's edge is **what changed**, because its `CHANGED` edges say which versions changed which section, so it reads that section in both (two lookups). The final route setting was chosen on dev halves only (`bench/runs/tune_route.json`); both runs are published. Answer accuracy on this test is in the headline section above.
+Honest notes: the date-filter RAG matches the graph on single-date questions; the graph's edge is **what changed**, because its `CHANGED` edges say which versions changed which section, so it reads that section in both (two lookups). We count the **first run**. After it, we changed one route setting, chosen on dev questions only, and ran this test a second time; that second run is shown so nothing is hidden, but it is **not** our result, because a test run after a change is no longer held out (`bench/runs/tune_route.json`). The answer test below used that later setting and was run once.
 
 ### Dev (practice) results so far, retrieval, free
 
