@@ -2,7 +2,7 @@
 
 **Ask about any medicine. Get the exact line from its official FDA label: the label in force today, what changed, and "the label doesn't say" instead of a guess.**
 
-**Live: https://labelproof-taupe.vercel.app** · Engine (HydraDB 0.5.0 + SelfGraph): [Hugging Face Space](https://huggingface.co/spaces/Bigmanmarsh/labelproof), API `https://bigmanmarsh-labelproof.hf.space/lp/api/health` · Walkthrough video: _(Loom)_ · Launch video: _(link)_
+**Live: https://labelproof-taupe.vercel.app** · Engine (HydraDB 0.5.0 + SelfGraph): [Hugging Face Space](https://huggingface.co/spaces/Bigmanmarsh/labelproof), API `https://bigmanmarsh-labelproof.hf.space/lp/api/health` · Walkthrough video: [Loom](https://www.loom.com/share/7f03ec06c04441ec84f50459168b9144)
 
 > Orlistat's label said it was **contraindicated in pregnancy**. In September 2026 that line was **removed**.
 > Plain search over label text still ranks the old sentence first (BM25 7.45 vs 3.95).
