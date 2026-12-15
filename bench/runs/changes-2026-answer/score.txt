@@ -1,0 +1,9 @@
+Sealed label-change test, ANSWER accuracy: 201 questions (f77ae41289c9), answers openai/gpt-oss-20b, judge openai/gpt-oss-120b
+CORRECT = answer backed by the label version in force for the question, nothing presented from the other version
+system         all  current  as_of  change  declined   $/1k q  p50 s
+rag_stale     22.9     35.8   32.8     0.0     50.2%   0.0542   2.24
+rag_mixed     26.4     49.3   26.9     3.0     39.8%   0.0354   2.55
+rag_filter    25.4     38.8   35.8     1.5     44.3%   0.0368   2.51
+graph         55.7     46.3   35.8    85.1     24.9%   0.0421   2.38
+graph vs rag_filter: graph-only correct 77, rag_filter-only correct 16, McNemar p = 9.6e-11
+graph vs rag_mixed: graph-only correct 78, rag_mixed-only correct 19, McNemar p = 1.2e-09
