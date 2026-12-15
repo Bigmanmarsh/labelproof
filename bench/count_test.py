@@ -159,18 +159,27 @@ def _names():
     return sorted({vs[-1].drug_name for vs in V.values()}, key=len, reverse=True)
 
 
+def norm(t):
+    """Grader fix v2 (published with v1): the LLM writes U+202F/U+00A0 spaces and U+2011 hyphens, and lists a
+    multi-ingredient name as 'A, B, and C'. Both sides are normalized the same way; answers are never changed."""
+    t = re.sub(r"[\u00a0\u2007\u202f\u2009\u200a]", " ", t)
+    t = re.sub(r"[\u2010\u2011\u2012\u2013\u2014]", "-", t)
+    t = re.sub(r",?\s+and\s+", ", ", t.lower())
+    return re.sub(r"\s+", " ", t)
+
+
 def found_names(ans, names):
-    low, hit = ans.lower(), set()
+    low, hit = norm(ans), set()
     for n in names:  # longest first; a name inside a longer matched name is not counted twice
-        m = re.search(r"(?<![a-z0-9])" + re.escape(n.lower()) + r"(?![a-z0-9])", low)
+        m = re.search(r"(?<![a-z0-9])" + re.escape(norm(n)) + r"(?![a-z0-9])", low)
         if m:
             hit.add(n)
-            low = low[:m.start()] + " " * len(n) + low[m.end():]
+            low = low[:m.start()] + " " * (m.end() - m.start()) + low[m.end():]
     return hit
 
 
 def first_count(ans):
-    s = re.sub(r"\[\d+\]", " ", ans)
+    s = re.sub(r"\[\d+\]", " ", norm(ans))
     for m in re.finditer(r"(?<![\d.\-/])(\d{1,3})(?![\d.\-/])", s):
         return int(m.group(1))
     words = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
@@ -178,8 +187,9 @@ def first_count(ans):
     return words[m.group(1)] if m else None
 
 
-def grade():
-    out = RUN / "graded.jsonl"
+def grade(v1=False):
+    """v2 (current) uses norm(); v1 is the first grading, kept as graded_v1.jsonl / score_v1.txt."""
+    out = RUN / ("graded_v1.jsonl" if v1 else "graded.jsonl")
     if not out.exists():
         names = _names()
         gold = {q["qid"]: q for q in load_sealed()}
@@ -195,12 +205,13 @@ def grade():
                     p = tp / len(got) if got else 0.0; rc = tp / len(g)
                     r.update(pred=sorted(got), correct=got == g, f1=round(2 * p * rc / (p + rc), 4) if tp else 0.0)
                 f.write(json.dumps(r) + "\n")
-    table()
+    table(out)
 
 
-def table():
+def table(graded=None):
     from score import mcnemar
-    rows = [json.loads(l) for l in open(RUN / "graded.jsonl", encoding="utf-8")]
+    graded = Path(graded or RUN / "graded.jsonl")
+    rows = [json.loads(l) for l in open(graded, encoding="utf-8")]
     kinds = ["which_year", "count_year", "which_month", "which_class"]
     nq = len({r["qid"] for r in rows})
     L = [f"Sealed counting test: {nq} questions ({HASHF.read_text().split()[0][:12]}), mechanical grading",
@@ -227,9 +238,15 @@ def table():
             b = sum(g[i] and not o[i] for i in ids); c = sum(o[i] and not g[i] for i in ids)
             L.append(f"graph vs {a}: graph-only correct {b}, {a}-only correct {c}, McNemar p = {mcnemar([g[i] for i in ids], [o[i] for i in ids]):.2g}")
     L.append("ref_all is a reference (every change list pasted in), not a retrieval system.")
-    (RUN / "score.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    if graded.name == "graded_v1.jsonl":
+        L.insert(0, "FIRST GRADING (v1): its name matcher missed U+202F spaces and 'A, B, and C' names; superseded by score.txt")
+    (RUN / ("score_v1.txt" if graded.name == "graded_v1.jsonl" else "score.txt")).write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
 
 if __name__ == "__main__":
-    {"build": build, "answer": answer, "grade": grade, "table": table}[sys.argv[1]]()
+    cmd = sys.argv[1]
+    if cmd == "table" and len(sys.argv) > 2:
+        table(RUN / sys.argv[2])
+    else:
+        {"build": build, "answer": answer, "grade": grade, "table": table}[cmd]()

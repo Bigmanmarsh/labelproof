@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from labelproof import graph as G, labels
 from labelproof.hybrid import Hybrid
-from labelproof.engine import Engine, changes_for, compare_section, check_meds, donate_check
+from labelproof.engine import Engine, changes_for, compare_section, check_meds, donate_check, change_feed, feed_query
 
 ROOT = Path(__file__).resolve().parent
 graphs = G.open_graphs()
@@ -138,6 +138,43 @@ def meds(body: Meds):
 def donate(drug: str):
     if not 2 < len(drug) < 80: raise HTTPException(400, "medicine name, 3-80 characters")
     return donate_check(engine, drug)
+
+
+_FEED = {}
+
+
+def _feed_all():
+    # The change list is fixed for a build, and the graph client takes one call at a time: read it once, then filter here.
+    if "all" not in _FEED:
+        _FEED["all"] = change_feed(graphs)["rows"]
+    return _FEED["all"]
+
+
+@app.get("/api/feed")
+def feed(q: str = "", section: str = "", period: str = "", drug_class: str = ""):
+    """Label changes across every label: by a plain question ("which drugs changed their warnings in 2026?") or filters."""
+    f = feed_query(graphs, q[:200]) if q.strip() else {"section": section or None, "period": period or None,
+                                                       "drug_class": drug_class or None}
+    if f["drug_class"]:
+        return change_feed(graphs, **f)
+    rows = [r for r in _feed_all() if (not f["section"] or r["section"] == f["section"])
+            and (not f["period"] or r["date"].startswith(f["period"]))]
+    return {"filters": f, "drugs": sorted({r["drug"] for r in rows}, key=str.lower), "rows": rows}
+
+
+class Watch(BaseModel):
+    drugs: list[str] = Field(min_length=1, max_length=20)
+
+
+@app.post("/api/watch")
+def watch(body: Watch):
+    """Label Watch: for each medicine someone takes, every change the FDA lists on its current label."""
+    rows, out = _feed_all(), []
+    for n in body.drugs:
+        n = n.strip()[:80]
+        d = engine.drug(n, exact=True) if len(n) > 2 else None
+        out.append({"asked": n, "drug": d, "changes": [r for r in rows if r["drug_id"] == d] if d else []})
+    return {"medicines": out, "source": "Recent Major Changes on each current FDA label (openFDA, 2026)"}
 
 
 if (ROOT / "public").exists():

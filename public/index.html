@@ -62,6 +62,7 @@
   <nav>
     <a href="#ask" class="on" data-tab="ask">Ask a label</a>
     <a href="#meds" data-tab="meds">Check my medicines</a>
+    <a href="#watch" data-tab="watch">Label Watch</a>
     <a href="#changes" data-tab="changes">What changed</a>
     <a href="#donate" data-tab="donate">Can I donate blood?</a>
     <a href="#proof" data-tab="proof">Proof</a>
@@ -96,6 +97,18 @@
       <div class="chips" id="medsExamples"></div>
     </div>
     <div id="medsResult"></div>
+  </section>
+
+  <section id="tab-watch" class="hide">
+    <h1>Label Watch: did any of my medicines' labels change?</h1>
+    <p class="sub">Type the medicines you take or prescribe. LabelProof reads every change the FDA lists on each current label, across the whole library at once, and shows what changed and when. You can also ask about the whole library, like “which drugs changed their warnings in 2026?”</p>
+    <div class="card">
+      <form id="watchForm" class="row"><input type="text" id="watchMeds" placeholder="e.g. orlistat, Invokana, celecoxib"><button>Watch</button></form>
+      <div class="chips" id="watchExamples"></div>
+      <form id="feedForm" class="row" style="margin-top:12px"><input type="text" id="feedQ" placeholder="e.g. Which drugs changed their Dosage and Administration section in May 2026?"><button>Ask the library</button></form>
+      <div class="chips" id="feedExamples"></div>
+    </div>
+    <div id="watchResult"></div>
   </section>
 
   <section id="tab-changes" class="hide">
@@ -252,6 +265,37 @@ $("#medsForm").onsubmit = async ev => {
     if (missing.length) html += `<p class="warn"><b>Not checked:</b> ${missing.map(esc).join(", ")} ${missing.length>1?"are":"is"} not among the 704 labels LabelProof holds, so ${missing.length>1?"their":"its"} interactions were not checked at all. Ask a pharmacist about ${missing.length>1?"them":"it"}.</p>`;
     $("#medsResult").innerHTML = html + `</div>`;
   } catch (e) { if (!stale("meds", n)) $("#medsResult").innerHTML = `<div class="card bad">${esc(e.message)}</div>`; }
+};
+
+
+const chgRow = c => `<li><b>${esc(c.section_name)}</b> (section ${esc(c.section)})${c.removed?" — text removed":""}, dated ${esc(c.date)}</li>`;
+$("#watchExamples").innerHTML = ["orlistat, Invokana, celecoxib", "Venclexta, Stivarga, Thalomid", "metformin, Zydelig"].map(e => `<span class="chip">${e}</span>`).join("");
+$("#watchExamples").onclick = e => { if (e.target.classList.contains("chip")) { $("#watchMeds").value = e.target.textContent; $("#watchForm").requestSubmit(); } };
+$("#feedExamples").innerHTML = ["Which drugs changed their Warnings and Precautions section in 2026?", "Which drugs changed their Indications and Usage section in 2025?", "Which Kinase Inhibitor drugs have any change listed?"].map(e => `<span class="chip">${e}</span>`).join("");
+$("#feedExamples").onclick = e => { if (e.target.classList.contains("chip")) { $("#feedQ").value = e.target.textContent; $("#feedForm").requestSubmit(); } };
+$("#watchForm").onsubmit = async ev => {
+  ev.preventDefault(); const list = $("#watchMeds").value.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
+  if (!list.length) { $("#watchResult").innerHTML = `<div class="card">Enter at least one medicine.</div>`; return; }
+  if (list.length > 20) { $("#watchResult").innerHTML = `<div class="card">Please enter at most 20 medicines.</div>`; return; }
+  const n = turn("watch"); $("#watchResult").innerHTML = `<div class="card muted">Reading every label's change list…</div>`;
+  try { const r = await api("/api/watch", {drugs:list}); if (stale("watch", n)) return;
+    let html = `<div class="card">` + r.medicines.map(m => !m.drug
+      ? `<div class="src"><b>${esc(m.asked)}</b>: <span class="warn">not among the 704 labels LabelProof holds, so it was not checked. Ask a pharmacist.</span></div>`
+      : `<div class="src"><b>${esc(m.drug.slice(5))}</b>: ${m.changes.length ? `${m.changes.length} change${m.changes.length>1?"s":""} listed on its current label<ul>${m.changes.map(chgRow).join("")}</ul><a href="#changes" onclick="$('#chgDrug').value='${esc(m.drug.slice(5))}';setTimeout(changes,50)">See before and after →</a>` : `no Recent Major Changes listed on its current label.`}</div>`).join("");
+    $("#watchResult").innerHTML = html + `<p class="meta">Source: ${esc(r.source)}. Not medical advice: ask a pharmacist before changing anything.</p></div>`;
+  } catch (e) { if (!stale("watch", n)) $("#watchResult").innerHTML = `<div class="card bad">${esc(e.message)}</div>`; }
+};
+$("#feedForm").onsubmit = async ev => {
+  ev.preventDefault(); const q = $("#feedQ").value.trim(); if (!q) return;
+  const n = turn("watch"); $("#watchResult").innerHTML = `<div class="card muted">Counting across every label…</div>`;
+  try { const r = await api("/api/feed?q=" + encodeURIComponent(q)); if (stale("watch", n)) return;
+    const f = r.filters, by = {};
+    r.rows.forEach(x => (by[x.drug] = by[x.drug] || []).push(x));
+    const filt = [f.section && `section ${f.section}`, f.period && `dated ${f.period}`, f.drug_class && `class ${f.drug_class}`].filter(Boolean).join(", ") || "no filter";
+    $("#watchResult").innerHTML = `<div class="card"><h3>${r.drugs.length} drug${r.drugs.length===1?"":"s"} match (${esc(filt)})</h3>` +
+      (r.drugs.length ? Object.entries(by).map(([d, cs]) => `<div class="src"><b>${esc(d)}</b><ul>${cs.map(chgRow).join("")}</ul></div>`).join("") : `<p>No label in the library lists a change that matches.</p>`) +
+      `<p class="meta">Read from the graph's CHANGED relations: every row above is one change the FDA lists on a current label.</p></div>`;
+  } catch (e) { if (!stale("watch", n)) $("#watchResult").innerHTML = `<div class="card bad">${esc(e.message)}</div>`; }
 };
 
 async function changes(ev) {

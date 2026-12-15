@@ -354,7 +354,7 @@ def change_feed(graphs, section=None, period=None, drug_class=None):
                 e = g.entities.get(r.from_entity)
                 names[r.from_entity] = e.name.rsplit(" label ", 1)[0] if e else drug
             rows.append({"drug": names[r.from_entity], "section": num, "section_name": SECTION_NAMES.get(num, num),
-                         "date": date_, "removed": bool(r.properties.get("removed")), "label_version": r.from_entity})
+                         "date": date_, "removed": bool(r.properties.get("removed")), "label_version": r.from_entity, "drug_id": drug})
     rows.sort(key=lambda x: (x["drug"].lower(), x["date"], x["section"] or ""))
     drugs = sorted({r["drug"] for r in rows}, key=str.lower)
     filt = ", ".join(f for f in [section and f"section {section} {SECTION_NAMES.get(section, '')}", period and f"dated {period}",
