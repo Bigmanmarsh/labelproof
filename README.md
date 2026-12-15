@@ -10,6 +10,8 @@
 
 159 of the 700 labels in the public FDARxBench benchmark changed in 2026 after the benchmark was made. A system that reads last year's label gives last year's medical answer.
 
+**Headline result (sealed test, answer accuracy, same LLM and prompt for every system):** on 201 questions about labels that changed in 2026, LabelProof answers **55.7%** correctly against **26.4%** for vector RAG over the same text (**+29.4 points**, 95% CI +20.4 to +37.8, McNemar p = 1e-9) and **25.4%** for RAG with a date filter (**+30.3**). Against the strongest baseline we could build, a RAG that also indexes each label's own Recent Major Changes list, the graph still wins **54.2 vs 39.8** (+14.4, CI +6.0 to +22.9, p = 0.001). On the public FDARxBench benchmark it ties strong RAG (80.3 vs 80.1) and costs 13% less. Every table is below, with the losses.
+
 ## What it does
 
 | Feature | How the graph does it (SelfGraph on HydraDB 0.5.0) |
@@ -19,6 +21,37 @@
 | **What changed** | Each label version is a node. A newer version supersedes the old `HAS_LABEL` by `event_time`. `CHANGED` edges come from the label's own "Recent Major Changes". `as_of` reads the label on any past date. |
 | **Check my medicines** | `INTERACTS_WITH` edges, one wherever a label's Interactions, Contraindications or Warnings text names another drug in the library, each carrying the sentence as evidence. |
 | **Why this answer** | Every response returns its graph path (drug, version, sections, refusal terms). |
+
+## Headline: sealed label-change test, answer accuracy
+
+`bench/sealed/changes_2026.jsonl`: 201 questions generated **mechanically** from the FDA's own *Recent Major Changes* lists for the 2026 label updates (43 labels, 67 changed sections), sealed with a sha256 (`bench/sealed/SEALED.txt`) before any system was scored. Three kinds per changed section: what the **current** label says, what the label said **on a past date**, and **what changed, and when**.
+
+Every system's passages go to the same LLM (`openai/gpt-oss-20b`) with the same answer prompt as the FDARxBench run (`bench/run.py: PROMPT`). A different model (`openai/gpt-oss-120b`) grades each answer once, against the **full text of the changed section in both label versions**: CORRECT only if everything it states is backed by the version in force for that question and nothing is presented from the other version (for "what changed", it must also describe a change consistent with the FDA's list). Answers generated once, graded once: `bench/runs/changes-2026-answer/`.
+
+| System (same LLM, same prompt) | all | current | on a date | what changed | declined | LLM $/1k q | p50 s |
+|---|---|---|---|---|---|---|---|
+| Vector RAG built once (benchmark text) | 22.9 | 35.8 | 32.8 | 0.0 | 50.2% | 0.054 | 2.24 |
+| Vector RAG, both versions in one index | 26.4 | **49.3** | 26.9 | 3.0 | 39.8% | 0.035 | 2.55 |
+| RAG + date filter | 25.4 | 38.8 | **35.8** | 1.5 | 44.3% | 0.037 | 2.51 |
+| **LabelProof graph** | **55.7** | 46.3 | **35.8** | **85.1** | 24.9% | 0.042 | 2.38 |
+
+- **Graph vs vector RAG: +29.4 points** (95% paired bootstrap CI +20.4 to +37.8), graph-only correct 78, RAG-only correct 19, McNemar p = 1.2e-9.
+- **Graph vs RAG + date filter: +30.3** (CI +21.9 to +38.8), p = 9.6e-11.
+
+**Stronger baselines, added after we checked our own fairness.** After the first grading we found that the three RAG systems above indexed the numbered sections only, so they never saw the label's own *Recent Major Changes* list, which the graph stores as `CHANGED` relations. That would make the "what changed" column unfair, so we built two stronger RAG systems that do see it and ran them once with the same code (graph answers untouched, all graded in one batch): `bench/runs/changes-2026-answer-fair/`.
+
+| System | all | current | on a date | what changed |
+|---|---|---|---|---|
+| RAG, both versions + Recent Major Changes text in the index | 39.8 | 43.3 | 31.3 | 44.8 |
+| RAG, same, with the Recent Major Changes text **always** given (most generous) | 39.3 | 41.8 | 26.9 | 49.3 |
+| **LabelProof graph** (same answers, re-graded in this batch) | **54.2** | **46.3** | **35.8** | **80.6** |
+
+- **Graph vs the strongest RAG: +14.4** (CI +6.0 to +22.9), McNemar p = 0.0013; vs the most generous: +14.9 (CI +6.5 to +22.9), p = 0.00076.
+- The judge graded the graph's identical answers the same way 97.5% of the time across the two batches (55.7 vs 54.2).
+
+**Where the graph's win comes from, honestly:** almost all of it is **"what changed, and when"** (80.6 vs 49.3 even when RAG is handed the change list), because the graph knows which two versions of which section to read and when each was in force. On "what does the label say now" and "what did it say on a date", a RAG with the right version or a date filter is about as good (46.3 vs 43.3–49.3; 35.8 vs 31.3–35.8). We don't claim a win there.
+
+**What we tried and dropped before sealing:** a third test asking for the exact sentences added or removed. We dropped it unscored because the graph would run the same diff that makes the gold answers, so it would be grading itself.
 
 ## Benchmark (FDARxBench, frozen split, same text, same LLM)
 
@@ -36,7 +69,7 @@ Held-out **test**, run once after the config was frozen (commit "Freeze config b
 - **Overall: a tie.** Paired difference +0.3 pts (95% CI −0.3 to +0.8), McNemar p = 0.34. We do not claim to beat strong RAG on this benchmark's single-version questions.
 - **Where the graph wins:** factual questions (+3.1, CIs don't overlap), because ontology section routing finds the right section; "no answer" questions, 77.8% refused by code before any LLM call (p50 **0.18 s** vs 1.66 s, **4.5× cheaper**); **13% lower** LLM cost overall.
 - **Where it loses:** multihop (−5.3), where routing to one section narrows passages that span sections. Logged as the next fix, not tuned on test.
-- **Where it matters most:** labels that change. See the sealed test below: 81.6 vs 52.7 for the best RAG.
+- **Where it matters most:** labels that change. See the sealed test above: answers 55.7 vs 26.4 for vector RAG.
 - Latency p50: graph 2.16 s, RAG 2.15 s (p90 3.97 s vs 3.86 s). Dev results (2,655 q) agreed: 79.8 vs 80.3, a tie.
 
 - **Data:** [FDARxBench](https://github.com/xiongbetty/FDARxBench) (Apache-2.0): 700 FDA labels, 17,207 questions. Pinned commit, hashes in `splits/SHA256SUMS`.
@@ -44,7 +77,7 @@ Held-out **test**, run once after the config was frozen (commit "Freeze config b
 - **Baseline:** strong vector RAG: within-label hybrid search (stemmed BM25 + MiniLM embeddings (the paper's dense retriever), z-score fused). It's the paper's own within-label setting made stronger, with the same k, prompt and LLM.
 - **No overtuning:** thresholds, ontology and prompts are set on dev only. Test runs once. Every answer and judge verdict is saved, so `make eval` re-scores with no key and no database.
 
-### Second test, sealed: "the label in force" (2026 label changes)
+### Sealed test, retrieval only (free, run before the answer test)
 
 `bench/sealed/changes_2026.jsonl`: 201 questions generated **mechanically** from the FDA's own *Recent Major Changes* lists (43 labels, 67 changed sections). The file's sha256 was written to `bench/sealed/SEALED.txt` before any system was scored. Gold = the label version and section, never a phrase, so nobody wrote or tuned the answers. Three kinds per changed section: the **current** text, the text **on a past date**, and **what changed** (needs both versions). Top 6 passages, same passage units and same hybrid ranker for every system. "ok" = the right version's changed section retrieved **and** no passage from a version not in force.
 
@@ -56,7 +89,7 @@ Held-out **test**, run once after the config was frozen (commit "Freeze config b
 | **LabelProof graph** (final setting) | **81.6** | **79.1** | **82.1** | **83.6** | 0.0% |
 | LabelProof graph, run 1 (earlier route setting) | 74.1 | 76.1 | 74.6 | 71.6 | 0.0% |
 
-Honest notes: the date-filter RAG matches the graph on single-date questions; the graph's edge is **what changed**, because its `CHANGED` edges say which versions changed which section, so it reads that section in both (two lookups). The final route setting was chosen on dev halves only (`bench/runs/tune_route.json`); both runs are published. Retrieval only; answer accuracy on this test is UNVERIFIED until it is run.
+Honest notes: the date-filter RAG matches the graph on single-date questions; the graph's edge is **what changed**, because its `CHANGED` edges say which versions changed which section, so it reads that section in both (two lookups). The final route setting was chosen on dev halves only (`bench/runs/tune_route.json`); both runs are published. Answer accuracy on this test is in the headline section above.
 
 ### Dev (practice) results so far, retrieval, free
 
@@ -97,7 +130,7 @@ python bench/changed_test.py score   # the sealed label-change test (refuses if 
 | HydraDB ≥ 0.5.0 as the graph store | Live engine runs the official `ghcr.io/hydra-db/hydradb:0.5.0` binary (`space/space_app.py`; `Dockerfile` + `start.sh` for Docker hosts); live `/lp/api/health` |
 | SelfGraph turns text into the graph | `labelproof/graph.py` (insert.text with markdown chunking + facts, schema ontology, supersede), `engine.py` (search, check_answerable, retrieve, check_citations) |
 | Public benchmark, real documents, gold answers | FDARxBench (above) |
-| Beats vector RAG, same text, same LLM | Sealed label-change test: 81.6 vs 52.7. FDARxBench (single version): a tie on accuracy, 13% cheaper, refusals 4.5× cheaper. Both tables above |
+| Beats vector RAG, same text, same LLM | Sealed label-change test, answers: **55.7 vs 26.4** (+29.4, p = 1e-9); vs the strongest RAG we could build, 54.2 vs 39.8 (+14.4, p = 0.001). FDARxBench (single version): a tie on accuracy, 13% cheaper, refusals 4.5× cheaper. All tables above |
 | Accuracy, cost, latency per question; `make eval` | `bench/`, `Makefile` |
 | Deployed product people can use | https://labelproof-taupe.vercel.app (site on Vercel, engine on a free Hugging Face Space) |
 | Open source | Apache-2.0 |

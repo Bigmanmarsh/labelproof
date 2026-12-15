@@ -262,6 +262,14 @@ def grade(run="changes-2026-answer"):
             out.append(rec); f.write(json.dumps(rec) + "\n"); f.flush()
             if i % 200 == 0:
                 print(i, "/", len(recs), flush=True)
+    table(run)
+
+
+def table(run="changes-2026-answer"):
+    """Rebuild the score table from saved answers and verdicts: no key, no database."""
+    from score import JUDGE_MODEL, mcnemar
+    outd = HERE / "runs" / run
+    out = [json.loads(l) for l in open(outd / "graded.jsonl", encoding="utf-8")]
     n_q = len({r["qid"] for r in out})
     lines = [f"Sealed label-change test, ANSWER accuracy: {n_q} questions ({HASHF.read_text().split()[0][:12]}), "
              f"answers {out[0].get('model', '?')}, judge {JUDGE_MODEL}",
@@ -287,18 +295,6 @@ def grade(run="changes-2026-answer"):
     txt = "\n".join(lines)
     (outd / "score.txt").write_text(txt + "\n")
     print(txt)
-
-
-if __name__ == "__main__":
-    cmd = sys.argv[1]
-    if cmd == "answer":
-        answers(limit=int(sys.argv[2]) if len(sys.argv) > 2 else None)
-    elif cmd == "fair":
-        extra_baselines()
-    elif cmd == "grade":
-        grade(*sys.argv[2:3])
-    else:
-        {"build": build, "score": score}[cmd]()
 
 
 def extra_baselines():
@@ -354,3 +350,17 @@ def extra_baselines():
             if json.loads(l)["arm"] == "graph":
                 f.write(l)
     print("wrote", outd / "answers.jsonl")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "answer":
+        answers(limit=int(sys.argv[2]) if len(sys.argv) > 2 else None)
+    elif cmd == "fair":
+        extra_baselines()
+    elif cmd == "grade":
+        grade(*sys.argv[2:3])
+    elif cmd == "table":
+        table(*sys.argv[2:3])
+    else:
+        {"build": build, "score": score}[cmd]()
