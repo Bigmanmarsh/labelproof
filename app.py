@@ -160,8 +160,10 @@ def _rows_from_labels():
 def _feed_all():
     # The change list is fixed for a build, and the graph client takes one call at a time: read it once, then filter here.
     if "all" not in _FEED:
-        try:
-            _FEED["all"], _FEED["via"] = change_feed(graphs)["rows"], "graph: CHANGED relations"
+        try:  # one indexed lookup per newer label version: a whole-graph scan times out on HydraDB (30 s limit)
+            lvs = [f"labelversion:{vs[-1].drug_id}-{vs[-1].effective.isoformat()}" for vs in V.values()
+                   if len(vs) > 1 and vs[-1].recent_changes]
+            _FEED["all"], _FEED["via"] = change_feed(graphs, version_ids=lvs)["rows"], "graph: CHANGED relations"
         except Exception as e:  # keep the feature up; say plainly where the rows came from and why
             _FEED["all"], _FEED["via"] = _rows_from_labels(), "label data (graph read failed: " + repr(e)[:300] + ")"
     return _FEED["all"]
@@ -203,6 +205,17 @@ def watch(body: Watch):
         d = engine.drug(n, exact=True) if len(n) > 2 else None
         out.append({"asked": n, "drug": d, "changes": [r for r in rows if r["drug_id"] == d] if d else []})
     return {"medicines": out, "source": "Recent Major Changes on each current FDA label (openFDA, 2026)", "via": _FEED.get("via")}
+
+
+def _warm_feed():
+    try:
+        _feed_all()
+    except Exception:
+        pass
+
+
+import threading
+threading.Thread(target=_warm_feed, daemon=True).start()  # read the change feed once at start, not on a visitor's click
 
 
 if (ROOT / "public").exists():

@@ -325,7 +325,18 @@ def _class_names(g):
     return names.values()
 
 
-def change_feed(graphs, section=None, period=None, drug_class=None):
+def _changed_rels(g, version_ids=None):
+    """CHANGED relations: one indexed lookup per label version when the versions are known (fast on HydraDB, where a
+    type-wide scan over the whole graph hits the 30 s query timeout), else a paged type-wide scan (fine on Kuzu)."""
+    if version_ids is None:
+        return _all_rels(g, type="CHANGED")
+    out = []
+    for lv in version_ids:
+        out += _all_rels(g, from_entity=lv, type="CHANGED")
+    return out
+
+
+def change_feed(graphs, section=None, period=None, drug_class=None, version_ids=None):
     """Every label change the FDA lists, across ALL labels, from CHANGED relations: filter by section number,
     'YYYY' or 'YYYY-MM', and drug class. Returns rows plus numbered context lines that show what was counted."""
     from .labels import SECTION_NAMES
@@ -340,7 +351,7 @@ def change_feed(graphs, section=None, period=None, drug_class=None):
                 if e and e.name.lower() == drug_class.lower():
                     in_class.add(r.from_entity)
         names = {}
-        for r in _all_rels(g, type="CHANGED"):
+        for r in _changed_rels(g, version_ids):
             num = sec_of.get(r.to_entity.split(":")[0])
             date_ = r.properties.get("date") or ""
             if section and num != section:
