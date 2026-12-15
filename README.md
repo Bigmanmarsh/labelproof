@@ -2,7 +2,14 @@
 
 **Ask about any medicine. Get the exact line from its official FDA label: the label in force today, what changed, and "the label doesn't say" instead of a guess.**
 
-**Live: https://labelproof-taupe.vercel.app** · Engine (HydraDB 0.5.0 + SelfGraph): [Hugging Face Space](https://huggingface.co/spaces/Bigmanmarsh/labelproof), API `https://bigmanmarsh-labelproof.hf.space/lp/api/health` · Walkthrough video: [Loom](https://www.loom.com/share/7f03ec06c04441ec84f50459168b9144)
+**Live: https://labelproof-taupe.vercel.app** · Engine (HydraDB 0.5.0 + SelfGraph): [Hugging Face Space](https://huggingface.co/spaces/Bigmanmarsh/labelproof), API `https://bigmanmarsh-labelproof.hf.space/lp/api/health` · Walkthrough video: [Loom](https://www.loom.com/share/7f03ec06c04441ec84f50459168b9144) · [Launch video](https://x.com/Mxrshxll_on_X/status/2132750825747366067) · [Article](https://x.com/Mxrshxll_on_X/status/2132745148794593547)
+
+| At a glance | Result (same LLM and prompt for every system) |
+|---|---|
+| Sealed label-change test, 201 questions | **55.7%** vs 26.4% vector RAG (+29.4, p = 1e-9); vs strongest RAG 54.2% vs 39.8% (+14.4, p = 0.001) |
+| Sealed counting test, 99 questions, graded by code | **88.9%** vs 59.6% vector RAG (+29.3, p = 2e-6); top-30 RAG 45.5%; every change list pasted in 36.4% |
+| FDARxBench held-out test, 14,552 questions | **Tie**: 80.3% vs 80.1% (p = 0.34), 13% cheaper; reported as is, not rerun |
+| Rerun every number | `make eval`: about a minute, no API key |
 
 > Orlistat's label said it was **contraindicated in pregnancy**. In September 2026 that line was **removed**.
 > Plain search over label text still ranks the old sentence first (BM25 7.45 vs 3.95).
