@@ -143,23 +143,51 @@ def donate(drug: str):
 _FEED = {}
 
 
+def _rows_from_labels():
+    """The same rows the graph's CHANGED relations hold, built from the label data they were built from."""
+    out = []
+    for vs in V.values():
+        v = vs[-1]
+        for ch in v.recent_changes:
+            for num in dict.fromkeys(ch["sections"]):
+                if num in v.sections:
+                    out.append({"drug": v.drug_name, "section": num, "section_name": labels.SECTION_NAMES.get(num, num),
+                                "date": ch["date"], "removed": bool(ch["removed"]), "drug_id": f"drug:{v.drug_id}",
+                                "label_version": f"labelversion:{v.drug_id}-{v.effective.isoformat()}", "set_id": v.set_id})
+    return sorted(out, key=lambda x: (x["drug"].lower(), x["date"], x["section"]))
+
+
 def _feed_all():
     # The change list is fixed for a build, and the graph client takes one call at a time: read it once, then filter here.
     if "all" not in _FEED:
-        _FEED["all"] = change_feed(graphs)["rows"]
+        try:
+            _FEED["all"], _FEED["via"] = change_feed(graphs)["rows"], "graph: CHANGED relations"
+        except Exception as e:  # keep the feature up; say plainly where the rows came from and why
+            _FEED["all"], _FEED["via"] = _rows_from_labels(), "label data (graph read failed: " + repr(e)[:300] + ")"
     return _FEED["all"]
+
+
+def _classes_of(drug_id):
+    sid = next((vs[-1].set_id for vs in V.values() if f"drug:{vs[-1].drug_id}" == drug_id), None)
+    return {c.replace(" [EPC]", "").lower() for c in labels.names(sid)[1].get("pharm_class_epc", [])} if sid else set()
 
 
 @app.get("/api/feed")
 def feed(q: str = "", section: str = "", period: str = "", drug_class: str = ""):
     """Label changes across every label: by a plain question ("which drugs changed their warnings in 2026?") or filters."""
-    f = feed_query(graphs, q[:200]) if q.strip() else {"section": section or None, "period": period or None,
-                                                       "drug_class": drug_class or None}
-    if f["drug_class"]:
-        return change_feed(graphs, **f)
+    if q.strip():
+        try:
+            f = feed_query(graphs, q[:200])
+        except Exception:
+            f = feed_query([], q[:200])
+            allc = {c.replace(" [EPC]", "") for vs in V.values() for c in labels.names(vs[-1].set_id)[1].get("pharm_class_epc", [])}
+            f["drug_class"] = max((c for c in allc if c.lower() in q.lower()), key=len, default=None)
+    else:
+        f = {"section": section or None, "period": period or None, "drug_class": drug_class or None}
     rows = [r for r in _feed_all() if (not f["section"] or r["section"] == f["section"])
-            and (not f["period"] or r["date"].startswith(f["period"]))]
-    return {"filters": f, "drugs": sorted({r["drug"] for r in rows}, key=str.lower), "rows": rows}
+            and (not f["period"] or r["date"].startswith(f["period"]))
+            and (not f["drug_class"] or f["drug_class"].lower() in _classes_of(r["drug_id"]))]
+    return {"filters": f, "drugs": sorted({r["drug"] for r in rows}, key=str.lower), "rows": rows, "via": _FEED.get("via")}
 
 
 class Watch(BaseModel):
@@ -174,7 +202,7 @@ def watch(body: Watch):
         n = n.strip()[:80]
         d = engine.drug(n, exact=True) if len(n) > 2 else None
         out.append({"asked": n, "drug": d, "changes": [r for r in rows if r["drug_id"] == d] if d else []})
-    return {"medicines": out, "source": "Recent Major Changes on each current FDA label (openFDA, 2026)"}
+    return {"medicines": out, "source": "Recent Major Changes on each current FDA label (openFDA, 2026)", "via": _FEED.get("via")}
 
 
 if (ROOT / "public").exists():
